@@ -4,12 +4,10 @@
         "configFile": "Configuration file",
         "images": "Image"
     },
-
     "OpenActions": {
         "invalidType": "Invalid file type! Only file in JSON format is accepted.",
         "unknownError": "Unknown error occurred while parsing the uploaded file! Please try again."
     },
-
     "DownloadModal": {
         "title": "Download images",
         "canvas": "Canvas",
@@ -23,15 +21,13 @@
         "downloadOne": "Download current station",
         "downloadAll": "Download all stations"
     },
-
     "GridTabs": {
         "main": "Main line",
         "branch": "Branch",
         "external": "External line",
         "addStation": "Add station",
-        "editLine":  "Edit line section"
+        "editLine": "Edit line section"
     },
-
     "StationAgGrid": {
         "num": "Station code",
         "zhName": "Chinese station name",
@@ -39,7 +35,6 @@
         "interchange": "Interchange",
         "coline": "Track sharing"
     },
-
     "StyleSidePanel": {
         "header": "Edit style",
         "layout": {
@@ -84,7 +79,7 @@
             "sh": "Default",
             "sh2020": "2020 (Beta)",
             "nameDisplay": "Display station names",
-            "alternatively": "Alternatively",
+            "alternatively": "Alternately",
             "onOneSide": "Same side",
             "flip": "Flip position",
             "firstStationNameDisplay": "Display the first station's name at",
@@ -113,7 +108,6 @@
             "bottomFactor": "Bottom factor"
         }
     },
-
     "BranchSidePanel": {
         "header": "Edit line section",
         "branch": {
@@ -131,7 +125,6 @@
             "swap": "Swap branch"
         }
     },
-
     "StationSidePanel": {
         "info": {
             "title": "Station info",
@@ -183,7 +176,6 @@
             "remove": "Delete"
         }
     },
-
     "AddStationModal": {
         "title": "Add station",
         "where": "Target location",
@@ -197,7 +189,6 @@
         "pleaseSelect": "Please select...",
         "error": "Failed to add station. Please check your selections and try again."
     },
-
     "NewBranchModal": {
         "title": "Create a new branch or external line",
         "where": "Target location",
@@ -209,7 +200,6 @@
         "upper": "Upper",
         "lower": "Lower"
     },
-
     "AutoNumModal": {
         "title": "Station auto numbering",
         "where": "Target location",
@@ -222,16 +212,14 @@
         "asc": "Ascending",
         "desc": "Descending"
     },
-
     "CanvasType": {
         "all": "All",
         "destination": "Destination",
         "runin": "Running-in",
         "railmap": "Rail map",
         "indoor": "Indoor",
-        "platform": "Platform Num"
+        "platform": "Platform number"
     },
-
     "RmgStyle": {
         "mtr": "MTR",
         "gzmtr": "Guangzhou Metro",

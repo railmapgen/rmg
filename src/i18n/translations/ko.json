@@ -4,12 +4,10 @@
         "configFile": "설정 파일",
         "images": "이미지"
     },
-
     "OpenActions": {
-        "invalidType": "잘못된 파일 종류! JSON 종류의 파일만 받습니다.",
+        "invalidType": "잘못된 파일 형식입니다. JSON 파일만 허용됩니다.",
         "unknownError": "업로드한 파일을 가져오는 중 오류가 발생했습니다! 다시 시도해 주세요."
     },
-
     "DownloadModal": {
         "title": "이미지 다운로드",
         "canvas": "캔버스",
@@ -19,11 +17,10 @@
         "format": "형식",
         "pleaseSelect": "선택해주세요",
         "png": "PNG",
-        "svg": "SVG 이미지（웹용）",
+        "svg": "SVG 이미지(웹용)",
         "downloadOne": "현재 역 다운로드",
         "downloadAll": "모든 역 다운로드"
     },
-
     "GridTabs": {
         "main": "본선",
         "branch": "지선",
@@ -31,7 +28,6 @@
         "addStation": "역 추가",
         "editLine": "노선 구간 설정"
     },
-
     "StationAgGrid": {
         "num": "역 번호",
         "interchange": "환승",
@@ -39,23 +35,22 @@
         "zhName": "중국어 역 이름",
         "enName": "영어 역 이름"
     },
-
     "StyleSidePanel": {
         "header": "스타일 설정",
         "layout": {
             "title": "배치",
-            "canvasHeight": "화면 고도",
-            "destinationWidth": "터미널 정거장 너비",
-            "runinWidth": "현재 정거장 너비",
-            "railmapWidth": "승강장문 노선도 너비",
+            "canvasHeight": "캔버스 높이",
+            "destinationWidth": "종착역 너비",
+            "runinWidth": "현재 역 이름표 너비",
+            "railmapWidth": "승강장 안전문 노선도 너비",
             "indoorWidth": "차내 노선도 너비",
-            "platformWidth": "플랫폼 번호 너비",
+            "platformWidth": "승강장 번호 너비",
             "verticalPosition": "수직 방향 위치",
             "branchSpacing": "지선 간격",
             "branchSpacingLoop": "수직 여백",
-            "padding": "로드맵 여백",
-            "directionGzX": "터미널 수평 방향 위치",
-            "directionGzY": "터미널 수직 방향 위치",
+            "padding": "노선도 여백",
+            "directionGzX": "종착역 수평 방향 위치",
+            "directionGzY": "종착역 수직 방향 위치",
             "loopSpacing": "순환선 여백"
         },
         "design": {
@@ -66,23 +61,23 @@
             "direction": "주행 방향",
             "left": "왼쪽",
             "right": "오른쪽",
-            "platformNum": "플랫폼 번호",
-            "psdNum": "플랫폼 도어 번호",
-            "panelType": "플랫폼 도어 패널 스타일",
+            "platformNum": "승강장 번호",
+            "psdNum": "승강장 안전문 번호",
+            "panelType": "승강장 안전문 패널 스타일",
             "gz1": "1호선",
-            "gz28": "2/8호선（파나소닉）",
-            "gz2otis": "2/8호선（오디스）",
+            "gz28": "2/8호선(파나소닉)",
+            "gz2otis": "2/8호선(오티스)",
             "gz3": "3호선",
             "gz4": "4호선",
             "gz5": "5호선",
             "gz11": "11호선",
             "gz1822": "18/22호선",
-            "gz6": "2010년 모양",
-            "gzgf": "2016년 모양",
-            "gz1421": "2017년 모양",
-            "gz7w": "2022년 모양",
+            "gz6": "2010년 스타일",
+            "gzgf": "2016년 스타일",
+            "gz1421": "2017년 스타일",
+            "gz7w": "2022년 스타일",
             "sh": "기본",
-            "sh2020": "2020모양（사전 검토）",
+            "sh2020": "2020 스타일(사전 검토)",
             "nameDisplay": "역 이름 보이기",
             "alternatively": "교차 표시",
             "onOneSide": "같은 쪽",
@@ -90,30 +85,29 @@
             "firstStationNameDisplay": "첫 번째 역 이름 표시 위치",
             "upwards": "맨 위",
             "downward": "맨 아래",
-            "legacyDestination": "터미널에 경로 이름 표시",
-            "overrideTerminal": "끝점 다시 쓰기",
-            "terminalZhName": "터미널 한자 이름",
-            "terminalEnName": "터미널 영문 이름"
+            "legacyDestination": "행선지 안내판에 노선 이름 표시",
+            "overrideTerminal": "종착역 덮어쓰기",
+            "terminalZhName": "종착역 중국어 이름",
+            "terminalEnName": "종착역 영어 이름"
         },
         "note": {
             "title": "메모",
-            "add": "설명 추가",
-            "zhNote": "한자 설명",
-            "enNote": "영문 설명",
+            "add": "메모 추가",
+            "zhNote": "중국어 메모",
+            "enNote": "영어 메모",
             "positionX": "수평 방향 위치",
             "positionY": "수직 방향 위치",
             "border": "테두리 표시",
-            "remove": "설명 삭제"
+            "remove": "메모 삭제"
         },
         "loop": {
             "title": "순환선",
             "isLoop": "순환선으로 간주하기",
-            "isBank": "승강장 도면에 평행사변형으로 순환선을 표시하기",
-            "leftRightFactor": "좌우 파라미터",
-            "bottomFactor": "바닥 인자"
+            "isBank": "승강장 노선도에 평행사변형으로 순환선 표시",
+            "leftRightFactor": "좌우 매개변수",
+            "bottomFactor": "하단 계수"
         }
     },
-
     "BranchSidePanel": {
         "header": "노선 구간 설정",
         "branch": {
@@ -121,7 +115,7 @@
         },
         "coline": {
             "title": "선로 공유",
-            "add": "공선 추가"
+            "add": "선로 공유 추가"
         },
         "action": {
             "title": "작업",
@@ -131,13 +125,12 @@
             "swap": "지선 교환"
         }
     },
-
     "StationSidePanel": {
         "info": {
             "title": "역 정보",
             "num": "역 번호",
-            "zhSecondary": "한자 제2이름",
-            "enSecondary": "영문 제2이름",
+            "zhSecondary": "중국어 보조 이름",
+            "enSecondary": "영어 보조 이름",
             "zhName": "중국어 역 이름",
             "enName": "영어 역 이름"
         },
@@ -170,8 +163,8 @@
             "express": "급행 열차",
             "direct": "직통 열차",
             "facility": "인근 시설",
-            "pivot": "순환선의 허브 역",
-            "oneLine": "한 줄 안에 한자와 영문의 역명을 전시하기",
+            "pivot": "순환선의 거점역",
+            "oneLine": "한 줄에 중국어와 영어 역 이름 표시",
             "intPadding": "역명과 환승 노선 사이의 간격",
             "intPaddingApplyGlobal": "현재 간격을 모든 역에 적용",
             "apply": "적용",
@@ -183,7 +176,6 @@
             "remove": "삭제"
         }
     },
-
     "AddStationModal": {
         "title": "역 추가",
         "where": "목표 위치",
@@ -193,15 +185,14 @@
         "preposition": "상대 위치",
         "before": "전에",
         "after": "후에",
-        "pivot": "위치추적역",
+        "pivot": "기준역",
         "pleaseSelect": "선택해주세요",
-        "error": "스테이션 추가에 실패하였습니다, 옵션을 확인하신 후 다시 시도하십시오."
+        "error": "역을 추가하지 못했습니다. 옵션을 확인한 후 다시 시도해 주세요."
     },
-
     "NewBranchModal": {
         "title": "지선 또는 외부 노선 추가",
         "where": "목표 위치",
-        "new": "지선을 첨가",
+        "new": "새 지선 추가",
         "ext": "외부 노선 추가",
         "from": "부터",
         "to": "까지",
@@ -209,7 +200,6 @@
         "upper": "위쪽",
         "lower": "아래쪽"
     },
-
     "AutoNumModal": {
         "title": "역 자동 번호 매기기",
         "where": "목표 위치",
@@ -222,12 +212,11 @@
         "asc": "오름차순",
         "desc": "내림차순"
     },
-
     "Airport": "공항",
     "All projects": "모든 프로젝트",
     "Anticlockwise": "반시계 방향",
     "Are you sure to remove station? You cannot undo this action.": "이 역을 삭제하시겠습니까? 이 작업을 취소할 수 없습니다.",
-    "Blank project": "백지 프로젝트",
+    "Blank project": "빈 프로젝트",
     "Branch left end": "지선 좌단",
     "Branch on the left": "좌측 지선",
     "Branch on the right": "우측 지선",
@@ -235,23 +224,23 @@
     "Branch spacing": "지선 간격",
     "Branches": "지선",
     "Branches are not supported in the loop line.": "순환선에서는 지선이 지원되지 않습니다.",
-    "by": "에서 오다",
-    "Canvas scale": "화면 크기 조정 단계",
+    "by": "작성:",
+    "Canvas scale": "캔버스 배율",
     "Chinese name": "중국어 이름",
     "Circle line": "순환선",
     "Clockwise": "시계 방향",
     "Close": "닫기",
     "Coach number": "차량 번호",
     "Colour": "색상",
-    "Connect to main line": "메인 라인에 연결",
+    "Connect to main line": "본선에 연결",
     "Current": "현재",
     "day ago": "일 전",
     "days ago": "일 전",
-    "Disconnect from main line": "본선에서 끊기다",
+    "Disconnect from main line": "본선에서 연결 해제",
     "Don't show me again": "다시 표시하지 않음",
     "Disneyland resort": "디즈니",
     "Edit project info": "프로젝트 정보 편집",
-    "Empty template": "공백 틀",
+    "Empty template": "빈 템플릿",
     "English name": "영어 이름",
     "Help and support": "도움말 및 지원",
     "High speed rail": "고속철도",
@@ -262,7 +251,7 @@
     "Just now": "방금",
     "Last modified": "마지막 편집",
     "LEFT END": "노선 좌단",
-    "Line icon": "노선 아이콘",
+    "Line icon": "노선 표지",
     "Line section": "노선 구간",
     "Loop direction": "순환선 방향",
     "Loop line": "순환선",
@@ -270,37 +259,37 @@
     "Manage projects": "프로젝트 관리",
     "Midpoint station": "중간역",
     "More settings": "추가 설정",
-    "minute ago": "분 전에",
-    "minutes ago": "분 전에",
+    "minute ago": "분 전",
+    "minutes ago": "분 전",
     "National rail": "국철",
     "New branch": "지선 추가",
     "New station": "역 추가",
     "Ngong Ping 360": "옹핑 360",
     "No service type": "서비스 유형 없음",
     "No train service at this station": "이 역에는 열차 서비스가 없습니다",
-    "No branches found": "지선을 찾지 못했다.",
+    "No branches found": "지선을 찾을 수 없습니다",
     "None": "없음",
     "now and enjoy an even better rail map design experience!": ", 더 나은 철도 지도 디자인 경험을 즐기세요!",
     "On the left": "왼쪽에",
     "On the right": "오른쪽에",
     "Open selected": "선택한 프로젝트 열기",
-    "Open template": "틀 열기",
-    "Paid area": "유료환승",
-    "Platform door label": "플랫폼 도어 레이블",
+    "Open template": "템플릿 열기",
+    "Paid area": "운임 구역 내 환승",
+    "Platform door label": "승강장 안전문 레이블",
     "Project": "프로젝트",
     "Project selected is invalid or corrupted.": "선택한 항목이 잘못되었거나 손상되었습니다.",
     "Project name": "프로젝트 이름",
     "Project Selector": "프로젝트 선택기",
     "Remove project": "프로젝트 삭제",
     "Remove station": "역 삭제",
-    "Reload": "다시 로드",
+    "Reload": "다시 불러오기",
     "RIGHT END": "노선 우단",
     "Rotate anticlockwise": "반시계 방향으로 회전",
     "Rotate clockwise": "시계 방향으로 회전",
     "Saved projects": "저장된 프로젝트",
     "Secondary names": "보조 이름",
-    "Select canvas": "화면 선택",
-    "Set as midpoint": "중간역으로 ��정",
+    "Select canvas": "캔버스 선택",
+    "Set as midpoint": "중간역으로 설정",
     "Show border": "테두리 표시",
     "Span digits over rows": "행에 걸쳐 숫자 표시",
     "Station": "역",
@@ -311,36 +300,34 @@
     "Suspended": "중단됨",
     "Temporary": "임시",
     "Target station": "목표 역",
-    "Terms and conditions": "조관 및 세칙",
-    "Text on the left": "글로 갈아타면 왼쪽으로 붙다",
-    "Text on the right": "글로 갈아타면 오른쪽으로 붙다",
+    "Terms and conditions": "이용 약관",
+    "Text on the left": "환승 텍스트 왼쪽",
+    "Text on the right": "환승 텍스트 오른쪽",
     "Text position": "텍스트 위치",
     "Through": "직결 운행",
     "Try out": "시도해보기",
-    "Unable to connect to main line.": "메인 라인에 연결할 수 없습니다.",
-    "Unable to disconnect from main line.": "메인라인에서 연결이 되지 않습니다.",
+    "Unable to connect to main line.": "본선에 연결할 수 없습니다.",
+    "Unable to disconnect from main line.": "본선에서 연결 해제할 수 없습니다.",
     "Unable to open project": "프로젝트를 열 수 없습니다",
     "Unable to remove this station.": "이 역은 삭제할 수 없습니다.",
-    "Unknown": "미지",
+    "Unknown": "알 수 없음",
     "Under construction": "공사 중",
-    "View": "찾아 보기",
+    "View": "보기",
     "Visit": "방문",
     "Visit GitHub": "GitHub 방문",
     "You have reached the maximum number of projects.": "프로젝트 수량 상한에 도달했습니다.",
-
     "CanvasType": {
         "all": "모두",
-        "destination": "터미널 번호판",
-        "runin": "현재 역 번호판",
-        "railmap": "플랫폼 도어 노선도",
+        "destination": "행선지 안내판",
+        "runin": "현재 역 안내판",
+        "railmap": "승강장 안전문 노선도",
         "indoor": "차내 노선도",
         "platform": "승강장 번호"
     },
-
     "RmgStyle": {
         "mtr": "홍콩 지하철",
         "gzmtr": "광저우 지하철",
-        "shmetro": "상해 지하철",
+        "shmetro": "상하이 지하철",
         "shsubrwy": "상하이 광역철도"
     },
     "Hide canvas": "캔버스 숨기기",
@@ -351,7 +338,7 @@
     "External URL cannot be opened.": "외부 URL을 열 수 없습니다.",
     "Invalid selection": "잘못된 선택",
     "Route": "노선",
-    "Delete colour for route": "경로 색상 삭제",
+    "Delete colour for route": "노선 색상 삭제",
     "Unable to draw this share track.": "이 공용 구간을 그릴 수 없습니다.",
     "Decrease": "줄이기",
     "Increase": "늘리기",
