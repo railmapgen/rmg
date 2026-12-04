@@ -17,7 +17,7 @@
         "format": "Format",
         "pleaseSelect": "Please select...",
         "png": "PNG",
-        "svg": "SVG (Web use)",
+        "svg": "SVG (web use)",
         "downloadOne": "Download current station",
         "downloadAll": "Download all stations"
     },
@@ -77,7 +77,7 @@
             "gz1421": "2017 style",
             "gz7w": "2022 style",
             "sh": "Default",
-            "sh2020": "2020 (Beta)",
+            "sh2020": "2020 (beta)",
             "nameDisplay": "Display station names",
             "alternatively": "Alternately",
             "onOneSide": "Same side",
@@ -103,7 +103,7 @@
         "loop": {
             "title": "Loop line",
             "isLoop": "Treat as loop line",
-            "isBank": "Display loop as a parallelogram in Rail map",
+            "isBank": "Display loop as a parallelogram in rail map",
             "leftRightFactor": "Left and right factor",
             "bottomFactor": "Bottom factor"
         }
@@ -169,7 +169,7 @@
             "intPadding": "Padding between station name and interchange box",
             "intPaddingApplyGlobal": "Apply to all stations",
             "apply": "Apply",
-            "characterSpacing": "Station Name Letter Spacing"
+            "characterSpacing": "Station name letter spacing"
         },
         "footer": {
             "current": "Set as current",
