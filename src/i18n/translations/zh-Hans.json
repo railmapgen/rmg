@@ -36,7 +36,7 @@
         "zhName": "中文站名"
     },
     "StyleSidePanel": {
-        "header": "样式化设置",
+        "header": "风格化设置",
         "layout": {
             "title": "布局",
             "canvasHeight": "画布高度",
@@ -293,7 +293,7 @@
     "Show border": "显示边框",
     "Span digits over rows": "跨行显示数字",
     "Station": "车站",
-    "Style": "样式",
+    "Style": "风格",
     "Station Chinese name": "中文站名",
     "Station English name": "英文站名",
     "Station name": "车站名称",
