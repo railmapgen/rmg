@@ -29,6 +29,11 @@
         "layout": {
             "title": "布局",
             "canvasHeight": "画布高度",
+            "destinationWidth": "终点站牌宽度",
+            "runinWidth": "当前站名牌宽度",
+            "railmapWidth": "站台门线路图宽度",
+            "indoorWidth": "车内线路图宽度",
+            "platformWidth": "站台编号宽度",
             "verticalPosition": "垂直方向位置",
             "branchSpacing": "支线间距",
             "branchSpacingLoop": "垂直边距",

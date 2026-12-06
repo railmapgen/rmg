@@ -29,6 +29,11 @@
         "layout": {
             "title": "배치",
             "canvasHeight": "캔버스 높이",
+            "destinationWidth": "종착역 너비",
+            "runinWidth": "현재 역 이름표 너비",
+            "railmapWidth": "승강장 안전문 노선도 너비",
+            "indoorWidth": "차내 노선도 너비",
+            "platformWidth": "승강장 번호 너비",
             "verticalPosition": "수직 방향 위치",
             "branchSpacing": "지선 간격",
             "branchSpacingLoop": "수직 여백",

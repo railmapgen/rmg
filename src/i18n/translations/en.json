@@ -29,6 +29,11 @@
         "layout": {
             "title": "Layout",
             "canvasHeight": "Canvas height",
+            "destinationWidth": "Destination width",
+            "runinWidth": "Running-in width",
+            "railmapWidth": "Rail map width",
+            "indoorWidth": "Indoor width",
+            "platformWidth": "Platform width",
             "verticalPosition": "Vertical position",
             "branchSpacing": "Branch spacing",
             "branchSpacingLoop": "Vertical padding",

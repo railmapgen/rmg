@@ -29,6 +29,11 @@
         "layout": {
             "title": "配置",
             "canvasHeight": "描画領域の高さ",
+            "destinationWidth": "終着駅表示板の幅",
+            "runinWidth": "現在駅名表示板の幅",
+            "railmapWidth": "乗降場扉路線図の幅",
+            "indoorWidth": "車内路線図の幅",
+            "platformWidth": "乗降場番号の幅",
             "verticalPosition": "垂直方向位置",
             "branchSpacing": "支線間隔",
             "branchSpacingLoop": "垂直余白",
