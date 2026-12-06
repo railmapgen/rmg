@@ -15,7 +15,6 @@
         "showBorder": "枠線を表示",
         "scale": "拡縮率",
         "format": "形式",
-        "pleaseSelect": "選択してください...",
         "png": "PNG",
         "svg": "SVG 画像（Web 用）",
         "downloadOne": "現在の駅を取得",
@@ -24,19 +23,9 @@
     "GridTabs": {
         "main": "本線",
         "branch": "支線",
-        "external": "外部路線",
-        "addStation": "駅を追加",
-        "editLine": "路線区間設定"
-    },
-    "StationAgGrid": {
-        "num": "駅番号",
-        "interchange": "乗換",
-        "coline": "線路共用",
-        "zhName": "中国語駅名",
-        "enName": "英語駅名"
+        "external": "外部路線"
     },
     "StyleSidePanel": {
-        "header": "様式設定",
         "layout": {
             "title": "配置",
             "canvasHeight": "描画領域の高さ",
@@ -109,10 +98,6 @@
         }
     },
     "BranchSidePanel": {
-        "header": "路線区間設定",
-        "branch": {
-            "title": "支線"
-        },
         "coline": {
             "title": "線路共用",
             "add": "線路共用を追加"
@@ -130,9 +115,7 @@
             "title": "駅情報",
             "num": "駅番号",
             "zhSecondary": "中国語副名称",
-            "enSecondary": "英語副名称",
-            "zhName": "中国語駅名",
-            "enName": "英語駅名"
+            "enSecondary": "英語副名称"
         },
         "interchange": {
             "title": "乗換",
@@ -143,14 +126,9 @@
             "noInterchanges": "乗換なし",
             "add": "乗換を追加",
             "copy": "乗換を複写",
-            "remove": "乗換を削除",
-            "zhName": "中国語路線名",
-            "enName": "英語路線名"
+            "remove": "乗換を削除"
         },
         "branch": {
-            "type": "種類",
-            "through": "直通運転",
-            "nonThrough": "直通運転なし",
             "firstStation": "最初の駅",
             "position": "位置",
             "upper": "上",
@@ -167,21 +145,16 @@
             "oneLine": "中国語・英語駅名を 1 行で表示",
             "intPadding": "駅名と乗換路線の間隔",
             "intPaddingApplyGlobal": "現在の間隔を全駅に適用",
-            "apply": "適用",
             "characterSpacing": "駅名の文字間隔",
             "none": "なし"
         },
         "footer": {
-            "current": "現在の駅として設定",
             "remove": "削除"
         }
     },
     "AddStationModal": {
         "title": "駅を追加",
         "where": "対象位置",
-        "main": "本線",
-        "branch": "支線",
-        "external": "外部路線",
         "preposition": "相対位置",
         "before": "前に",
         "after": "後に",
@@ -203,9 +176,6 @@
     "AutoNumModal": {
         "title": "駅の自動採番",
         "where": "対象位置",
-        "main": "本線",
-        "branch": "支線",
-        "external": "外部路線",
         "from": "開始番号",
         "maxLength": "番号桁数",
         "sort": "並替順序",
@@ -224,10 +194,8 @@
     "Branch right end": "支線右端",
     "Branch spacing": "支線間隔",
     "Branches": "支線",
-    "by": "作成者：",
     "Canvas scale": "描画領域表示倍率",
     "Chinese name": "中国語名",
-    "Circle line": "環状線",
     "Clockwise": "時計回り",
     "Close": "閉じる",
     "Coach number": "車両番号",
@@ -238,9 +206,7 @@
     "days ago": "日前",
     "Disconnect from main line": "本線から切断",
     "Disneyland resort": "ディズニーリゾート",
-    "Don't show me again": "次回から表示しない",
     "Edit project info": "計画情報を編集",
-    "Empty template": "空の雛形",
     "English name": "英語名",
     "Help and support": "操作案内と支援",
     "High speed rail": "高速鉄道",
@@ -269,7 +235,6 @@
     "No service type": "運行種別なし",
     "No train service at this station": "この駅には列車運行がありません",
     "None": "なし",
-    "now and enjoy an even better rail map design experience!": "、さらに快適な路線図設計体験を！",
     "On the left": "左側",
     "On the right": "右側",
     "Open selected": "選択した計画を開く",
@@ -288,8 +253,6 @@
     "Rotate clockwise": "時計回りに回転",
     "Saved projects": "保存された計画",
     "Secondary names": "副名称",
-    "Select canvas": "描画領域を選択",
-    "Set as midpoint": "半環駅に設定",
     "Show border": "枠線を表示",
     "Span digits over rows": "数字を複数行に表示",
     "Style": "様式",
@@ -299,21 +262,15 @@
     "Station name": "駅名",
     "Suspended": "運行休止",
     "Target station": "対象駅",
-    "Temporary": "一時的",
     "Terms and conditions": "利用規約",
-    "Text on the left": "乗換文字を左に",
-    "Text on the right": "乗換文字を右に",
     "Text position": "文字位置",
     "Through": "直通運転",
-    "Try out": "試す",
     "Unable to connect to main line.": "本線に接続できません。",
     "Unable to disconnect from main line.": "本線から切断できません。",
     "Unable to open project": "計画を開けません",
     "Unable to remove this station.": "この駅を削除できません。",
     "Under construction": "建設中",
     "Unknown": "不明",
-    "View": "表示",
-    "Visit": "訪問",
     "Visit GitHub": "GitHubを訪問",
     "You have reached the maximum number of projects.": "計画数の上限に達しました。",
     "CanvasType": {

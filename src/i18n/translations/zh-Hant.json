@@ -15,7 +15,6 @@
         "showBorder": "顯示邊框",
         "scale": "縮放比例",
         "format": "格式",
-        "pleaseSelect": "請選擇...",
         "png": "PNG",
         "svg": "SVG 圖片（網頁用）",
         "downloadOne": "下載當前車站",
@@ -24,19 +23,9 @@
     "GridTabs": {
         "main": "主綫",
         "branch": "支綫",
-        "external": "外部路綫",
-        "addStation": "新增車站",
-        "editLine": "路綫區間設定"
-    },
-    "StationAgGrid": {
-        "num": "車站代碼",
-        "interchange": "轉乘",
-        "coline": "共綫",
-        "enName": "英文站名",
-        "zhName": "中文站名"
+        "external": "外部路綫"
     },
     "StyleSidePanel": {
-        "header": "風格化設定",
         "layout": {
             "title": "佈局",
             "canvasHeight": "畫布高度",
@@ -109,10 +98,6 @@
         }
     },
     "BranchSidePanel": {
-        "header": "路綫區間設定",
-        "branch": {
-            "title": "支綫"
-        },
         "coline": {
             "title": "共綫",
             "add": "新增共綫"
@@ -130,9 +115,7 @@
             "title": "車站資訊",
             "num": "車站代碼",
             "zhSecondary": "中文次要名稱",
-            "enSecondary": "英文次要名稱",
-            "enName": "英文站名",
-            "zhName": "中文站名"
+            "enSecondary": "英文次要名稱"
         },
         "interchange": {
             "title": "轉乘",
@@ -143,18 +126,13 @@
             "noInterchanges": "無轉乘",
             "add": "新增轉乘",
             "copy": "複製轉乘",
-            "remove": "刪除轉乘",
-            "enName": "英文路綫名稱",
-            "zhName": "中文路綫名稱"
+            "remove": "刪除轉乘"
         },
         "branch": {
-            "type": "類型",
             "firstStation": "首站",
             "position": "位置",
             "upper": "上方",
-            "lower": "下方",
-            "nonThrough": "非直通運行",
-            "through": "直通運行"
+            "lower": "下方"
         },
         "more": {
             "title": "更多設定",
@@ -168,20 +146,15 @@
             "oneLine": "在一行內展示中英文站名",
             "intPadding": "站名與轉乘框間距",
             "intPaddingApplyGlobal": "套用於所有車站",
-            "apply": "套用",
             "characterSpacing": "車站名文字間距"
         },
         "footer": {
-            "current": "設定為目前車站",
             "remove": "刪除"
         }
     },
     "AddStationModal": {
         "title": "新增車站",
         "where": "目標位置",
-        "main": "主綫",
-        "branch": "支綫",
-        "external": "外部路綫",
         "preposition": "相對位置",
         "before": "先於",
         "after": "後於",
@@ -203,9 +176,6 @@
     "AutoNumModal": {
         "title": "車站自動編碼",
         "where": "目標位置",
-        "main": "主綫",
-        "branch": "支綫",
-        "external": "外部路綫",
         "from": "起始編碼",
         "maxLength": "編碼位數",
         "sort": "排序方式",
@@ -224,10 +194,8 @@
     "Branch right end": "支綫右端",
     "Branch spacing": "支綫間距",
     "Branches": "支綫",
-    "by": "來自",
     "Canvas scale": "畫布縮放比例",
     "Chinese name": "中文名稱",
-    "Circle line": "環綫",
     "Clockwise": "順時針",
     "Close": "關閉",
     "Coach number": "車卡編號",
@@ -238,9 +206,7 @@
     "days ago": "日前",
     "Disconnect from main line": "從主綫斷開",
     "Disneyland resort": "迪士尼",
-    "Don't show me again": "不再顯示",
     "Edit project info": "修改項目資訊",
-    "Empty template": "空白範本",
     "English name": "英文名稱",
     "Help and support": "說明與支援",
     "High speed rail": "高速鐵路",
@@ -269,7 +235,6 @@
     "No service type": "沒有服務種類",
     "No train service at this station": "此站沒有列車服務",
     "None": "無",
-    "now and enjoy an even better rail map design experience!": "，享受更好的路綫圖設計體驗！",
     "On the left": "置左",
     "On the right": "置右",
     "Open selected": "開啟所選項目",
@@ -288,8 +253,6 @@
     "Rotate clockwise": "順時針旋轉",
     "Saved projects": "已儲存的項目",
     "Secondary names": "次要名稱",
-    "Select canvas": "選擇畫布",
-    "Set as midpoint": "設定為半環站",
     "Show border": "顯示邊框",
     "Span digits over rows": "跨行顯示數字",
     "Station": "車站",
@@ -299,19 +262,15 @@
     "Station name": "車站名稱",
     "Suspended": "暫停服務",
     "Target station": "目標車站",
-    "Temporary": "臨時",
     "Terms and conditions": "條款及細則",
     "Text position": "轉乘文字位置",
     "Through": "直通運行",
-    "Try out": "立即試用",
     "Unable to connect to main line.": "無法連接至主綫。",
     "Unable to disconnect from main line.": "無法從主綫斷開。",
     "Unable to open project": "無法開啟項目",
     "Unable to remove this station.": "無法移除該車站。",
     "Under construction": "建設中",
     "Unknown": "未知",
-    "View": "檢視",
-    "Visit": "造訪",
     "Visit GitHub": "造訪GitHub",
     "You have reached the maximum number of projects.": "你已到達項目數量上限。",
     "CanvasType": {
@@ -343,8 +302,6 @@
     "Move up": "向上移動",
     "Route": "路綫",
     "Show canvas": "顯示畫布",
-    "Text on the left": "轉乘文字置左",
-    "Text on the right": "轉乘文字置右",
     "Zoom in": "放大",
     "Zoom out": "縮小",
     "Unable to draw this share track.": "無法繪製此共綫區間。"

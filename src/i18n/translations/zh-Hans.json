@@ -15,7 +15,6 @@
         "showBorder": "显示边框",
         "scale": "缩放比例",
         "format": "格式",
-        "pleaseSelect": "请选择...",
         "png": "PNG",
         "svg": "SVG 图片（网页用）",
         "downloadOne": "下载当前车站",
@@ -24,19 +23,9 @@
     "GridTabs": {
         "main": "主线",
         "branch": "支线",
-        "external": "外部线路",
-        "addStation": "添加车站",
-        "editLine": "线路区间设置"
-    },
-    "StationAgGrid": {
-        "num": "车站代码",
-        "interchange": "换乘",
-        "coline": "共线",
-        "enName": "英文站名",
-        "zhName": "中文站名"
+        "external": "外部线路"
     },
     "StyleSidePanel": {
-        "header": "风格化设置",
         "layout": {
             "title": "布局",
             "canvasHeight": "画布高度",
@@ -109,10 +98,6 @@
         }
     },
     "BranchSidePanel": {
-        "header": "线路区间设置",
-        "branch": {
-            "title": "支线"
-        },
         "coline": {
             "title": "共线",
             "add": "添加共线"
@@ -130,9 +115,7 @@
             "title": "车站信息",
             "num": "车站代码",
             "zhSecondary": "中文次要名称",
-            "enSecondary": "英文次要名称",
-            "enName": "英文站名",
-            "zhName": "中文站名"
+            "enSecondary": "英文次要名称"
         },
         "interchange": {
             "title": "换乘",
@@ -143,18 +126,13 @@
             "noInterchanges": "无换乘",
             "add": "添加换乘",
             "copy": "复制换乘",
-            "remove": "删除换乘",
-            "enName": "英文线路名称",
-            "zhName": "中文线路名称"
+            "remove": "删除换乘"
         },
         "branch": {
-            "type": "类型",
             "firstStation": "首站",
             "position": "位置",
             "upper": "上方",
-            "lower": "下方",
-            "nonThrough": "非贯通运营",
-            "through": "贯通运营"
+            "lower": "下方"
         },
         "more": {
             "title": "更多设置",
@@ -167,21 +145,16 @@
             "oneLine": "在一行内展示中英文站名",
             "intPadding": "站名与换乘框间距",
             "intPaddingApplyGlobal": "应用到所有车站",
-            "apply": "应用",
             "characterSpacing": "车站名文字间距",
             "none": "无"
         },
         "footer": {
-            "current": "设置为当前车站",
             "remove": "删除"
         }
     },
     "AddStationModal": {
         "title": "添加车站",
         "where": "目标位置",
-        "main": "主线",
-        "branch": "支线",
-        "external": "外部线路",
         "preposition": "相对位置",
         "before": "先于",
         "after": "后于",
@@ -203,9 +176,6 @@
     "AutoNumModal": {
         "title": "车站自动编号",
         "where": "目标位置",
-        "main": "主线",
-        "branch": "支线",
-        "external": "外部线路",
         "from": "起始编号",
         "maxLength": "编号位数",
         "sort": "排序方式",
@@ -224,10 +194,8 @@
     "Branch right end": "支线右端",
     "Branch spacing": "支线间距",
     "Branches": "支线",
-    "by": "来自",
     "Canvas scale": "画布缩放比例",
     "Chinese name": "中文名称",
-    "Circle line": "环线",
     "Clockwise": "顺时针",
     "Close": "关闭",
     "Coach number": "车厢编号",
@@ -238,9 +206,7 @@
     "days ago": "天前",
     "Disconnect from main line": "从主线断开",
     "Disneyland resort": "迪士尼",
-    "Don't show me again": "不再显示",
     "Edit project info": "编辑项目信息",
-    "Empty template": "空白模板",
     "English name": "英文名称",
     "Help and support": "帮助与支持",
     "High speed rail": "高速铁路",
@@ -269,7 +235,6 @@
     "No service type": "没有服务类型",
     "No train service at this station": "本站没有列车服务",
     "None": "无",
-    "now and enjoy an even better rail map design experience!": "，享受更好的线路图设计体验！",
     "On the left": "靠左",
     "On the right": "靠右",
     "Open selected": "打开选中项目",
@@ -288,8 +253,6 @@
     "Rotate clockwise": "顺时针旋转",
     "Saved projects": "保存的项目",
     "Secondary names": "次要名称",
-    "Select canvas": "选择画布",
-    "Set as midpoint": "设置为半环站",
     "Show border": "显示边框",
     "Span digits over rows": "跨行显示数字",
     "Station": "车站",
@@ -299,19 +262,15 @@
     "Station name": "车站名称",
     "Suspended": "暂停服务",
     "Target station": "目标车站",
-    "Temporary": "临时",
     "Terms and conditions": "条款及细则",
     "Text position": "换乘文字位置",
     "Through": "贯通运营",
-    "Try out": "马上试用",
     "Unable to connect to main line.": "无法连接至主线。",
     "Unable to disconnect from main line.": "无法从主线断开。",
     "Unable to open project": "无法打开项目",
     "Unable to remove this station.": "无法删除此车站。",
     "Under construction": "建设中",
     "Unknown": "未知",
-    "View": "查看",
-    "Visit": "访问",
     "Visit GitHub": "访问GitHub",
     "You have reached the maximum number of projects.": "您已到达项目数量上限。",
     "CanvasType": {
@@ -343,8 +302,6 @@
     "Move up": "向上移动",
     "Route": "线路",
     "Show canvas": "显示画布",
-    "Text on the left": "换乘文字在左",
-    "Text on the right": "换乘文字在右",
     "Zoom in": "放大",
     "Zoom out": "缩小",
     "Unable to draw this share track.": "无法绘制此共线区间。"
