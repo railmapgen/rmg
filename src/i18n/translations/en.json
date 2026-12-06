@@ -15,7 +15,6 @@
         "showBorder": "Show border",
         "scale": "Scale",
         "format": "Format",
-        "pleaseSelect": "Please select...",
         "png": "PNG",
         "svg": "SVG (web use)",
         "downloadOne": "Download current station",
@@ -24,27 +23,12 @@
     "GridTabs": {
         "main": "Main line",
         "branch": "Branch",
-        "external": "External line",
-        "addStation": "Add station",
-        "editLine": "Edit line section"
-    },
-    "StationAgGrid": {
-        "num": "Station code",
-        "zhName": "Chinese station name",
-        "enName": "English station name",
-        "interchange": "Interchange",
-        "coline": "Track sharing"
+        "external": "External line"
     },
     "StyleSidePanel": {
-        "header": "Edit style",
         "layout": {
             "title": "Layout",
             "canvasHeight": "Canvas height",
-            "destinationWidth": "Destination width",
-            "runinWidth": "Running-in width",
-            "railmapWidth": "Rail map width",
-            "indoorWidth": "Indoor width",
-            "platformWidth": "Platform width",
             "verticalPosition": "Vertical position",
             "branchSpacing": "Branch spacing",
             "branchSpacingLoop": "Vertical padding",
@@ -109,10 +93,6 @@
         }
     },
     "BranchSidePanel": {
-        "header": "Edit line section",
-        "branch": {
-            "title": "Branch"
-        },
         "coline": {
             "title": "Track sharing",
             "add": "Add sharing track"
@@ -129,8 +109,6 @@
         "info": {
             "title": "Station info",
             "num": "Station code",
-            "zhName": "Chinese station name",
-            "enName": "English station name",
             "zhSecondary": "Chinese secondary",
             "enSecondary": "English secondary"
         },
@@ -141,16 +119,11 @@
             "outSystem": "Out-of-system interchange",
             "addGroup": "Add interchange group",
             "noInterchanges": "No interchanges",
-            "zhName": "Chinese line name",
-            "enName": "English line name",
             "add": "Add interchange",
             "copy": "Copy interchange",
             "remove": "Delete interchange"
         },
         "branch": {
-            "type": "Type",
-            "through": "Through service",
-            "nonThrough": "Non-through service",
             "firstStation": "First station",
             "position": "Position",
             "upper": "Upper",
@@ -168,20 +141,15 @@
             "oneLine": "Display Chinese and English in one line",
             "intPadding": "Padding between station name and interchange box",
             "intPaddingApplyGlobal": "Apply to all stations",
-            "apply": "Apply",
             "characterSpacing": "Station name letter spacing"
         },
         "footer": {
-            "current": "Set as current",
             "remove": "Delete"
         }
     },
     "AddStationModal": {
         "title": "Add station",
         "where": "Target location",
-        "main": "Main line",
-        "branch": "Branch",
-        "external": "External line",
         "preposition": "Preposition",
         "before": "Before",
         "after": "After",
@@ -203,9 +171,6 @@
     "AutoNumModal": {
         "title": "Station auto numbering",
         "where": "Target location",
-        "main": "Main line",
-        "branch": "Branch",
-        "external": "External line",
         "from": "Starting index",
         "maxLength": "Number of digits",
         "sort": "Sorting",
@@ -228,10 +193,8 @@
     },
     "Branches": "Branch",
     "Station Chinese name": "Chinese station name",
-    "Don't show me again": "Don't show again",
     "Station English name": "English station name",
     "High speed rail": "High-speed rail",
     "Route": "Line",
-    "Circle line": "Loop line",
     "Through": "Through service"
 }
