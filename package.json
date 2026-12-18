@@ -11,7 +11,7 @@
         "@mantine/hooks": "^9.9.1",
         "@railmapgen/mantine-components": "^1.1.3",
         "@railmapgen/rmg-palette-resources": "^3.0.4",
-        "@railmapgen/rmg-runtime": "^13.2.0",
+        "@railmapgen/rmg-runtime": "^13.3.0",
         "@railmapgen/rmg-translate": "^3.5.5",
         "@railmapgen/svg-assets": "^8.1.0",
         "@reduxjs/toolkit": "^2.16.0",

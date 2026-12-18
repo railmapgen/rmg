@@ -1,20 +1,8 @@
-export const downloadAs = (filename: string, type: string, data: any) => {
-    const blob = new Blob([data], { type });
-    downloadBlobAs(filename, blob);
-};
+import rmgRuntime from '@railmapgen/rmg-runtime';
 
-export const downloadBlobAs = (filename: string, blob: Blob) => {
-    const url = window.URL.createObjectURL(blob);
+export const downloadAs = (filename: string, type: string, data: any) => rmgRuntime.downloadAs(filename, type, data);
 
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-
-    document.body.removeChild(a);
-    window.URL.revokeObjectURL(url);
-};
+export const downloadBlobAs = (filename: string, blob: Blob) => rmgRuntime.downloadBlobAs(filename, blob);
 
 export const readFileAsText = (file: File) => {
     return new Promise((resolve: (text: string) => void) => {

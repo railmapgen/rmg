@@ -16,7 +16,7 @@ const mockStore = createTestStore({
     },
 });
 
-const downloadAsSpy = vi.spyOn(utils, 'downloadAs').mockReturnValue();
+const downloadAsSpy = vi.spyOn(utils, 'downloadAs').mockResolvedValue();
 
 describe('DownloadActions', () => {
     it.skip('Can download configuration file as expected', async () => {
