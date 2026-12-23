@@ -40,7 +40,6 @@
         "postcss": "^8.5.35",
         "postcss-preset-mantine": "^1.18.0",
         "postcss-simple-vars": "^7.0.1",
-        "prettier": "^3.10.3",
         "typescript": "^7.1.2",
         "vite": "^8.4.5",
         "vitest": "^5.1.2"

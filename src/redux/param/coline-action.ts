@@ -1,5 +1,5 @@
 import { nanoid } from 'nanoid';
-import type { ColineColours, ColineInfo, StationDict } from '../../constants/constants';
+import type { ColineColours, StationDict } from '../../constants/constants';
 import type { RootDispatch, RootState } from '../index';
 import { setColine } from './param-slice';
 
@@ -112,13 +112,9 @@ export const findAllColinesInBranch = (branchIndex: number) => {
         const branch = branches[branchIndex];
 
         if (branch) {
-            return Object.entries(coline).reduce<Record<string, ColineInfo>>((acc, cur) => {
-                if (branch.includes(cur[1].from) && branch.includes(cur[1].to)) {
-                    return { ...acc, [cur[0]]: cur[1] };
-                } else {
-                    return { ...acc };
-                }
-            }, {});
+            return Object.fromEntries(
+                Object.entries(coline).filter(([, info]) => branch.includes(info.from) && branch.includes(info.to))
+            );
         } else {
             return {};
         }
@@ -134,13 +130,9 @@ export const removeInvalidColineOnRemoveStation = (deleteStnId: string) => {
 
         if (Object.keys(colineInfo).length === 0) return;
 
-        const nextColine = Object.entries(colineInfo).reduce<Record<string, ColineInfo>>((acc, cur) => {
-            if (cur[1].from !== deleteStnId && cur[1].to !== deleteStnId) {
-                return { ...acc, [cur[0]]: cur[1] };
-            } else {
-                return { ...acc };
-            }
-        }, {});
+        const nextColine = Object.fromEntries(
+            Object.entries(colineInfo).filter(([, info]) => info.from !== deleteStnId && info.to !== deleteStnId)
+        );
 
         dispatch(setColine(nextColine));
     };

@@ -90,13 +90,9 @@ const LoopSHMetro = (props: { bank_angle: boolean; canvas: CanvasType.RailMap | 
         225 + verticalPadding,
         svg_height - 75 - (canvas === CanvasType.RailMap ? 0 : 125) - verticalPadding,
     ] as [number, number];
-    const ys = Object.keys(y_shares).reduce(
-        (acc, cur) => ({
-            ...acc,
-            [cur]: line_ys[0] + y_shares[cur] * (line_ys[1] - line_ys[0]),
-        }),
-        {} as typeof y_shares
-    );
+    const ys = Object.fromEntries(
+        Object.keys(y_shares).map(cur => [cur, line_ys[0] + y_shares[cur] * (line_ys[1] - line_ys[0])] as const)
+    ) as typeof y_shares;
     const line_xs = [
         // in railmap and bank, we need to add extra padding for the 45-degree angle
         // also if there are branches, we need to leave additional spaces
@@ -109,13 +105,11 @@ const LoopSHMetro = (props: { bank_angle: boolean; canvas: CanvasType.RailMap | 
             line_xs_branches[1]
         ),
     ] as [number, number];
-    const xs_loop = Object.keys(x_shares_loop).reduce(
-        (acc, cur) => ({
-            ...acc,
-            [cur]: line_xs[0] + x_shares_loop[cur] * (line_xs[1] - line_xs[0]),
-        }),
-        {} as typeof x_shares_loop
-    );
+    const xs_loop = Object.fromEntries(
+        Object.keys(x_shares_loop).map(
+            cur => [cur, line_xs[0] + x_shares_loop[cur] * (line_xs[1] - line_xs[0])] as const
+        )
+    ) as typeof x_shares_loop;
 
     // bank the right, bottom, left side if bank_angle
     const bank = (bank_angle ? { l: 1, r: -1 }[direction] : 0) as -1 | 0 | 1;

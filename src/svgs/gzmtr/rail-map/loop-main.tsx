@@ -24,41 +24,36 @@ export default function LoopMain() {
 
     const xShares = useMemo(() => {
         console.log('computing x shares');
-        return stationsInScope.reduce<Record<string, number>>((acc, cur, idx, arr) => {
-            let share: number;
-            if (idx < halfStationCount) {
-                share = halfStationCount - idx - 1;
-            } else {
-                share = idx - halfStationCount;
-                if (arr.length & 1) {
-                    share += 0.5;
+        return Object.fromEntries(
+            stationsInScope.map((cur, idx, arr) => {
+                let share: number;
+                if (idx < halfStationCount) {
+                    share = halfStationCount - idx - 1;
+                } else {
+                    share = idx - halfStationCount;
+                    if (arr.length & 1) {
+                        share += 0.5;
+                    }
                 }
-            }
-            return { ...acc, [cur]: share };
-        }, {});
+                return [cur, share] as const;
+            })
+        );
     }, [stationsInScope.toString()]);
 
     const yGap = (branchSpacingPct * svgH * 2) / 100;
     const lineXs = getLineXs(svgWidths[CanvasType.RailMap], paddingPercentage, halfStationCount, yGap);
     const stationGap = (lineXs[1] - lineXs[0]) / (halfStationCount - 1);
-    const xs = Object.keys(xShares).reduce(
-        (acc, cur) => ({
-            ...acc,
-            [cur]: lineXs[0] + xShares[cur] * stationGap,
-        }),
-        {} as typeof xShares
-    );
+    const xs = Object.fromEntries(
+        Object.keys(xShares).map(cur => [cur, lineXs[0] + xShares[cur] * stationGap] as const)
+    ) as typeof xShares;
 
     const yShares = useMemo(() => {
         console.log('computing y shares');
-        return stationsInScope.reduce<Record<string, number>>((acc, cur, idx) => {
-            return { ...acc, [cur]: idx < halfStationCount ? 1 : -1 };
-        }, {});
+        return Object.fromEntries(stationsInScope.map((cur, idx) => [cur, idx < halfStationCount ? 1 : -1] as const));
     }, [stationsInScope.toString()]);
-    const ys = Object.keys(yShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: (-yShares[cur] * yGap) / 2 }),
-        {} as typeof yShares
-    );
+    const ys = Object.fromEntries(
+        Object.keys(yShares).map(cur => [cur, (-yShares[cur] * yGap) / 2] as const)
+    ) as typeof yShares;
 
     const stnStates = getStationStates(stationsInScope, clockwise ?? false, currentStation, midpointStation);
 

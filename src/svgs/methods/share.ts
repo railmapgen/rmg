@@ -11,16 +11,14 @@ export const adjacencyList = (
     leftW: (stnList: { [stnId: string]: StationInfo }, stnId: string) => number,
     rightW: (stnList: { [stnId: string]: StationInfo }, stnId: string) => number
 ) => {
-    return Object.keys(stnList).reduce(
-        (acc, cur) => ({
-            ...acc,
-            [cur]: stnList[cur].children.reduce(
-                (a, c) => ({ ...a, [c]: 1 + leftW(stnList, c) + rightW(stnList, cur) }),
-                {}
+    return Object.fromEntries(
+        Object.keys(stnList).map(cur => [
+            cur,
+            Object.fromEntries(
+                stnList[cur].children.map(child => [child, 1 + leftW(stnList, child) + rightW(stnList, cur)])
             ),
-        }),
-        {} as { [from: string]: { [to: string]: number } }
-    );
+        ])
+    ) as { [from: string]: { [to: string]: number } };
 };
 
 /**
@@ -116,21 +114,19 @@ export const getStnState = (
     direction: 'l' | 'r'
 ): { [stnId: string]: -1 | 0 | 1 } => {
     console.log("computing stations' states");
-    return [...new Set(([] as string[]).concat(...routes))].reduce(
-        (acc, cur: string) => ({
-            ...acc,
-            [cur]:
-                cur === currentId
-                    ? 0
-                    : (
-                            direction === ShortDirection.right
-                                ? _isSuccessor(currentId, cur, routes)
-                                : _isPredecessor(currentId, cur, routes)
-                        )
-                      ? 1
-                      : -1,
-        }),
-        {}
+    return Object.fromEntries(
+        [...new Set(([] as string[]).concat(...routes))].map((cur: string) => [
+            cur,
+            cur === currentId
+                ? 0
+                : (
+                        direction === ShortDirection.right
+                            ? _isSuccessor(currentId, cur, routes)
+                            : _isPredecessor(currentId, cur, routes)
+                    )
+                  ? 1
+                  : -1,
+        ])
     );
 };
 

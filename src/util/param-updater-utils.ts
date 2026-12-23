@@ -3,6 +3,7 @@ import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
 import { nanoid } from 'nanoid';
 import {
     CanvasType,
+    type ColineInfo,
     type InterchangeGroup,
     type Name,
     type Note,
@@ -229,7 +230,7 @@ export const updateParam = (param: { [x: string]: any }) => {
     // Version 5.0.0-19
     // convert list of coline to key-value pairs
     if (Array.isArray(param.coline)) {
-        param.coline = param.coline.reduce((acc, cur) => ({ ...acc, [nanoid(4)]: cur }), {});
+        param.coline = Object.fromEntries(param.coline.map((cur: ColineInfo) => [nanoid(4), cur]));
     }
 
     // Version 5.0.4

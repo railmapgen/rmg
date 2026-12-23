@@ -107,10 +107,9 @@ const MainGZMTR = () => {
 
     const xShares = useMemo(() => {
         console.log('computing x shares');
-        return Object.keys(stationList).reduce(
-            (acc, cur) => ({ ...acc, [cur]: getXShare(cur, adjMat, branches) }),
-            {} as { [stnId: string]: number }
-        );
+        return Object.fromEntries(
+            Object.keys(stationList).map(cur => [cur, getXShare(cur, adjMat, branches)] as const)
+        ) as { [stnId: string]: number };
     }, [branches.toString(), JSON.stringify(adjMat)]);
 
     const criticalPath = criticalPathMethod('linestart', 'lineend', adjMat);
@@ -126,29 +125,30 @@ const MainGZMTR = () => {
                   (svgWidths[CanvasType.RailMap] * paddingPercentage) / 100,
                   svgWidths[CanvasType.RailMap] * (1 - paddingPercentage / 100) - 65,
               ];
-    const xs = Object.keys(xShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: lineXs[0] + (xShares[cur] / realCP.len) * (lineXs[1] - lineXs[0]) }),
-        {} as typeof xShares
-    );
+    const xs = Object.fromEntries(
+        Object.keys(xShares).map(
+            cur => [cur, lineXs[0] + (xShares[cur] / realCP.len) * (lineXs[1] - lineXs[0])] as const
+        )
+    ) as typeof xShares;
 
     const yShares = useMemo(() => {
         console.log('computing y shares');
         return Object.keys(stationList).reduce(
             (acc, cur) => {
                 if (branches[0].includes(cur)) {
-                    return { ...acc, [cur]: 0 };
+                    acc[cur] = 0;
                 } else {
                     const branchOfStn = branches.slice(1).filter(branch => branch.includes(cur))[0];
-                    return { ...acc, [cur]: stationList[branchOfStn[0]].children.indexOf(branchOfStn[1]) ? -2 : 2 };
+                    acc[cur] = stationList[branchOfStn[0]].children.indexOf(branchOfStn[1]) ? -2 : 2;
                 }
+                return acc;
             },
             {} as { [stnId: string]: number }
         );
     }, [deps]);
-    const ys = Object.keys(yShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: (-yShares[cur] * branchSpacingPct * svgH) / 200 }),
-        {} as typeof yShares
-    );
+    const ys = Object.fromEntries(
+        Object.keys(yShares).map(cur => [cur, (-yShares[cur] * branchSpacingPct * svgH) / 200] as const)
+    ) as typeof yShares;
 
     const stnStates = useMemo(
         () => getStnState(currentStationIndex, routes, direction),
@@ -166,13 +166,11 @@ const MainGZMTR = () => {
             { main: [], pass: [] } as { main: string[][]; pass: string[][] }
         );
 
-    const paths = (Object.keys(linePaths) as (keyof ReturnType<typeof drawLine>)[]).reduce(
-        (acc, cur) => ({
-            ...acc,
-            [cur]: linePaths[cur].map(stns => _linePath(stns, xs, ys)),
-        }),
-        {} as { [key in keyof ReturnType<typeof drawLine>]: string[] }
-    );
+    const paths = Object.fromEntries(
+        (Object.keys(linePaths) as (keyof ReturnType<typeof drawLine>)[]).map(
+            cur => [cur, linePaths[cur].map(stns => _linePath(stns, xs, ys))] as const
+        )
+    ) as { [key in keyof ReturnType<typeof drawLine>]: string[] };
 
     const lineBoxOffset = lineBoxWidth + 20; // default is 65
 

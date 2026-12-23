@@ -52,14 +52,7 @@ export const getNormalNextStations = (
             direction === 'l' ? route.slice(0, currentStationIndex).toReversed() : route.slice(currentStationIndex + 1);
         const viaStations = comingStations
             .filter(station => !['linestart', 'lineend'].includes(station))
-            .reduce<string[]>((acc, cur) => {
-                if (stationList[cur].transfer.groups[0].lines?.length) {
-                    // interchange station
-                    return [...acc, cur];
-                } else {
-                    return acc;
-                }
-            }, [])
+            .filter(cur => stationList[cur].transfer.groups[0].lines?.length)
             .slice(0, 3);
         return { nextStations, viaStations };
     } else {
@@ -79,17 +72,13 @@ export const getLoopNextViaStations = (
     const currentStationIndex = sortedStations.indexOf(currentStation);
     const comingStations = [...sortedStations, ...sortedStations].slice(currentStationIndex + 1);
     const nextStations = [comingStations[0]];
-    const comingInterchangeStations = comingStations.slice(1).reduce<string[]>((acc, cur) => {
-        if (stationList[cur].transfer.groups[0].lines?.length) {
+    const comingInterchangeStations = comingStations.slice(1).filter(
+        cur =>
             // interchange station
-            return [...acc, cur];
-        } else if (stationList[cur].loop_pivot) {
+            stationList[cur].transfer.groups[0].lines?.length ||
             // pivot station (non-interchange)
-            return [...acc, cur];
-        } else {
-            return acc;
-        }
-    }, []);
+            stationList[cur].loop_pivot
+    );
     const viaStations = midpointStation
         ? [...comingInterchangeStations.slice(0, 2), midpointStation]
         : comingInterchangeStations.slice(0, 3);

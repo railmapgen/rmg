@@ -45,13 +45,14 @@ export const getStationStates = (
                 ? orderedStations.slice(currentIndex, midpointIndex + 1)
                 : [...orderedStations.slice(currentIndex), ...orderedStations.slice(0, midpointIndex + 1)];
     }
-    return orderedStations.reduce<Record<string, StationState>>((acc, cur, idx) => {
-        if (currentIndex === idx) {
-            return { ...acc, [cur]: StationState.CURRENT };
-        } else if (reachableStations.includes(cur)) {
-            return { ...acc, [cur]: StationState.FUTURE };
-        } else {
-            return { ...acc, [cur]: StationState.PASSED };
-        }
-    }, {});
+    return Object.fromEntries(
+        orderedStations.map((cur, idx) => [
+            cur,
+            currentIndex === idx
+                ? StationState.CURRENT
+                : reachableStations.includes(cur)
+                  ? StationState.FUTURE
+                  : StationState.PASSED,
+        ])
+    );
 };

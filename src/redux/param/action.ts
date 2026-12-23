@@ -47,49 +47,53 @@ export const setStationsBulk = (stations: StationDict) => {
 export const reverseStations = (flipBranch = false) => {
     return (dispatch: RootDispatch, getState: () => RootState) => {
         const { stn_list } = getState().param;
-        const newStationList = Object.keys(stn_list).reduce(
-            (acc, stnId) => ({
-                ...acc,
-                [stnId]: (id => {
-                    switch (id) {
-                        case 'linestart':
-                            return {
-                                ...stn_list.lineend,
-                                parents: [],
-                                children: flipBranch ? stn_list.lineend.parents : stn_list.lineend.parents.toReversed(),
-                                branch: { right: stn_list.lineend.branch?.left },
-                            };
-                        case 'lineend':
-                            return {
-                                ...stn_list.linestart,
-                                parents: flipBranch
-                                    ? stn_list.linestart.children
-                                    : stn_list.linestart.children.toReversed(),
-                                children: [],
-                                branch: { left: stn_list.linestart.branch?.right },
-                            };
-                        default: {
-                            const mappedParents = stn_list[id].children.map(id =>
-                                id === 'linestart' ? 'lineend' : id === 'lineend' ? 'linestart' : id
-                            );
-                            const mappedChildren = stn_list[id].parents.map(id =>
-                                id === 'linestart' ? 'lineend' : id === 'lineend' ? 'linestart' : id
-                            );
-                            return {
-                                ...stn_list[id],
-                                parents: flipBranch ? mappedParents : mappedParents.reverse(),
-                                children: flipBranch ? mappedChildren : mappedChildren.reverse(),
-                                branch: {
-                                    left: stn_list[id].branch?.right,
-                                    right: stn_list[id].branch?.left,
-                                },
-                            };
-                        }
-                    }
-                })(stnId),
-            }),
-            {} as StationDict
-        );
+        const newStationList = Object.fromEntries(
+            Object.keys(stn_list).map(
+                stnId =>
+                    [
+                        stnId,
+                        (id => {
+                            switch (id) {
+                                case 'linestart':
+                                    return {
+                                        ...stn_list.lineend,
+                                        parents: [],
+                                        children: flipBranch
+                                            ? stn_list.lineend.parents
+                                            : stn_list.lineend.parents.toReversed(),
+                                        branch: { right: stn_list.lineend.branch?.left },
+                                    };
+                                case 'lineend':
+                                    return {
+                                        ...stn_list.linestart,
+                                        parents: flipBranch
+                                            ? stn_list.linestart.children
+                                            : stn_list.linestart.children.toReversed(),
+                                        children: [],
+                                        branch: { left: stn_list.linestart.branch?.right },
+                                    };
+                                default: {
+                                    const mappedParents = stn_list[id].children.map(id =>
+                                        id === 'linestart' ? 'lineend' : id === 'lineend' ? 'linestart' : id
+                                    );
+                                    const mappedChildren = stn_list[id].parents.map(id =>
+                                        id === 'linestart' ? 'lineend' : id === 'lineend' ? 'linestart' : id
+                                    );
+                                    return {
+                                        ...stn_list[id],
+                                        parents: flipBranch ? mappedParents : mappedParents.reverse(),
+                                        children: flipBranch ? mappedChildren : mappedChildren.reverse(),
+                                        branch: {
+                                            left: stn_list[id].branch?.right,
+                                            right: stn_list[id].branch?.left,
+                                        },
+                                    };
+                                }
+                            }
+                        })(stnId),
+                    ] as const
+            )
+        ) as StationDict;
         dispatch(setStationsBulk(newStationList));
     };
 };
@@ -621,15 +625,19 @@ export const autoNumbering = (branchIndex: number, from: number, maxLength = 2, 
         const branch = branches[branchIndex]?.slice(1, -1);
 
         if (branch) {
-            const nextStationList = branch.reduce((acc, cur, idx) => {
-                return {
-                    ...acc,
-                    [cur]: {
-                        ...stationList[cur],
-                        num: (from + idx * (sort === 'desc' ? -1 : 1)).toString().padStart(maxLength, '0'),
-                    },
-                };
-            }, stationList);
+            const nextStationList = Object.fromEntries([
+                ...Object.entries(stationList),
+                ...branch.map(
+                    (cur, idx) =>
+                        [
+                            cur,
+                            {
+                                ...stationList[cur],
+                                num: (from + idx * (sort === 'desc' ? -1 : 1)).toString().padStart(maxLength, '0'),
+                            },
+                        ] as const
+                ),
+            ]) as typeof stationList;
 
             dispatch(setStationsBulk(nextStationList));
         }

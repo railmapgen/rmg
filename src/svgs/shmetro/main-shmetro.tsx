@@ -29,19 +29,19 @@ const MainSHMetro = () => {
 
     const xShares = useMemo(() => {
         console.log('computing x shares');
-        return Object.keys(param.stn_list).reduce(
-            (acc, cur) => ({ ...acc, [cur]: getXShareMTR(cur, adjMat, branches) }),
-            {} as { [stnId: string]: number }
-        );
+        return Object.fromEntries(
+            Object.keys(param.stn_list).map(cur => [cur, getXShareMTR(cur, adjMat, branches)] as const)
+        ) as { [stnId: string]: number };
     }, [branches.toString(), JSON.stringify(adjMat)]);
     const lineXs: [number, number] = [
         (param.svgWidth.railmap * param.padding) / 100,
         param.svgWidth.railmap * (1 - param.padding / 100),
     ];
-    const xs = Object.keys(xShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: lineXs[0] + (xShares[cur] / realCP.len) * (lineXs[1] - lineXs[0]) }),
-        {} as typeof xShares
-    );
+    const xs = Object.fromEntries(
+        Object.keys(xShares).map(
+            cur => [cur, lineXs[0] + (xShares[cur] / realCP.len) * (lineXs[1] - lineXs[0])] as const
+        )
+    ) as typeof xShares;
 
     // const yShares = React.useMemo(
     //     () => {
@@ -59,24 +59,22 @@ const MainSHMetro = () => {
         return Object.keys(stn_list).reduce(
             (acc, cur) => {
                 if (branches[0].includes(cur)) {
-                    return { ...acc, [cur]: 0 };
+                    acc[cur] = 0;
                 } else {
                     const branchOfStn = branches.slice(1).filter(branch => branch.includes(cur))[0];
-                    return { ...acc, [cur]: stn_list[branchOfStn[0]].children.indexOf(branchOfStn[1]) ? -3 : 3 };
+                    acc[cur] = stn_list[branchOfStn[0]].children.indexOf(branchOfStn[1]) ? -3 : 3;
                 }
+                return acc;
             },
             {} as { [stnId: string]: number }
         );
     }, [deps]);
 
     // filter out all negative yShares to draw the traditional railmap w/o coline and its branches
-    const lineYShares = Object.entries(yShares)
-        .filter(([, v]) => v >= 0)
-        .reduce((acc, [k, v]) => ({ ...acc, [k]: v }), {} as typeof yShares);
-    const lineYs = Object.keys(lineYShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: (-lineYShares[cur] * branchSpacingPct * svg_height) / 300 }),
-        {} as typeof yShares
-    );
+    const lineYShares = Object.fromEntries(Object.entries(yShares).filter(([, value]) => value >= 0)) as typeof yShares;
+    const lineYs = Object.fromEntries(
+        Object.keys(lineYShares).map(cur => [cur, (-lineYShares[cur] * branchSpacingPct * svg_height) / 300] as const)
+    ) as typeof yShares;
 
     const stnStates = useMemo(
         () => getStnState(param.current_stn_idx, routes, param.direction),
@@ -108,33 +106,34 @@ const MainSHMetro = () => {
             { main: [], pass: [] } as { main: string[][]; pass: string[][] }
         );
 
-    const paths = servicesPresent.reduce(
-        (acc, service) => ({
-            ...acc,
-            [service]: (Object.keys(linePaths) as (keyof ReturnType<typeof drawLine>)[]).reduce(
-                (acc, cur) => ({
-                    ...acc,
-                    [cur]: linePaths[cur]
-                        .map(stns =>
-                            _linePath(
-                                stns,
-                                cur,
-                                xs,
-                                lineYs,
-                                direction,
-                                service,
-                                servicesPresent.length,
-                                stn_list
-                                // info_panel_type === 'sh2020' ? 'rightangle' : 'diagonal'
-                            )
-                        )
-                        .filter(path => path !== ''),
-                }),
-                {} as servicesPath
+    const paths = Object.fromEntries(
+        servicesPresent.map(service => [
+            service,
+            Object.fromEntries(
+                (Object.keys(linePaths) as (keyof ReturnType<typeof drawLine>)[]).map(
+                    cur =>
+                        [
+                            cur,
+                            linePaths[cur]
+                                .map(stns =>
+                                    _linePath(
+                                        stns,
+                                        cur,
+                                        xs,
+                                        lineYs,
+                                        direction,
+                                        service,
+                                        servicesPresent.length,
+                                        stn_list
+                                        // info_panel_type === 'sh2020' ? 'rightangle' : 'diagonal'
+                                    )
+                                )
+                                .filter(path => path !== ''),
+                        ] as const
+                )
             ),
-        }),
-        {} as Paths
-    );
+        ])
+    ) as unknown as Paths;
 
     return (
         <g

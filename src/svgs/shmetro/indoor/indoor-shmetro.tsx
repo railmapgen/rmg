@@ -90,25 +90,26 @@ const IndoorSHMetro = () => {
 
     const xShares = useMemo(() => {
         console.log('computing x shares');
-        return Object.keys(param.stn_list).reduce(
-            (acc, cur) => ({ ...acc, [cur]: getXShareMTR(cur, adjMat, branches) }),
-            {} as { [stnId: string]: number }
-        );
+        return Object.fromEntries(
+            Object.keys(param.stn_list).map(cur => [cur, getXShareMTR(cur, adjMat, branches)] as const)
+        ) as { [stnId: string]: number };
     }, [branches.toString(), JSON.stringify(adjMat)]);
     const lineXs: [number, number] = [
         (param.svgWidth.indoor * param.padding) / 100,
         param.svgWidth.indoor * (1 - param.padding / 100),
     ];
-    const xs = Object.keys(xShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: lineXs[0] + (xShares[cur] / realCP.len) * (lineXs[1] - lineXs[0]) }),
-        {} as typeof xShares
-    );
+    const xs = Object.fromEntries(
+        Object.keys(xShares).map(
+            cur => [cur, lineXs[0] + (xShares[cur] / realCP.len) * (lineXs[1] - lineXs[0])] as const
+        )
+    ) as typeof xShares;
 
     const yShares = useMemo(() => StationsSHMetro.getYShares(param.stn_list), [deps]);
-    const ys = Object.keys(yShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: (yShares[cur] * param.branchSpacingPct * param.svg_height) / 200 }),
-        {} as typeof yShares
-    );
+    const ys = Object.fromEntries(
+        Object.keys(yShares).map(
+            cur => [cur, (yShares[cur] * param.branchSpacingPct * param.svg_height) / 200] as const
+        )
+    ) as typeof yShares;
 
     const stnStates = useMemo(
         () => getStnState(param.current_stn_idx, routes, param.direction),

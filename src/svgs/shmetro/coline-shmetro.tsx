@@ -46,23 +46,25 @@ export const ColineSHMetro = (props: Props) => {
         return Object.keys(stn_list).reduce(
             (acc, cur) => {
                 if (branches[0].includes(cur)) {
-                    return { ...acc, [cur]: 0 };
+                    acc[cur] = 0;
                 } else {
                     const branchOfStn = branches.slice(1).filter(branch => branch.includes(cur))[0];
-                    return { ...acc, [cur]: stn_list[branchOfStn[0]].children.indexOf(branchOfStn[1]) ? -3 : 3 };
+                    acc[cur] = stn_list[branchOfStn[0]].children.indexOf(branchOfStn[1]) ? -3 : 3;
                 }
+                return acc;
             },
             {} as { [stnId: string]: number }
         );
     }, [deps]);
     // filter out all positive yShares to draw the railmap w/ coline and its branches
-    const colineYShares = Object.entries(yShares)
-        .filter(([, v]) => v <= 0)
-        .reduce((acc, [k, v]) => ({ ...acc, [k]: v }), {} as typeof yShares);
-    const colineYs = Object.keys(colineYShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: (-colineYShares[cur] * branchSpacingPct * svg_height) / 300 }),
-        {} as typeof yShares
-    );
+    const colineYShares = Object.fromEntries(
+        Object.entries(yShares).filter(([, value]) => value <= 0)
+    ) as typeof yShares;
+    const colineYs = Object.fromEntries(
+        Object.keys(colineYShares).map(
+            cur => [cur, (-colineYShares[cur] * branchSpacingPct * svg_height) / 300] as const
+        )
+    ) as typeof yShares;
 
     // coline color and all stations in the coline segments
     const colineStns = useMemo(
@@ -77,34 +79,35 @@ export const ColineSHMetro = (props: Props) => {
         [JSON.stringify(colineInfo), current_stn_idx, direction, deps]
     );
 
-    const colinePaths = servicesPresent.reduce(
-        (acc, service) => ({
-            ...acc,
-            [service]: (Object.keys(colineStns) as (keyof ReturnType<typeof drawLine>)[]).reduce(
-                (acc, cur) => ({
-                    ...acc,
-                    [cur]: colineStns[cur]
-                        .map(colineStn => ({
-                            path: _linePath(
-                                colineStn.linePath,
-                                cur,
-                                xs,
-                                colineYs,
-                                direction,
-                                service,
-                                servicesPresent.length,
-                                stn_list,
-                                'diagonal'
-                            ),
-                            colors: colineStn.colors,
-                        }))
-                        .filter(colineStn => colineStn.path !== ''),
-                }),
-                {} as ColineServicesPath
+    const colinePaths = Object.fromEntries(
+        servicesPresent.map(service => [
+            service,
+            Object.fromEntries(
+                (Object.keys(colineStns) as (keyof ReturnType<typeof drawLine>)[]).map(
+                    cur =>
+                        [
+                            cur,
+                            colineStns[cur]
+                                .map(colineStn => ({
+                                    path: _linePath(
+                                        colineStn.linePath,
+                                        cur,
+                                        xs,
+                                        colineYs,
+                                        direction,
+                                        service,
+                                        servicesPresent.length,
+                                        stn_list,
+                                        'diagonal'
+                                    ),
+                                    colors: colineStn.colors,
+                                }))
+                                .filter(colineStn => colineStn.path !== ''),
+                        ] as const
+                )
             ),
-        }),
-        {} as ColinePath
-    );
+        ])
+    ) as unknown as ColinePath;
 
     // only display coline stations when coline in effect
     const colineStations = calculateColineStations(
@@ -129,7 +132,7 @@ export const ColineSHMetro = (props: Props) => {
             <ColineStationGroup
                 stnIds={Object.entries(yShares)
                     .filter(([, v]) => v < 0)
-                    .reduce((acc, [k]) => [...acc, k], [] as string[])
+                    .map(([k]) => k)
                     .filter(stnId => !['linestart', 'lineend'].includes(stnId))
                     .filter(stnId => stn_list[stnId].services.length !== 0)
                     .filter(stnId => colineStations.includes(stnId))}
@@ -342,17 +345,19 @@ const ColineStationGroup = (props: StationGroupProps) => {
         () => calculateColineStations(Object.values(coline), branches),
         [JSON.stringify(coline), deps]
     );
-    const colors = stnIds.reduce(
-        (acc, stnId) => ({
-            ...acc,
-            [stnId]: colines
-                .filter(coline => coline.linePath.includes(stnId))
-                .flatMap(coline => coline.colors)
-                // TODO-coline: support multiple colines
-                .at(0) ?? [...theme, ...line_name],
-        }),
-        {} as { [stnId: string]: ColineColours }
-    );
+    const colors = Object.fromEntries(
+        stnIds.map(
+            stnId =>
+                [
+                    stnId,
+                    colines
+                        .filter(coline => coline.linePath.includes(stnId))
+                        .flatMap(coline => coline.colors)
+                        // TODO-coline: support multiple colines
+                        .at(0) ?? [...theme, ...line_name],
+                ] as const
+        )
+    ) as { [stnId: string]: ColineColours };
 
     return (
         <g id="stations_in_coline">

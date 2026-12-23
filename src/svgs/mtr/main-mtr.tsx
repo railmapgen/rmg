@@ -43,28 +43,27 @@ const MainMTR = () => {
 
     const xShares = useMemo(() => {
         console.log('computing x shares');
-        return Object.keys(stationList).reduce(
-            (acc, cur) => ({ ...acc, [cur]: getXShareMTR(cur, adjMat, branches) }),
-            {} as { [stnId: string]: number }
-        );
+        return Object.fromEntries(
+            Object.keys(stationList).map(cur => [cur, getXShareMTR(cur, adjMat, branches)] as const)
+        ) as { [stnId: string]: number };
     }, [branches.toString(), JSON.stringify(adjMat)]);
     const lineXs: [number, number] = [
         (svgWidths[CanvasType.RailMap] * paddingPercentage) / 100,
         svgWidths[CanvasType.RailMap] * (1 - paddingPercentage / 100),
     ];
-    const xs = Object.keys(xShares).reduce(
-        (acc, cur) => ({ ...acc, [cur]: lineXs[0] + (xShares[cur] / realCP.len) * (lineXs[1] - lineXs[0]) }),
-        {} as typeof xShares
-    );
+    const xs = Object.fromEntries(
+        Object.keys(xShares).map(
+            cur => [cur, lineXs[0] + (xShares[cur] / realCP.len) * (lineXs[1] - lineXs[0])] as const
+        )
+    ) as typeof xShares;
 
     const ys = useMemo(
         () =>
-            Object.keys(stationList).reduce<Record<string, number>>(
-                (acc, cur) => ({
-                    ...acc,
-                    [cur]: (getStationYShare(cur, branches, stationList) * branchSpacingPct * svgH) / 200,
-                }),
-                {}
+            Object.fromEntries(
+                Object.keys(stationList).map(
+                    cur =>
+                        [cur, (getStationYShare(cur, branches, stationList) * branchSpacingPct * svgH) / 200] as const
+                )
             ),
         [deps, branchSpacingPct, svgH]
     );
@@ -74,10 +73,9 @@ const MainMTR = () => {
         [currentStationIndex, direction, routes.toString()]
     );
 
-    const namePoss = Object.keys(stationList).reduce<{ [stnId: string]: boolean }>(
-        (acc, id) => ({ ...acc, [id]: getNamePos(id, branches, namePosition) }),
-        {}
-    );
+    const namePoss = Object.fromEntries(
+        Object.keys(stationList).map(id => [id, getNamePos(id, branches, namePosition)] as const)
+    ) as { [stnId: string]: boolean };
 
     const linePaths = StationsMTR.drawLine(
         branches,

@@ -24,9 +24,6 @@
             "a11y": {
                 "noSvgWithoutTitle": "off"
             },
-            "performance": {
-                "noAccumulatingSpread": "off"
-            },
             "style": {
                 "noNonNullAssertion": "off"
             },
