@@ -104,7 +104,9 @@ describe('InterchangeCard', () => {
         const stack0 = screen.getByTestId('interchange-card-stack-0');
         within(stack0)
             .getAllByRole('combobox')
-            .forEach(el => expect(el).toHaveAccessibleName());
+            .forEach(el => {
+                expect(el).toHaveAccessibleName();
+            });
         expect(within(stack0).queryByRole('button', { name: 'Copy interchange' })).not.toBeInTheDocument();
         expect(within(stack0).getByRole('button', { name: 'Delete interchange' })).toBeInTheDocument();
 
@@ -112,7 +114,9 @@ describe('InterchangeCard', () => {
         const stack1 = screen.getByTestId('interchange-card-stack-1');
         within(stack1)
             .getAllByRole('combobox')
-            .forEach(el => expect(el).not.toHaveAccessibleName());
+            .forEach(el => {
+                expect(el).not.toHaveAccessibleName();
+            });
         expect(within(stack1).getByRole('button', { name: 'Copy interchange' })).toBeInTheDocument();
         expect(within(stack1).getByRole('button', { name: 'Delete interchange' })).toBeInTheDocument();
     });

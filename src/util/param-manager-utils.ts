@@ -47,7 +47,9 @@ export const getParamRegistry = (): ParamConfig[] => {
     // remove invalid paramConfig from localStorage
     loadedParamRegistry
         .filter(config => actualParamRegistry.every(c => c.id !== config.id))
-        .forEach(config => rmgRuntime.storage.remove(LocalStorageKey.PARAM_CONFIG_BY_ID + config.id));
+        .forEach(config => {
+            rmgRuntime.storage.remove(LocalStorageKey.PARAM_CONFIG_BY_ID + config.id);
+        });
 
     return actualParamRegistry;
 };

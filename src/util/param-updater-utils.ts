@@ -377,7 +377,9 @@ export const getMatchedThemesWithPaths = (obj: any): MatchedThemeWithPaths[] => 
                 if (isTheme(value)) {
                     results.push({ path: newPath, value: value as Theme });
                 } else {
-                    value.forEach((it, idx) => search(it, `${newPath}.${idx}`));
+                    value.forEach((it, idx) => {
+                        search(it, `${newPath}.${idx}`);
+                    });
                 }
             } else if (value && typeof value === 'object') {
                 search(value, newPath);
@@ -396,9 +398,9 @@ export const dottieGet = (obj: any, path: string) => {
         let curO = o;
         for (let i = 0; i < remainingPaths.length - 1; i++) {
             if (remainingPaths[i] === '*') {
-                Object.keys(curO).forEach(key =>
-                    get(curO, [...currentPaths, ...remainingPaths.slice(0, i)], [key, ...remainingPaths.slice(i + 1)])
-                );
+                Object.keys(curO).forEach(key => {
+                    get(curO, [...currentPaths, ...remainingPaths.slice(0, i)], [key, ...remainingPaths.slice(i + 1)]);
+                });
                 return;
             }
             curO = curO?.[remainingPaths[i]];

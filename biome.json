@@ -31,8 +31,7 @@
                 "noArrayIndexKey": "off",
                 "noAssignInExpressions": "off",
                 "noExplicitAny": "off",
-                "noNonNullAssertedOptionalChain": "off",
-                "useIterableCallbackReturn": "off"
+                "noNonNullAssertedOptionalChain": "off"
             }
         }
     },
