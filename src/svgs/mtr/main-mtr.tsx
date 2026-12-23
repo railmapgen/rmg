@@ -1,10 +1,10 @@
 import { memo, useMemo } from 'react';
-import { adjacencyList, criticalPathMethod, getStnState, getXShareMTR } from '../methods/share';
-import { leftWideFactor, rightWideFactor, StationsMTR } from '../methods/mtr';
-import { CanvasType, RMGParam } from '../../constants/constants';
+import { CanvasType, type RMGParam } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
-import Station from './station/station';
+import { leftWideFactor, rightWideFactor, StationsMTR } from '../methods/mtr';
+import { adjacencyList, criticalPathMethod, getStnState, getXShareMTR } from '../methods/share';
 import { getStationYShare } from './line-diagram-utils';
+import Station from './station/station';
 
 const getNamePos = (stnId: string, branches: string[][], { isStagger, isFlip }: RMGParam['namePosMTR']) => {
     if (!isStagger) return isFlip;

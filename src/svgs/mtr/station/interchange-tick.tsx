@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Direction, ExtendedInterchangeInfo, Position } from '../../../constants/constants';
+import { Direction, type ExtendedInterchangeInfo, Position } from '../../../constants/constants';
 
 interface InterchangeTickProps {
     interchangeInfo: ExtendedInterchangeInfo;
@@ -78,7 +78,7 @@ function InterchangeTick(props: InterchangeTickProps) {
             />
             {facility && (
                 <use
-                    xlinkHref={'#' + facility}
+                    xlinkHref={`#${facility}`}
                     fill={isPassed ? 'var(--rmg-grey)' : 'var(--rmg-black)'}
                     transform={`translate(${transforms.use.x},${transforms.use.y})scale(0.45)`}
                 />

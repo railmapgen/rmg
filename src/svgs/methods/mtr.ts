@@ -1,6 +1,6 @@
-import { Stations } from './share';
-import { StationDict, StationInfo } from '../../constants/constants';
+import type { StationDict, StationInfo } from '../../constants/constants';
 import { getSidingPath } from '../mtr/line-diagram-utils';
+import { Stations } from './share';
 
 export const leftWideFactor = (stnList: StationDict, stnId: string) => {
     let res = 0;

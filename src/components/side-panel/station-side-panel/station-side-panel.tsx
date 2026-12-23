@@ -1,20 +1,20 @@
+import { Button, Divider, Group, Select, type SelectProps, Stack } from '@mantine/core';
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineAdd, MdOutlineCheck } from 'react-icons/md';
+import { RmgStyle } from '../../../constants/constants';
+import useBranchOptions from '../../../hooks/use-branch-options';
+import { useRootDispatch, useRootSelector } from '../../../redux';
+import { setSelectedBranch, setSelectedStation } from '../../../redux/app/app-slice';
+import RMLineBadge from '../../common/rm-line-badge';
+import AddStationModal from '../../modal/add-station-modal';
 import classes from '../side-panel.module.css';
+import BranchSection from './branch-section';
+import GzmtrStationCode from './gzmtr-station-code';
 import InfoSection from './info-section';
 import InterchangeSection from './interchange-section';
 import MoreSection from './more-section';
-import BranchSection from './branch-section';
-import { Button, Divider, Group, Select, SelectProps, Stack } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import { useRootDispatch, useRootSelector } from '../../../redux';
-import useBranchOptions from '../../../hooks/use-branch-options';
-import { setSelectedBranch, setSelectedStation } from '../../../redux/app/app-slice';
-import { MdOutlineAdd, MdOutlineCheck } from 'react-icons/md';
-import { RmgStyle } from '../../../constants/constants';
-import GzmtrStationCode from './gzmtr-station-code';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import RMLineBadge from '../../common/rm-line-badge';
-import { useState } from 'react';
-import AddStationModal from '../../modal/add-station-modal';
 
 const isValidStation = (stationId: string) => !['linestart', 'lineend'].includes(stationId);
 
@@ -44,7 +44,7 @@ export default function StationSidePanel() {
         group: branch.label,
         items: branches[Number(branch.value)].filter(isValidStation).map(stationId => ({
             value: stationOptionIdMapper.construct(branch.value, stationId)!,
-            label: stationList[stationId]?.localisedName.zh + '/' + stationList[stationId]?.localisedName.en,
+            label: `${stationList[stationId]?.localisedName.zh}/${stationList[stationId]?.localisedName.en}`,
         })),
     }));
 
@@ -59,8 +59,7 @@ export default function StationSidePanel() {
                 )}
                 <span>{option.label}</span>
                 {stationInfo.transfer.groups
-                    .map(group => group.lines ?? [])
-                    .flat()
+                    .flatMap(group => group.lines ?? [])
                     .map((it, i) => (
                         <RMLineBadge
                             key={i}

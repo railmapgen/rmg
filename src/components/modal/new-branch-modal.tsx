@@ -1,12 +1,12 @@
-import classes from './common-modal.module.css';
-import { useEffect, useState } from 'react';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import { addStation, getNewBranchAllowedEnds, verifyNewBranchEnds } from '../../redux/param/add-station-action';
-import { Events, RmgStyle } from '../../constants/constants';
-import { useTranslation } from 'react-i18next';
-import rmgRuntime from '@railmapgen/rmg-runtime';
 import { Button, Group, Modal, NativeSelect, Stack } from '@mantine/core';
 import { RMLabelledSegmentedControl } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Events, RmgStyle } from '../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { addStation, getNewBranchAllowedEnds, verifyNewBranchEnds } from '../../redux/param/add-station-action';
+import classes from './common-modal.module.css';
 
 interface NewBranchModalProps {
     isOpen: boolean;
@@ -47,7 +47,7 @@ export default function NewBranchModal(props: NewBranchModalProps) {
                         ? `(${t('LEFT END')})`
                         : id === 'lineend'
                           ? `(${t('RIGHT END')})`
-                          : stationList[id]?.localisedName.zh + '/' + stationList[id]?.localisedName.en,
+                          : `${stationList[id]?.localisedName.zh}/${stationList[id]?.localisedName.en}`,
             })),
         ];
     };

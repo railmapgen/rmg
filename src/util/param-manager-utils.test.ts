@@ -1,7 +1,7 @@
-import { getParamRegistry, loadParamRegistry } from './param-manager-utils';
+import rmgRuntime from '@railmapgen/rmg-runtime';
 import { LocalStorageKey } from '../constants/constants';
 import { createParamInLocalStorage } from '../setupTests';
-import rmgRuntime from '@railmapgen/rmg-runtime';
+import { getParamRegistry, loadParamRegistry } from './param-manager-utils';
 
 describe('ParamMgrUtils', async () => {
     await rmgRuntime.ready();
@@ -18,7 +18,7 @@ describe('ParamMgrUtils', async () => {
 
         it('Can load param registry from localStorage as expected', () => {
             rmgRuntime.storage.set(
-                LocalStorageKey.PARAM_CONFIG_BY_ID + 'test-id',
+                `${LocalStorageKey.PARAM_CONFIG_BY_ID}test-id`,
                 JSON.stringify({ lastModified: Date.now() })
             );
             const result = loadParamRegistry();
@@ -38,11 +38,11 @@ describe('ParamMgrUtils', async () => {
             createParamInLocalStorage('test-01');
             createParamInLocalStorage('test-03');
             rmgRuntime.storage.set(
-                LocalStorageKey.PARAM_CONFIG_BY_ID + 'test-01',
+                `${LocalStorageKey.PARAM_CONFIG_BY_ID}test-01`,
                 JSON.stringify({ lastModified: Date.now() })
             );
             rmgRuntime.storage.set(
-                LocalStorageKey.PARAM_CONFIG_BY_ID + 'test-02',
+                `${LocalStorageKey.PARAM_CONFIG_BY_ID}test-02`,
                 JSON.stringify({ lastModified: Date.now() })
             );
 
@@ -53,7 +53,7 @@ describe('ParamMgrUtils', async () => {
             expect(result).toContainEqual(expect.objectContaining({ id: 'test-03' }));
 
             // remove invalid param config from localStorage
-            expect(rmgRuntime.storage.get(LocalStorageKey.PARAM_CONFIG_BY_ID + 'test-02')).toBeNull();
+            expect(rmgRuntime.storage.get(`${LocalStorageKey.PARAM_CONFIG_BY_ID}test-02`)).toBeNull();
         });
     });
 });

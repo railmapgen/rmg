@@ -1,11 +1,11 @@
-import classes from '../side-panel.module.css';
+import { Fieldset, Group, NativeSelect, Switch, Text, Title } from '@mantine/core';
+import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { BranchStyle, Direction } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { flipStationBranchPosition, updateStationBranchFirstStation } from '../../../redux/param/action';
-import { useTranslation } from 'react-i18next';
-import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Fieldset, Group, NativeSelect, Switch, Text, Title } from '@mantine/core';
-import clsx from 'clsx';
+import classes from '../side-panel.module.css';
 
 export default function BranchSection() {
     const { t } = useTranslation();
@@ -18,7 +18,7 @@ export default function BranchSection() {
     const getFirstStationOptions = (direction: Direction) => {
         return (direction === Direction.left ? parents : children).map(id => ({
             value: id,
-            label: stationList[id].localisedName.zh + '/' + stationList[id].localisedName.en,
+            label: `${stationList[id].localisedName.zh}/${stationList[id].localisedName.en}`,
         }));
     };
 
@@ -29,7 +29,7 @@ export default function BranchSection() {
 
     const getFields = (direction: Direction) => {
         const branchInfo = branch?.[direction];
-        if (!branchInfo) return <></>;
+        if (!branchInfo) return null;
         return (
             <Group gap="xs">
                 <Switch size="xs" label={t('Through')} checked={branchInfo[0] === BranchStyle.through} />

@@ -1,5 +1,10 @@
-import classes from './side-panel.module.css';
-import { ReactNode } from 'react';
+import { Tabs } from '@mantine/core';
+import { RMSidePanel } from '@railmapgen/mantine-components';
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlinePalette, MdOutlineShare, MdOutlineTrain } from 'react-icons/md';
+import { useDispatch } from 'react-redux';
+import { SidePanelMode } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
 import {
     closePaletteAppClip,
@@ -7,17 +12,12 @@ import {
     setIsSidePanelOpen,
     setSidePanelMode,
 } from '../../redux/app/app-slice';
-import { useDispatch } from 'react-redux';
-import { SidePanelMode } from '../../constants/constants';
-import StationSidePanel from './station-side-panel/station-side-panel';
-import StyleSidePanel from './style-side-panel/style-side-panel';
-import StationSidePanelFooter from './station-side-panel/station-side-panel-footer';
-import BranchSidePanel from './branch-side-panel/branch-side-panel';
-import { useTranslation } from 'react-i18next';
 import RmgPaletteAppClip from '../app-clip/rmg-palette-app-clip';
-import { RMSidePanel } from '@railmapgen/mantine-components';
-import { Tabs } from '@mantine/core';
-import { MdOutlinePalette, MdOutlineShare, MdOutlineTrain } from 'react-icons/md';
+import BranchSidePanel from './branch-side-panel/branch-side-panel';
+import classes from './side-panel.module.css';
+import StationSidePanel from './station-side-panel/station-side-panel';
+import StationSidePanelFooter from './station-side-panel/station-side-panel-footer';
+import StyleSidePanel from './style-side-panel/style-side-panel';
 
 const SIDE_PANEL_WIDTH = 410;
 

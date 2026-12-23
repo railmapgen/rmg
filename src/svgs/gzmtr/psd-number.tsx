@@ -1,5 +1,5 @@
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 import { PsdLabel } from '../../constants/constants';
 
 interface PsdNumberProps extends SVGProps<SVGGElement> {

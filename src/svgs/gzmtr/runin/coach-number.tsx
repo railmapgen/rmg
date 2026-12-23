@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 import { COACH_NUMBER_R } from './runin-utils';
 
 const R = COACH_NUMBER_R;

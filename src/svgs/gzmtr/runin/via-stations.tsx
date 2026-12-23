@@ -1,6 +1,6 @@
-import { StationInfo } from '../../../constants/constants';
-import ViaStation from './via-station';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { StationInfo } from '../../../constants/constants';
+import ViaStation from './via-station';
 
 type ViaStationsProps = {
     viaStations: string[];

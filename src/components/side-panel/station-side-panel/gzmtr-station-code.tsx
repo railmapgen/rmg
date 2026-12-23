@@ -1,5 +1,5 @@
+import type { ColourHex } from '@railmapgen/rmg-palette-resources';
 import classes from './gzmtr-station-code.module.css';
-import { ColourHex } from '@railmapgen/rmg-palette-resources';
 
 interface GzmtrStationCodeProps {
     lineNumber: string;

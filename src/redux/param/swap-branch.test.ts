@@ -1,7 +1,7 @@
-import { swapBranch } from './swap-branch';
-import { BranchStyle, RmgStyle, ShortDirection, StationDict } from '../../constants/constants';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { BranchStyle, RmgStyle, ShortDirection, type StationDict } from '../../constants/constants';
 import { createStore } from '../index';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { swapBranch } from './swap-branch';
 
 describe('swapBranch', () => {
     let store: any;
@@ -125,7 +125,7 @@ describe('swapBranch', () => {
         const state = store.getState();
         const stnList = state.param.stn_list;
         const divergePoint = stnList['39k5'];
-        const convergePoint = stnList['lineend'];
+        const convergePoint = stnList.lineend;
 
         // 1. Check Diverge Point (39k5)
         // Expected: branch.right[1] should point to children[0] which is 'cJasip'
@@ -150,7 +150,7 @@ describe('swapBranch', () => {
 
         // Should be back to original
         expect(stnList['39k5'].branch?.right?.[1]).toBe('cgz8');
-        expect(stnList['lineend'].branch?.left?.[1]).toBe('cgz8');
+        expect(stnList.lineend.branch?.left?.[1]).toBe('cgz8');
     });
 
     it('should not do anything if branch index is 0', () => {

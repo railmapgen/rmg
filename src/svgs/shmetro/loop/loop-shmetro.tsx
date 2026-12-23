@@ -1,16 +1,17 @@
 /* eslint @typescript-eslint/no-non-null-assertion: 0 */
-import StationSHMetro from '../station-shmetro';
-import { NameDirection, StationSHMetro as StationSHMetroIndoor } from '../indoor/station-shmetro';
-import { CanvasType, Services, ShortDirection } from '../../../constants/constants';
+
+import { CanvasType, Services, type ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
 import { isColineBranch } from '../../../redux/param/coline-action';
 import {
     get_xshares_yshares_of_loop,
-    LoopStns,
+    type LoopStns,
     split_loop_stns,
     split_loop_stns_with_branch,
     split_loop_stns_with_branches,
 } from '../../methods/shmetro-loop';
+import { type NameDirection, StationSHMetro as StationSHMetroIndoor } from '../indoor/station-shmetro';
+import StationSHMetro from '../station-shmetro';
 import { get_loop_branches, LoopBranches } from './loop-branches-shmetro';
 import { LoopColine } from './loop-coline-shmetro';
 
@@ -55,8 +56,8 @@ const LoopSHMetro = (props: { bank_angle: boolean; canvas: CanvasType.RailMap | 
                 )
             )
             .map(co => {
-                const from_idx = loopline.findIndex(stn_id => stn_id === co.from);
-                const to_idx = loopline.findIndex(stn_id => stn_id === co.to);
+                const from_idx = loopline.indexOf(co.from);
+                const to_idx = loopline.indexOf(co.to);
                 return Math.abs(to_idx - from_idx) > loopline.length - 2 - Math.abs(to_idx - from_idx)
                     ? 'major'
                     : 'minor';

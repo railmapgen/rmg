@@ -1,12 +1,12 @@
-import classes from '../side-panel.module.css';
-import { useState } from 'react';
-import { useRootDispatch, useRootSelector } from '../../../redux';
-import RemoveConfirmModal from '../../modal/remove-confirm-modal';
-import { setCurrentStation, setLoopMidpointStation } from '../../../redux/param/param-slice';
-import { useTranslation } from 'react-i18next';
-import { RmgStyle } from '../../../constants/constants';
 import { Button, Divider, Group, Stack } from '@mantine/core';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MdOutlineContrast, MdOutlineDeleteOutline, MdOutlineMyLocation } from 'react-icons/md';
+import { RmgStyle } from '../../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../../redux';
+import { setCurrentStation, setLoopMidpointStation } from '../../../redux/param/param-slice';
+import RemoveConfirmModal from '../../modal/remove-confirm-modal';
+import classes from '../side-panel.module.css';
 
 export default function StationSidePanelFooter() {
     const { t } = useTranslation();

@@ -1,8 +1,8 @@
-import { createTestStore } from '../../setupTests';
-import rootReducer from '../../redux';
-import { render } from '../../test-utils';
-import { userEvent } from '@testing-library/user-event';
 import { screen } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import rootReducer from '../../redux';
+import { createTestStore } from '../../setupTests';
+import { render } from '../../test-utils';
 import * as utils from '../../util/utils';
 import PageHeader from './page-header';
 

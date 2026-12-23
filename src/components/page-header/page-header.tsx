@@ -1,13 +1,13 @@
-import classes from './page-header.module.css';
-import HeaderActions from './header-actions';
-import { setCanvasScale } from '../../redux/app/app-slice';
-import { RmgStyle } from '../../constants/constants';
-import { useTranslation } from 'react-i18next';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import { setStyle } from '../../redux/param/param-slice';
-import { RMLabelledSlider, RMPageHeader } from '@railmapgen/mantine-components';
 import { ActionIcon, Box, Group, Menu, NativeSelect, Popover, Slider } from '@mantine/core';
+import { RMLabelledSlider, RMPageHeader } from '@railmapgen/mantine-components';
+import { useTranslation } from 'react-i18next';
 import { MdOutlineCheck, MdOutlineStyle, MdOutlineZoomIn, MdOutlineZoomOut } from 'react-icons/md';
+import { RmgStyle } from '../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { setCanvasScale } from '../../redux/app/app-slice';
+import { setStyle } from '../../redux/param/param-slice';
+import HeaderActions from './header-actions';
+import classes from './page-header.module.css';
 
 export default function PageHeader() {
     const { t } = useTranslation();
@@ -16,7 +16,7 @@ export default function PageHeader() {
     const { canvasScale } = useRootSelector(state => state.app);
     const rmgStyle = useRootSelector(state => state.param.style);
 
-    const styleSelections = Object.values(RmgStyle).map(value => ({ value, label: t('RmgStyle.' + value) }));
+    const styleSelections = Object.values(RmgStyle).map(value => ({ value, label: t(`RmgStyle.${value}`) }));
 
     const handleStyleChange = (value: RmgStyle) => {
         dispatch(setStyle(value));

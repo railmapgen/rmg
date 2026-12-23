@@ -1,4 +1,6 @@
-import { Note } from '../../../constants/constants';
+import { Button, Card, Group, Switch, Textarea } from '@mantine/core';
+import { RMLabelledSlider } from '@railmapgen/mantine-components';
+import { useTranslation } from 'react-i18next';
 import {
     MdOutlineArrowDropDown,
     MdOutlineArrowDropUp,
@@ -6,9 +8,7 @@ import {
     MdOutlineArrowRight,
     MdOutlineDeleteOutline,
 } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import { Button, Card, Group, Switch, Textarea } from '@mantine/core';
-import { RMLabelledSlider } from '@railmapgen/mantine-components';
+import type { Note } from '../../../constants/constants';
 
 interface GZMTRNoteCardProps {
     note: Note;

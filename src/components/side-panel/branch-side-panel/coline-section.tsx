@@ -1,3 +1,10 @@
+import { Button, Notification, Title } from '@mantine/core';
+import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import clsx from 'clsx';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdAdd, MdOutlineClose } from 'react-icons/md';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import {
     addColine,
@@ -7,15 +14,8 @@ import {
     updateColine,
     updateColineColor,
 } from '../../../redux/param/coline-action';
-import ColineCard from './coline-card';
-import { MdAdd, MdOutlineClose } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { Button, Notification, Title } from '@mantine/core';
-import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import clsx from 'clsx';
 import classes from '../side-panel.module.css';
-import { useState } from 'react';
+import ColineCard from './coline-card';
 
 export default function ColineSection() {
     const { t } = useTranslation();
@@ -30,7 +30,7 @@ export default function ColineSection() {
     const possibleCombinations = dispatch(getPossibleCombinations(selectedBranch));
 
     const getStationPairDisplayName = (pair: [string, string]) => {
-        return pair.map(id => stationList[id].localisedName.zh + '/' + stationList[id].localisedName.en).join(' ~ ');
+        return pair.map(id => `${stationList[id].localisedName.zh}/${stationList[id].localisedName.en}`).join(' ~ ');
     };
 
     const routeOptions = possibleCombinations.map(pair => ({

@@ -1,16 +1,16 @@
-import classes from './param-selector-view.module.css';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Events, LocalStorageKey, ParamConfig } from '../../constants/constants';
-import ParamSelector from '../param-selector-view/param-selector';
-import { getParamRegistry } from '../../util/param-manager-utils';
-import SelectorActions from './selector-actions';
-import useRootSearchParams from '../../hooks/use-root-search-params';
-import { updateTitle } from '../../util/metadata-utils';
-import { RMPage, RMPageBody } from '@railmapgen/mantine-components';
 import { Card, Flex, LoadingOverlay, Title } from '@mantine/core';
 import { useClickOutside } from '@mantine/hooks';
+import { RMPage, RMPageBody } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Events, LocalStorageKey, type ParamConfig } from '../../constants/constants';
+import useRootSearchParams from '../../hooks/use-root-search-params';
+import { updateTitle } from '../../util/metadata-utils';
+import { getParamRegistry } from '../../util/param-manager-utils';
+import ParamSelector from '../param-selector-view/param-selector';
+import classes from './param-selector-view.module.css';
+import SelectorActions from './selector-actions';
 
 interface ParamSelectorViewProps {
     downloading?: string;

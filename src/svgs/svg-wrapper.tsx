@@ -1,6 +1,6 @@
-import { CanvasType } from '../constants/constants';
-import { ReactNode } from 'react';
-import { Theme } from '@railmapgen/rmg-palette-resources';
+import type { Theme } from '@railmapgen/rmg-palette-resources';
+import type { ReactNode } from 'react';
+import type { CanvasType } from '../constants/constants';
 
 interface SvgWrapperProps {
     type: CanvasType;
@@ -23,8 +23,8 @@ export default function SvgWrapper(props: SvgWrapperProps) {
             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
             colorInterpolationFilters="sRGB"
             style={{
-                ['--rmg-svg-width' as any]: svgWidth + 'px',
-                ['--rmg-svg-height' as any]: svgHeight + 'px',
+                ['--rmg-svg-width' as any]: `${svgWidth}px`,
+                ['--rmg-svg-height' as any]: `${svgHeight}px`,
                 ['--rmg-theme-colour' as any]: theme[2],
                 ['--rmg-theme-fg' as any]: theme[3],
             }}

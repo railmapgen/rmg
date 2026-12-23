@@ -1,15 +1,15 @@
-import classes from './common-modal.module.css';
-import { useEffect, useState } from 'react';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import { Events, SidePanelMode } from '../../constants/constants';
-import { useTranslation } from 'react-i18next';
-import { addStationToExistingBranch } from '../../redux/param/add-station-action';
-import { setSelectedStation, setSidePanelMode } from '../../redux/app/app-slice';
-import rmgRuntime from '@railmapgen/rmg-runtime';
 import { Button, Group, Modal, NativeSelect, Notification, Stack } from '@mantine/core';
-import { MdOutlineClose } from 'react-icons/md';
-import useBranchOptions from '../../hooks/use-branch-options';
 import { RMLabelledSegmentedControl } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineClose } from 'react-icons/md';
+import { Events, SidePanelMode } from '../../constants/constants';
+import useBranchOptions from '../../hooks/use-branch-options';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { setSelectedStation, setSidePanelMode } from '../../redux/app/app-slice';
+import { addStationToExistingBranch } from '../../redux/param/add-station-action';
+import classes from './common-modal.module.css';
 
 interface AddStationModalProps {
     isOpen: boolean;
@@ -47,7 +47,7 @@ export default function AddStationModal(props: AddStationModalProps) {
         { value: '', label: t('AddStationModal.pleaseSelect'), disabled: true },
         ...selectableStations.map(id => ({
             value: id,
-            label: stationList[id]?.localisedName.zh + '/' + stationList[id]?.localisedName.en,
+            label: `${stationList[id]?.localisedName.zh}/${stationList[id]?.localisedName.en}`,
         })),
     ];
 

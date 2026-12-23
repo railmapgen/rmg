@@ -1,7 +1,7 @@
-import { checkStationCouldBeRemoved, removeStation } from './remove-station-action';
+import { BranchStyle, type StationDict } from '../../constants/constants';
 import { createTestStore } from '../../setupTests';
-import { BranchStyle, StationDict } from '../../constants/constants';
 import rootReducer from '../index';
+import { checkStationCouldBeRemoved, removeStation } from './remove-station-action';
 
 const realStore = rootReducer.getState();
 const createTestStoreWithStations = (stationList: StationDict) =>

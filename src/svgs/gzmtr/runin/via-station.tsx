@@ -1,7 +1,7 @@
-import { StationInfo } from '../../../constants/constants';
-import { LineIcon } from '@railmapgen/svg-assets/gzmtr';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { forwardRef, SVGProps, useEffect, useRef, useState } from 'react';
+import { LineIcon } from '@railmapgen/svg-assets/gzmtr';
+import { forwardRef, type SVGProps, useEffect, useRef, useState } from 'react';
+import type { StationInfo } from '../../../constants/constants';
 
 type ViaStationProps = {
     stationInfo: StationInfo;

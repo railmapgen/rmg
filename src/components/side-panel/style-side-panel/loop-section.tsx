@@ -1,13 +1,13 @@
-import classes from '../side-panel.module.css';
-import { useRootDispatch, useRootSelector } from '../../../redux';
-import { setLoop } from '../../../redux/param/param-slice';
+import { Button, Group, Switch, Title } from '@mantine/core';
+import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineSettings } from 'react-icons/md';
 import { SidePanelMode } from '../../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../../redux';
 import { setSelectedBranch, setSidePanelMode } from '../../../redux/app/app-slice';
-import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Button, Group, Switch, Title } from '@mantine/core';
-import clsx from 'clsx';
+import { setLoop } from '../../../redux/param/param-slice';
+import classes from '../side-panel.module.css';
 
 export default function LoopSection() {
     const { t } = useTranslation();

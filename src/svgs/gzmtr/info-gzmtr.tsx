@@ -1,11 +1,11 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
 import { StationNumber } from '@railmapgen/svg-assets/gzmtr';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { CanvasType, PanelTypeGZMTR, ShortDirection } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
-import CurrentStationName, { CurrentStationSecondaryName } from './current-station-name';
 import ArrowGzmtr from './arrow-gzmtr';
-import NextViaStations from './runin/next-via-stations';
+import CurrentStationName, { CurrentStationSecondaryName } from './current-station-name';
 import NextStation from './runin/next-station';
+import NextViaStations from './runin/next-via-stations';
 import { getNextViaStations, NAME_NUM_GAP, NEXT_ARROW_SCALE, NUM_WIDTH } from './runin/runin-utils';
 
 const InfoGZMTR = () => {
@@ -94,9 +94,9 @@ const InfoGZMTR = () => {
                 <NextViaStations nameBBox={nameBBox} />
             ) : (
                 <g transform={infoPanelType === PanelTypeGZMTR.gz2otis ? otisTransforms.next : ''}>
-                    {!nextStations || nextStations.includes('linestart') || nextStations.includes('lineend') ? (
-                        <></>
-                    ) : nextStations.length === 1 ? (
+                    {!nextStations ||
+                    nextStations.includes('linestart') ||
+                    nextStations.includes('lineend') ? null : nextStations.length === 1 ? (
                         <NextStation nextId={nextStations[0]} nameBBox={nameBBox} ignoreNumWidth={post2022} />
                     ) : (
                         <BigNext2 nextIds={nextStations} nameBBox={nameBBox} ignoreNumWidth={post2022} />
@@ -220,7 +220,7 @@ const BigNext2 = (props: { nextIds: string[]; nameBBox: DOMRect; ignoreNumWidth?
                                 </text>
                             ))}
                             <text className="rmg-name__zh" fontSize={18.5} y={-35}>
-                                {validEnds[i].map(s => stationList[s].localisedName.zh).join('/') + '方向'}
+                                {`${validEnds[i].map(s => stationList[s].localisedName.zh).join('/')}方向`}
                             </text>
                             <text className="rmg-name__en rmg-name__gzmtr--next2-dest" y={-20}>
                                 {'Towards ' +

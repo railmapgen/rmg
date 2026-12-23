@@ -1,9 +1,9 @@
-import { ExtendedInterchangeInfo, Services, StationState } from '../../constants/constants';
-import { useRootSelector } from '../../redux';
+import { MonoColour, type Theme } from '@railmapgen/rmg-palette-resources';
 import { LineIcon, MidpointStation, StationNumber } from '@railmapgen/svg-assets/gzmtr';
+import { type SVGProps, useEffect, useRef, useState } from 'react';
+import { type ExtendedInterchangeInfo, Services, StationState } from '../../constants/constants';
+import { useRootSelector } from '../../redux';
 import StationNameWrapper from './station-name/station-name-wrapper';
-import { MonoColour, Theme } from '@railmapgen/rmg-palette-resources';
-import { SVGProps, useEffect, useRef, useState } from 'react';
 
 interface Props {
     stnId: string;

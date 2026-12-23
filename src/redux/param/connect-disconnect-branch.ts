@@ -1,9 +1,9 @@
-import { RootDispatch, RootState } from '..';
-import { Direction, StationDict } from '../../constants/constants';
+import { Direction, type StationDict } from '../../constants/constants';
+import type { RootDispatch, RootState } from '..';
 import { setStationsBulk } from './action';
 
 export const getBranchType = (branchIndex: number) => {
-    return (dispatch: RootDispatch, getState: () => RootState): 1 | 2 => {
+    return (_dispatch: RootDispatch, getState: () => RootState): 1 | 2 => {
         const branches = getState().helper.branches;
         const branch = branches[branchIndex];
 
@@ -16,7 +16,7 @@ export const getBranchType = (branchIndex: number) => {
 };
 
 export const getPossibleStations = (branchIndex: number) => {
-    return (dispatch: RootDispatch, getState: () => RootState): string[] => {
+    return (_dispatch: RootDispatch, getState: () => RootState): string[] => {
         const { branches } = getState().helper;
         const mainBranch = branches[0];
         const branch = branches[branchIndex];

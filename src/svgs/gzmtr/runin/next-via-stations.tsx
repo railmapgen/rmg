@@ -1,5 +1,5 @@
-import { useRootSelector } from '../../../redux';
 import { CanvasType, ShortDirection } from '../../../constants/constants';
+import { useRootSelector } from '../../../redux';
 import ArrowGzmtr, { ARROW_WIDTH } from '../arrow-gzmtr';
 import {
     COACH_NUMBER_WIDTH,

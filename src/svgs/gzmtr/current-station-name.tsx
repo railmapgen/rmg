@@ -1,6 +1,6 @@
-import { memo, SVGProps, useEffect, useRef, useState } from 'react';
-import { Translation } from '@railmapgen/rmg-translate';
-import { PanelTypeGZMTR } from '../../constants/constants';
+import type { Translation } from '@railmapgen/rmg-translate';
+import { memo, type SVGProps, useEffect, useRef, useState } from 'react';
+import type { PanelTypeGZMTR } from '../../constants/constants';
 
 const ZH_NAME_FONT_SIZE = 92;
 
@@ -45,8 +45,8 @@ export default memo(
                 <text
                     className="rmg-name__zh"
                     fontSize={ZH_NAME_FONT_SIZE}
-                    x={letterSpacing / 2 + 'em'}
-                    letterSpacing={letterSpacing + 'em'}
+                    x={`${letterSpacing / 2}em`}
+                    letterSpacing={`${letterSpacing}em`}
                 >
                     {stnName.zh}
                 </text>

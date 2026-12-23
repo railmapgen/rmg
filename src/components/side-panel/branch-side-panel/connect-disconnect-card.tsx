@@ -1,6 +1,8 @@
-import classes from './connect-disconnect-card.module.css';
+import { Button, Card, Group, Notification, Select, TextInput } from '@mantine/core';
+import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { MdOutlineClose } from 'react-icons/md';
 import { Direction, Events } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import {
@@ -10,9 +12,7 @@ import {
     getPossibleDirection,
     getPossibleStations,
 } from '../../../redux/param/connect-disconnect-branch';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Button, Card, Group, Notification, Select, TextInput } from '@mantine/core';
-import { MdOutlineClose } from 'react-icons/md';
+import classes from './connect-disconnect-card.module.css';
 
 interface ConnectDisconnectCardProps {
     direction: Direction;
@@ -46,7 +46,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
         { value: '', label: t('Please select...'), disabled: true },
         ...possibleStations.map(value => ({
             value,
-            label: stn_list[value]?.localisedName.zh + '/' + stn_list[value]?.localisedName.en,
+            label: `${stn_list[value]?.localisedName.zh}/${stn_list[value]?.localisedName.en}`,
         })),
     ];
 
@@ -79,7 +79,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
             <Group gap="xs">
                 <TextInput
                     label={t('Station name')}
-                    value={branchEndInfo.localisedName.zh + '/' + branchEndInfo.localisedName.en}
+                    value={`${branchEndInfo.localisedName.zh}/${branchEndInfo.localisedName.en}`}
                     readOnly
                 />
 

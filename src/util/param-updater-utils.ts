@@ -1,15 +1,15 @@
-import { MonoColour, Theme, updateTheme } from '@railmapgen/rmg-palette-resources';
+import { MonoColour, type Theme, updateTheme } from '@railmapgen/rmg-palette-resources';
 import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
 import { nanoid } from 'nanoid';
 import {
     CanvasType,
-    InterchangeGroup,
-    Name,
-    Note,
+    type InterchangeGroup,
+    type Name,
+    type Note,
     PsdLabel,
-    RMGParam,
+    type RMGParam,
     RmgStyle,
-    StationInfo,
+    type StationInfo,
 } from '../constants/constants';
 
 export const updateParam = (param: { [x: string]: any }) => {
@@ -425,7 +425,7 @@ const dottieSet = (obj: any, path: string, value: any): void => {
 };
 
 export const updateThemes = async (param: RMGParam): Promise<RMGParam> => {
-    const startTimestamp = new Date().getTime();
+    const startTimestamp = Date.now();
 
     const matchedThemes = getMatchedThemesWithPaths(param);
     logger.info(`Found all themes pending for update`, matchedThemes);
@@ -433,10 +433,10 @@ export const updateThemes = async (param: RMGParam): Promise<RMGParam> => {
     const paramCopy: RMGParam = JSON.parse(JSON.stringify(param));
 
     const TIMEOUT = 5000;
-    let timeoutId;
+    let timeoutId: number | undefined;
     let aborted = false;
     const updatePromise = new Promise<void>((resolve, reject) => {
-        timeoutId = setTimeout(() => {
+        timeoutId = window.setTimeout(() => {
             aborted = true;
             reject(`Executing time exceeds ${TIMEOUT}ms`);
         }, TIMEOUT);
@@ -458,16 +458,13 @@ export const updateThemes = async (param: RMGParam): Promise<RMGParam> => {
 
     try {
         await updatePromise;
-        logger.info(`Themes update completed, elapsed time ${(new Date().getTime() - startTimestamp) / 1000} sec`);
+        logger.info(`Themes update completed, elapsed time ${(Date.now() - startTimestamp) / 1000} sec`);
         return paramCopy;
     } catch (e) {
-        logger.warn(
-            `Error occurs when updating themes, elapsed time ${(new Date().getTime() - startTimestamp) / 1000} sec`,
-            e
-        );
+        logger.warn(`Error occurs when updating themes, elapsed time ${(Date.now() - startTimestamp) / 1000} sec`, e);
         return paramCopy;
     } finally {
-        clearTimeout(timeoutId);
+        window.clearTimeout(timeoutId);
     }
 };
 

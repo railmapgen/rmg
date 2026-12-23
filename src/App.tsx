@@ -1,8 +1,8 @@
+import { LoadingOverlay } from '@mantine/core';
+import { RMErrorBoundary, RMMantineProvider, RMWindow } from '@railmapgen/mantine-components';
 import { lazy } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ImportViewWindowHeader, WindowHeader } from './components/root/window-header';
-import { RMErrorBoundary, RMMantineProvider, RMWindow } from '@railmapgen/mantine-components';
-import { LoadingOverlay } from '@mantine/core';
 
 const AppRouter = lazy(() => import('./components/root/app-router'));
 const AppClipView = lazy(() => import('./components/param-selector-view/app-clip-view'));

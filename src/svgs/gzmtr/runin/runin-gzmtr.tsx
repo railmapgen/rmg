@@ -1,10 +1,10 @@
-import StripGZMTR from '../strip-gzmtr';
-import InfoGZMTR from '../info-gzmtr';
-import { useRootSelector } from '../../../redux';
 import { CanvasType, PanelTypeGZMTR, ShortDirection } from '../../../constants/constants';
-import PlatformNumber from '../platform-number';
+import { useRootSelector } from '../../../redux';
 import SvgWrapper from '../../svg-wrapper';
+import InfoGZMTR from '../info-gzmtr';
 import OtisFrame from '../otis-frame';
+import PlatformNumber from '../platform-number';
+import StripGZMTR from '../strip-gzmtr';
 import CoachNumber from './coach-number';
 import { COACH_NUMBER_X_PERCENTAGE } from './runin-utils';
 
@@ -51,7 +51,7 @@ export default function RunInGZMTR() {
                     num={platformNumber}
                     style={{
                         ['--translate-x' as any]: `${direction === ShortDirection.left || infoPanelType === PanelTypeGZMTR.gz11 ? svgWidth - 100 : 100}px`,
-                        ['--translate-y' as any]: platformNumY + 'px',
+                        ['--translate-y' as any]: `${platformNumY}px`,
                         ['--scale' as any]: post2022 ? 1.15 : 1,
                         transform: 'translate(var(--translate-x, 100px), var(--translate-y))scale(var(--scale))',
                     }}

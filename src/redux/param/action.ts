@@ -1,19 +1,19 @@
+import type { LanguageCode } from '@railmapgen/rmg-translate';
 import {
-    BranchStyle,
+    type BranchStyle,
     Direction,
-    ExtendedInterchangeInfo,
-    Facilities,
-    Name,
-    RMGParam,
-    Services,
-    ShortDirection,
-    StationDict,
-    StationInfo,
+    type ExtendedInterchangeInfo,
+    type Facilities,
+    type Name,
+    type RMGParam,
+    type Services,
+    type ShortDirection,
+    type StationDict,
+    type StationInfo,
 } from '../../constants/constants';
-import { RootDispatch, RootState } from '../index';
-import * as paramSlice from './param-slice';
 import { updateHelper } from '../helper/helper-slice';
-import { LanguageCode } from '@railmapgen/rmg-translate';
+import type { RootDispatch, RootState } from '../index';
+import * as paramSlice from './param-slice';
 
 export const setFullParam = (fullParam: RMGParam) => {
     return (dispatch: RootDispatch) => {

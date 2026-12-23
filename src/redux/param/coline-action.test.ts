@@ -1,9 +1,9 @@
-import { checkColineValidity, removeColineColor } from './coline-action';
-import { ColineInfo, StationDict } from '../../constants/constants';
-import { getBranches } from '../helper/graph-theory-util';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import rootReducer from '../index';
+import type { ColineInfo, StationDict } from '../../constants/constants';
 import { createTestStore } from '../../setupTests';
+import { getBranches } from '../helper/graph-theory-util';
+import rootReducer from '../index';
+import { checkColineValidity, removeColineColor } from './coline-action';
 
 const realStore = rootReducer.getState();
 

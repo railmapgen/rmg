@@ -1,4 +1,7 @@
-import { BranchStyle, Direction, StationDict } from '../../constants/constants';
+import { BranchStyle, Direction, type StationDict } from '../../constants/constants';
+import { createTestStore } from '../../setupTests';
+import { getBranches } from '../helper/graph-theory-util';
+import rootReducer, { type RootStore } from '../index';
 import {
     connect2MainLine,
     disconnectFromMainLine,
@@ -6,9 +9,6 @@ import {
     getPossibleDirection,
     isStationValid2ConnectBranch,
 } from './connect-disconnect-branch';
-import rootReducer, { RootStore } from '../index';
-import { getBranches } from '../helper/graph-theory-util';
-import { createTestStore } from '../../setupTests';
 
 /**
  *                      stn6

@@ -1,8 +1,18 @@
-import { ColourHex } from '@railmapgen/rmg-palette-resources';
-import { Fragment, Ref, SVGProps, forwardRef, useEffect, useMemo, useRef, useState, SVGAttributes } from 'react';
-import { ExtendedInterchangeInfo, InterchangeGroup, Services } from '../../../constants/constants';
+import type { ColourHex } from '@railmapgen/rmg-palette-resources';
+import type { Translation } from '@railmapgen/rmg-translate';
+import {
+    Fragment,
+    forwardRef,
+    type Ref,
+    type SVGAttributes,
+    type SVGProps,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
+import type { ExtendedInterchangeInfo, InterchangeGroup, Services } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
-import { Translation } from '@railmapgen/rmg-translate';
 
 /**
  * Which direction to display station name. Currently shmetro only.
@@ -24,7 +34,7 @@ export const StationSHMetro = (props: Props) => {
     let stationIconStyle: string;
     if (stnInfo.services.length === 3) stationIconStyle = 'direct_indoor_sh';
     else if (stnInfo.services.length === 2) stationIconStyle = 'express_indoor_sh';
-    else if (stnInfo.transfer.groups[1]?.lines?.length ?? 0 > 0) stationIconStyle = 'osi_indoor_sh';
+    else if ((stnInfo.transfer.groups[1]?.lines?.length ?? 0) > 0) stationIconStyle = 'osi_indoor_sh';
     else if (transfer.length > 0) stationIconStyle = 'int2_indoor_sh';
     else stationIconStyle = 'stn_indoor_sh';
 

@@ -1,10 +1,10 @@
 import rmgRuntime from '@railmapgen/rmg-runtime';
-import { RootStore } from './index';
+import { CanvasType, LocalStorageKey, type RMGParam, RmgStyle } from '../constants/constants';
 import { createTestStore } from '../setupTests';
-import { initCanvasScale, initCanvasToShow, paramUpdateTrigger } from './init';
-import { CanvasType, LocalStorageKey, RMGParam, RmgStyle } from '../constants/constants';
-import { initParam } from './param/util';
 import { getParam } from '../util/param-manager-utils';
+import type { RootStore } from './index';
+import { initCanvasScale, initCanvasToShow, paramUpdateTrigger } from './init';
+import { initParam } from './param/util';
 
 let mockStore: RootStore;
 
@@ -67,7 +67,7 @@ describe('ReduxInit', () => {
             const nextParam = getMockParam('test-id');
 
             // current param in localStorage is outdated
-            expect(rmgRuntime.storage.get(LocalStorageKey.PARAM_BY_ID + 'test-id')).not.toEqual(
+            expect(rmgRuntime.storage.get(`${LocalStorageKey.PARAM_BY_ID}test-id`)).not.toEqual(
                 JSON.stringify(nextParam)
             );
 
@@ -98,8 +98,8 @@ describe('ReduxInit', () => {
         it('Do not update param config in localStorage if no changes in param', () => {
             const lastModified = Date.now() - 60 * 1000;
             const nextParam = getMockParam('test-id');
-            rmgRuntime.storage.set(LocalStorageKey.PARAM_BY_ID + 'test-id', JSON.stringify(nextParam));
-            rmgRuntime.storage.set(LocalStorageKey.PARAM_CONFIG_BY_ID + 'test-id', JSON.stringify({ lastModified }));
+            rmgRuntime.storage.set(`${LocalStorageKey.PARAM_BY_ID}test-id`, JSON.stringify(nextParam));
+            rmgRuntime.storage.set(`${LocalStorageKey.PARAM_CONFIG_BY_ID}test-id`, JSON.stringify({ lastModified }));
 
             // receive null change in param redux store
             const mockListenerApi = {

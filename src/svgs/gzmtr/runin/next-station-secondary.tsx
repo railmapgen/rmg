@@ -1,5 +1,5 @@
-import { SVGProps, useEffect, useRef, useState } from 'react';
-import { Translation } from '@railmapgen/rmg-translate';
+import type { Translation } from '@railmapgen/rmg-translate';
+import { type SVGProps, useEffect, useRef, useState } from 'react';
 
 type NextStationSecondaryProps = {
     secName: Translation;

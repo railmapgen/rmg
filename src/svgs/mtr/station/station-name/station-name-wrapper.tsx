@@ -1,7 +1,7 @@
-import { SVGProps, useEffect, useRef, useState } from 'react';
-import { Direction, Facilities, StationState } from '../../../../constants/constants';
+import type { Translation } from '@railmapgen/rmg-translate';
+import { type SVGProps, useEffect, useRef, useState } from 'react';
+import { Direction, type Facilities, StationState } from '../../../../constants/constants';
 import StationName from './station-name';
-import { Translation } from '@railmapgen/rmg-translate';
 
 /**
  * Top (in pixels) of station's Chinese name.

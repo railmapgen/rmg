@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Theme } from '@railmapgen/rmg-palette-resources';
-import { nanoid } from 'nanoid';
 import { RMAppClip } from '@railmapgen/mantine-components';
+import type { Theme } from '@railmapgen/rmg-palette-resources';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { nanoid } from 'nanoid';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const CHANNEL_PREFIX = 'rmg-palette-bridge--';
 
@@ -15,6 +16,7 @@ interface RmgPaletteAppClip {
 
 export default function RmgPaletteAppClip(props: RmgPaletteAppClip) {
     const { isOpen, onClose, defaultTheme, onSelect } = props;
+    const { t } = useTranslation();
 
     const [appClipId] = useState(nanoid());
     const [isLoaded, setIsLoaded] = useState(false);
@@ -59,7 +61,7 @@ export default function RmgPaletteAppClip(props: RmgPaletteAppClip) {
     return (
         <RMAppClip size="md" opened={isOpen} onClose={onClose} styles={{ content: { height: 460 } }}>
             {/*<CloseButton onClick={onClose} />*/}
-            <iframe src={frameUrl} loading="eager" />
+            <iframe title={`${t('Palette')} - ${t('Picker')}`} src={frameUrl} loading="eager" />
         </RMAppClip>
     );
 }

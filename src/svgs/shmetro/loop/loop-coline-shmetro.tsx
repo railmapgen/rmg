@@ -1,6 +1,6 @@
+import { CanvasType } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
 import { isColineBranch } from '../../../redux/param/coline-action';
-import { CanvasType } from '../../../constants/constants';
 
 export const LoopColine = (props: {
     edges: [number, number, number, number];
@@ -20,7 +20,7 @@ export const LoopColine = (props: {
 }) => {
     const { edges, loop_stns, xs, ys, canvas } = props;
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const [X_LEFT, X_RIGHT, Y_TOP, Y_BOTTOM] = edges;
+    const [X_LEFT, X_RIGHT, Y_TOP, _Y_BOTTOM] = edges;
     const { info_panel_type, stn_list, coline } = useRootSelector(store => store.param);
 
     const { branches } = useRootSelector(store => store.helper);

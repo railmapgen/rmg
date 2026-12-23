@@ -1,15 +1,15 @@
+import { ActionIcon, Button, Divider, Group, Notification } from '@mantine/core';
+import { RMPage } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineClose, MdOutlineRefresh, MdOutlineSettings } from 'react-icons/md';
+import { useSearchParams } from 'react-router-dom';
+import { Events, type ParamConfig } from '../../constants/constants';
+import { getParam, getParamRegistry } from '../../util/param-manager-utils';
+import { updateParam } from '../../util/param-updater-utils';
 import classes from './app-clip-view.module.css';
 import ParamSelector from './param-selector';
-import { useEffect, useRef, useState } from 'react';
-import { Events, ParamConfig } from '../../constants/constants';
-import { getParam, getParamRegistry } from '../../util/param-manager-utils';
-import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { MdOutlineClose, MdOutlineRefresh, MdOutlineSettings } from 'react-icons/md';
-import { updateParam } from '../../util/param-updater-utils';
-import { RMPage } from '@railmapgen/mantine-components';
-import { ActionIcon, Button, Divider, Group, Notification } from '@mantine/core';
 
 const CHANNEL_PREFIX = 'rmg-bridge--';
 

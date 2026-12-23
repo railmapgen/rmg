@@ -1,16 +1,16 @@
-import classes from './param-selector-view.module.css';
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
-import { MdAdd, MdInsertDriveFile, MdOpenInBrowser, MdUpload } from 'react-icons/md';
+import { Button, Stack } from '@mantine/core';
 import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
-import { Events, RmgStyle } from '../../constants/constants';
-import { insertParam } from '../../util/param-manager-utils';
-import { readFileAsText } from '../../util/utils';
+import type { LanguageCode } from '@railmapgen/rmg-translate';
+import { type ChangeEvent, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { MdAdd, MdInsertDriveFile, MdOpenInBrowser, MdUpload } from 'react-icons/md';
+import { Events, RmgStyle } from '../../constants/constants';
 import useRootSearchParams from '../../hooks/use-root-search-params';
 import { initParam } from '../../redux/param/util';
-import { LanguageCode } from '@railmapgen/rmg-translate';
+import { insertParam } from '../../util/param-manager-utils';
+import { readFileAsText } from '../../util/utils';
 import RmgTemplatesAppClip from '../app-clip/rmg-templates-app-clip';
-import { Button, Stack } from '@mantine/core';
+import classes from './param-selector-view.module.css';
 
 interface SelectorActionsProps {
     selectedParam?: string;

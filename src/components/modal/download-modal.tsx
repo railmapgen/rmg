@@ -1,15 +1,15 @@
-import classes from './common-modal.module.css';
-import { useEffect, useState } from 'react';
-import { canvasConfig, CanvasType, Events, RmgStyle } from '../../constants/constants';
-import { useRootDispatch, useRootSelector } from '../../redux';
+import { Button, Group, Modal, NativeSelect, Stack, Switch } from '@mantine/core';
+import rmgRuntime from '@railmapgen/rmg-runtime';
 import JSZip from 'jszip';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { type CanvasType, canvasConfig, Events, RmgStyle } from '../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { setLoadingProgress, stopLoading } from '../../redux/app/app-slice';
 import { setCurrentStation } from '../../redux/param/param-slice';
 import { cloneSvgCanvas, test } from '../../util/export-utils';
 import { downloadAs, downloadBlobAs, isSafari, waitForMs } from '../../util/utils';
-import { useTranslation } from 'react-i18next';
-import { setLoadingProgress, stopLoading } from '../../redux/app/app-slice';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Button, Group, Modal, NativeSelect, Stack, Switch } from '@mantine/core';
+import classes from './common-modal.module.css';
 
 interface DownloadModalProps {
     isOpen: boolean;
@@ -47,7 +47,7 @@ export default function DownloadModal(props: DownloadModalProps) {
         { value: '', label: t('Please select...'), disabled: true },
         ...canvasConfig[style]
             .filter(canvas => canvasToShow.includes(canvas))
-            .map(canvas => ({ value: canvas, label: t('CanvasType.' + canvas) })),
+            .map(canvas => ({ value: canvas, label: t(`CanvasType.${canvas}`) })),
     ];
 
     const scaleOptions = [25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500].map(pct => ({
@@ -106,12 +106,12 @@ export default function DownloadModal(props: DownloadModalProps) {
                 }
             } else if (format === 'svg') {
                 elem.removeAttribute('height');
-                const data = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(elem.outerHTML)));
+                const data = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(elem.outerHTML)))}`;
 
                 if (stationIdListToDownload.length > 1) {
                     zip.file(`${filename}.svg`, data.split('base64,')[1], { base64: true });
                 } else {
-                    downloadAs(filename + '.svg', 'image/svg+xml', elem.outerHTML);
+                    downloadAs(`${filename}.svg`, 'image/svg+xml', elem.outerHTML);
                 }
             }
 

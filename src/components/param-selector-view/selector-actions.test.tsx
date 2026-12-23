@@ -1,8 +1,8 @@
-import { render } from '../../test-utils';
 import { act, fireEvent, screen } from '@testing-library/react';
+import { vi } from 'vitest';
+import { render } from '../../test-utils';
 import * as utils from '../../util/utils';
 import SelectorActions from './selector-actions';
-import { vi } from 'vitest';
 
 const mockCallbacks = {
     onError: vi.fn(),

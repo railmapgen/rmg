@@ -1,6 +1,11 @@
-import classes from '../side-panel.module.css';
+import { Button, Group, Stack, Switch, TextInput, Title } from '@mantine/core';
+import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineAdd } from 'react-icons/md';
+import { type ExtendedInterchangeInfo, RmgStyle, ShortDirection } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
-import InterchangeCard from './interchange-card';
 import {
     addInterchange,
     removeInterchange,
@@ -9,13 +14,8 @@ import {
     updateStationPaidArea,
     updateStationTickDirection,
 } from '../../../redux/param/action';
-import { ExtendedInterchangeInfo, RmgStyle, ShortDirection } from '../../../constants/constants';
-import { MdOutlineAdd } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Button, Group, Stack, Switch, TextInput, Title } from '@mantine/core';
-import clsx from 'clsx';
+import classes from '../side-panel.module.css';
+import InterchangeCard from './interchange-card';
 
 export default function InterchangeSection() {
     const { t } = useTranslation();

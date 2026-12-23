@@ -1,7 +1,7 @@
-import StationNameWrapper, { NAME_FULL_HEIGHT } from './station-name-wrapper';
+import { vi } from 'vitest';
 import { StationState } from '../../../../constants/constants';
 import { render } from '../../../../test-utils';
-import { vi } from 'vitest';
+import StationNameWrapper, { NAME_FULL_HEIGHT } from './station-name-wrapper';
 
 const mockGetBBox = vi.fn();
 (SVGElement.prototype as any).getBBox = mockGetBBox;

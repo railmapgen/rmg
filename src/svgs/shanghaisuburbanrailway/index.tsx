@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
-import { CanvasType } from '../../constants/constants';
+import type { ReactNode } from 'react';
+import type { CanvasType } from '../../constants/constants';
 import DestinationSHSuburbanRailway from './destination-shsubrwy';
 import PlatformSHSuburbanRailway from './platform-shsubrwy';
 import RunInSHSuburbanRailway from './runin-shsubrwy';

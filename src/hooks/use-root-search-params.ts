@@ -1,5 +1,5 @@
-import { useSearchParams } from 'react-router-dom';
 import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useSearchParams } from 'react-router-dom';
 
 export default function useRootSearchParams() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -8,7 +8,7 @@ export default function useRootSearchParams() {
         setSearchParams(searchParamInit);
 
         const isBackToHome = Object.keys(searchParamInit).length === 0;
-        const hash = isBackToHome ? '/' : '/?' + new URLSearchParams(searchParamInit);
+        const hash = isBackToHome ? '/' : `/?${new URLSearchParams(searchParamInit)}`;
 
         rmgRuntime.updateAppMetadata({ hash });
     };

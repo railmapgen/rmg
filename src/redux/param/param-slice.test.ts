@@ -1,26 +1,16 @@
-import rootReducer, { RootStore } from '../index';
-import paramReducer, {
-    addNote,
-    customiseDestinationName,
-    flipStationNames,
-    ParamState,
-    removeNote,
-    staggerStationNames,
-    toggleLineNameBeforeDestination,
-    updateNote,
-} from './param-slice';
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import {
     BranchStyle,
-    ExtendedInterchangeInfo,
-    Name,
-    Note,
+    type ExtendedInterchangeInfo,
+    type Name,
+    type Note,
     RmgStyle,
     Services,
-    StationDict,
+    type StationDict,
 } from '../../constants/constants';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import { createTestStore, mockSimpleStationList } from '../../setupTests';
 import { getBranches } from '../helper/graph-theory-util';
+import rootReducer, { type RootStore } from '../index';
 import {
     addInterchange,
     addStationService,
@@ -34,6 +24,16 @@ import {
     updateInterchange,
     updateStationOsiName,
 } from './action';
+import paramReducer, {
+    addNote,
+    customiseDestinationName,
+    flipStationNames,
+    type ParamState,
+    removeNote,
+    staggerStationNames,
+    toggleLineNameBeforeDestination,
+    updateNote,
+} from './param-slice';
 import { initParam } from './util';
 
 const realStore = rootReducer.getState();

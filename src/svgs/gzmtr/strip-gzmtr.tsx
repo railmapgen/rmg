@@ -1,6 +1,6 @@
-import { PanelTypeGZMTR, PanelTypeShmetro, PsdLabel } from '../../constants/constants';
-import PsdNumber from './psd-number';
 import { memo, useMemo } from 'react';
+import { PanelTypeGZMTR, type PanelTypeShmetro, type PsdLabel } from '../../constants/constants';
+import PsdNumber from './psd-number';
 
 interface Props {
     variant: PanelTypeGZMTR | PanelTypeShmetro;
@@ -54,7 +54,7 @@ const StripGZMTR = (props: Props) => {
             case 'gz11':
                 return <ellipse cy={-58} rx={36} ry={18} fill="darkorange" />;
             default:
-                return <></>;
+                return null;
         }
     }, [props.variant]);
 

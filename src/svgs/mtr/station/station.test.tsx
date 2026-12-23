@@ -1,10 +1,10 @@
-import { act, screen } from '@testing-library/react';
-import Station from './station';
-import { render } from '../../../test-utils';
-import { Direction, ExtendedInterchangeInfo, StationInfo, StationState } from '../../../constants/constants';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { createTestStore } from '../../../setupTests';
+import { act, screen } from '@testing-library/react';
+import { Direction, type ExtendedInterchangeInfo, type StationInfo, StationState } from '../../../constants/constants';
 import rootReducer from '../../../redux';
+import { createTestStore } from '../../../setupTests';
+import { render } from '../../../test-utils';
+import Station from './station';
 
 const realStore = rootReducer.getState();
 

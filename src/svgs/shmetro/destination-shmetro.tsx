@@ -1,11 +1,12 @@
 /* eslint @typescript-eslint/no-non-null-assertion: 0 */
-import { forwardRef, Fragment, memo, Ref, useEffect, useMemo, useRef, useState } from 'react';
+
+import type { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
+import { Fragment, forwardRef, memo, type Ref, useEffect, useMemo, useRef, useState } from 'react';
+import { CanvasType, type ColineInfo, type Name, type ShortDirection } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
 import { isColineBranch } from '../../redux/param/coline-action';
-import { CanvasType, ColineInfo, Name, ShortDirection } from '../../constants/constants';
 import { get_pivot_stations } from '../methods/shmetro-loop';
 import SvgWrapper from '../svg-wrapper';
-import { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
 
 const CANVAS_TYPE = CanvasType.Destination;
 
@@ -236,10 +237,10 @@ const Terminal = forwardRef(function Terminal(props: { dest_names: Name[] }, ref
                 {dest_names.map((name, i) => (
                     <Fragment key={i}>
                         <text className="rmg-name__zh rmg-outline" fontSize={70} dy={i * -100 + 7} key={`zh${i}`}>
-                            {'往' + name[0]}
+                            {`往${name[0]}`}
                         </text>
                         <text className="rmg-name__en rmg-outline" fontSize={25} dy={i * -100 + 40} key={`en${i}`}>
-                            {'To ' + name[1]}
+                            {`To ${name[1]}`}
                         </text>
                     </Fragment>
                 ))}

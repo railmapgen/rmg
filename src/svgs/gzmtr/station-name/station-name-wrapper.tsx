@@ -1,11 +1,11 @@
+import type { Translation } from '@railmapgen/rmg-translate';
 import { useState } from 'react';
-import { SERVICE_SUSPENDED, StationInfo, StationState, UNDER_CONSTRUCTION } from '../../../constants/constants';
+import { SERVICE_SUSPENDED, type StationInfo, StationState, UNDER_CONSTRUCTION } from '../../../constants/constants';
+import ExpressTag from './express-tag';
+import ServiceSuspendedTag from './service-suspended-tag';
 import StationName from './station-name';
 import StationSecondaryName from './station-secondary-name';
-import ExpressTag from './express-tag';
-import { Translation } from '@railmapgen/rmg-translate';
 import UnderConstructionTag from './under-construction-tag';
-import ServiceSuspendedTag from './service-suspended-tag';
 
 interface StationNameWrapperProps {
     primaryName: Translation;

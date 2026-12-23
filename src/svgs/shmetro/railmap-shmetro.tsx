@@ -1,9 +1,9 @@
+import { memo } from 'react';
 import { CanvasType } from '../../constants/constants';
-import MainSHMetro, { DirectionElements } from './main-shmetro';
-import LoopSHMetro from './loop/loop-shmetro';
 import { useRootSelector } from '../../redux';
 import SvgWrapper from '../svg-wrapper';
-import { memo } from 'react';
+import LoopSHMetro from './loop/loop-shmetro';
+import MainSHMetro, { DirectionElements } from './main-shmetro';
 import PujiangLineDefs from './pujiang-line-filter';
 
 const CANVAS_TYPE = CanvasType.RailMap;

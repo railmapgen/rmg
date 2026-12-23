@@ -1,11 +1,11 @@
-import classes from '../side-panel.module.css';
-import { useRootSelector } from '../../../redux';
-import { RmgStyle } from '../../../constants/constants';
-import LayoutSection from './layout-section';
-import DesignSection from './design-section';
-import LoopSection from './loop-section';
-import GZMTRNoteSection from './gzmtr-note-section';
 import { Divider, Stack } from '@mantine/core';
+import { RmgStyle } from '../../../constants/constants';
+import { useRootSelector } from '../../../redux';
+import classes from '../side-panel.module.css';
+import DesignSection from './design-section';
+import GZMTRNoteSection from './gzmtr-note-section';
+import LayoutSection from './layout-section';
+import LoopSection from './loop-section';
 
 export default function StyleSidePanel() {
     const { style } = useRootSelector(state => state.param);

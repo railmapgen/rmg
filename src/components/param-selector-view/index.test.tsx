@@ -1,7 +1,7 @@
+import { act, fireEvent, screen } from '@testing-library/react';
+import { createParamInLocalStorage } from '../../setupTests';
 import { render } from '../../test-utils';
 import ParamSelectorView from './index';
-import { createParamInLocalStorage } from '../../setupTests';
-import { act, fireEvent, screen } from '@testing-library/react';
 
 describe('ParamSelectorView', () => {
     beforeEach(() => {
@@ -30,7 +30,7 @@ describe('ParamSelectorView', () => {
 
     it('Can disable new/template/upload buttons if max number reached', async () => {
         for (let i = 1; i <= 10; i++) {
-            createParamInLocalStorage('test-' + i);
+            createParamInLocalStorage(`test-${i}`);
         }
 
         await act(async () => {

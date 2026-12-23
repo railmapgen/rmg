@@ -1,7 +1,7 @@
+import { logger } from '@railmapgen/rmg-runtime';
+import type { Translation } from '@railmapgen/rmg-translate';
 import { memo, useEffect, useRef } from 'react';
 import { Direction } from '../../../../constants/constants';
-import { Translation } from '@railmapgen/rmg-translate';
-import { logger } from '@railmapgen/rmg-runtime';
 
 interface StationNameProps {
     stnName: Translation;
@@ -28,7 +28,7 @@ export default memo(
             const abortController = new AbortController();
             updateNameBBox();
             document.fonts
-                .load('12px ' + FONTS.join(', '), zhName + enName)
+                .load(`12px ${FONTS.join(', ')}`, zhName + enName)
                 .then(result => {
                     logger.debug(`Resolved ${result.length} FontFaces for ${zhName + enName}`, result);
                 })

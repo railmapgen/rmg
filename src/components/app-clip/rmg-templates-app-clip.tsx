@@ -1,7 +1,8 @@
+import { RMAppClip } from '@railmapgen/mantine-components';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { nanoid } from 'nanoid';
 import { useEffect, useState } from 'react';
-import { RMAppClip } from '@railmapgen/mantine-components';
+import { useTranslation } from 'react-i18next';
 
 const CHANNEL_PREFIX = 'rmg-templates-bridge--';
 
@@ -13,6 +14,7 @@ interface RmgTemplatesAppClipProps {
 
 export default function RmgTemplatesAppClip(props: RmgTemplatesAppClipProps) {
     const { isOpen, onClose, onImport } = props;
+    const { t } = useTranslation();
 
     const [appClipId] = useState(nanoid());
     const frameUrl =
@@ -41,7 +43,7 @@ export default function RmgTemplatesAppClip(props: RmgTemplatesAppClipProps) {
 
     return (
         <RMAppClip size="xl" opened={isOpen} onClose={onClose} styles={{ content: { height: 800 } }}>
-            <iframe src={frameUrl} loading="eager" />
+            <iframe title={`${t('RMG Templates')} - ${t('Selector')}`} src={frameUrl} loading="eager" />
         </RMAppClip>
     );
 }

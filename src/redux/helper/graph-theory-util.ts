@@ -1,4 +1,4 @@
-import { StationDict } from '../../constants/constants';
+import type { StationDict } from '../../constants/constants';
 
 /**
  * Getter of all branches (支線段) of the line (both ends included). The first branch must be the main line.

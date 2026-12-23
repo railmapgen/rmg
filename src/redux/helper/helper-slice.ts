@@ -1,5 +1,5 @@
-import { createSlice, current, PayloadAction } from '@reduxjs/toolkit';
-import { StationDict } from '../../constants/constants';
+import { createSlice, current, type PayloadAction } from '@reduxjs/toolkit';
+import type { StationDict } from '../../constants/constants';
 import { getBranches, getRoutes, getTpo } from './graph-theory-util';
 
 const getDependenciesString = (stationList: StationDict) =>

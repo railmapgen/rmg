@@ -1,7 +1,7 @@
-import StationSecondaryName from './station-secondary-name';
-import { render } from '../../../test-utils';
 import { screen } from '@testing-library/react';
 import { vi } from 'vitest';
+import { render } from '../../../test-utils';
+import StationSecondaryName from './station-secondary-name';
 
 const mockGetBBox = vi.fn();
 (SVGElement.prototype as any).getBBox = mockGetBBox;

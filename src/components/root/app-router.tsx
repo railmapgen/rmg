@@ -1,12 +1,12 @@
+import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
 import { useEffect, useState } from 'react';
-import AppView from './app-view';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import ParamSelectorView from '../param-selector-view';
-import { readParam } from '../../redux/app/action';
 import { useTranslation } from 'react-i18next';
 import useRootSearchParams from '../../hooks/use-root-search-params';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { readParam } from '../../redux/app/action';
 import { downloadParam } from '../../util/param-manager-utils';
-import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
+import ParamSelectorView from '../param-selector-view';
+import AppView from './app-view';
 
 export default function AppRouter() {
     const { t } = useTranslation();

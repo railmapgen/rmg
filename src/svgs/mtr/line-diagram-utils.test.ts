@@ -1,4 +1,4 @@
-import { BranchStyle, StationDict } from '../../constants/constants';
+import { BranchStyle, type StationDict } from '../../constants/constants';
 import { getBranches } from '../../redux/helper/graph-theory-util';
 import { getSidingPath, getStationYShare } from './line-diagram-utils';
 

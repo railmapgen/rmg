@@ -1,6 +1,6 @@
-import { useRootSelector } from '../../../redux';
 import { useEffect, useRef, useState } from 'react';
 import { CanvasType, ShortDirection } from '../../../constants/constants';
+import { useRootSelector } from '../../../redux';
 import ArrowGzmtr from '../arrow-gzmtr';
 import NextStationSecondary from './next-station-secondary';
 import { NAME_NUM_GAP, NEXT_ARROW_SCALE, NUM_WIDTH } from './runin-utils';

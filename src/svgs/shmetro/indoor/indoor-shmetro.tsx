@@ -1,11 +1,11 @@
 import { memo, useMemo } from 'react';
-import { adjacencyList, criticalPathMethod, getStnState, getXShareMTR } from '../../methods/share';
-import StationSHMetro from './station-shmetro';
-import { StationsSHMetro } from '../../methods/mtr';
-import { CanvasType, Services, StationDict } from '../../../constants/constants';
+import { CanvasType, Services, type StationDict } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
-import LoopSHMetro from '../loop/loop-shmetro';
+import { StationsSHMetro } from '../../methods/mtr';
+import { adjacencyList, criticalPathMethod, getStnState, getXShareMTR } from '../../methods/share';
 import SvgWrapper from '../../svg-wrapper';
+import LoopSHMetro from '../loop/loop-shmetro';
+import StationSHMetro from './station-shmetro';
 
 const CANVAS_TYPE = CanvasType.Indoor;
 
@@ -117,8 +117,7 @@ const IndoorSHMetro = () => {
 
     const servicesAll = Object.values(Services);
     const servicesPresent = Object.values(param.stn_list)
-        .map(stationInfo => stationInfo.services)
-        .flat() // all services in all stations
+        .flatMap(stationInfo => stationInfo.services) // all services in all stations
         .reduce(
             (acc, cur) => {
                 acc[servicesAll.indexOf(cur)] = true;
@@ -153,7 +152,7 @@ const IndoorSHMetro = () => {
 const Lines = (props: { paths: { main: string[]; pass: string[] }; services: Services[] }) => {
     return (
         <g fill="none" strokeWidth={12} stroke="var(--rmg-theme-colour)">
-            {props.services.map((service, i) => (
+            {props.services.map((_service, i) => (
                 <g key={`indoor_line_${i}`} transform={`translate(0, ${i * 30})`}>
                     {props.paths.main.map((path, i) => (
                         <path key={i} d={path} />

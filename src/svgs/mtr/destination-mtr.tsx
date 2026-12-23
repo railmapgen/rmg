@@ -1,9 +1,9 @@
 import { memo, useEffect, useRef, useState } from 'react';
-import StripMTR from './strip-mtr';
-import { CanvasType, Name, ShortDirection } from '../../constants/constants';
+import { CanvasType, type Name, ShortDirection } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
 import SvgWrapper from '../svg-wrapper';
 import PlatformNumber from './platform-number';
+import StripMTR from './strip-mtr';
 
 const CANVAS_TYPE = CanvasType.Destination;
 
@@ -110,10 +110,10 @@ const InfoMTR = () => {
                     data-testid="mtr-destination"
                 >
                     <text className="rmg-name__zh" fontSize={72} letterSpacing={1.5}>
-                        {(customisedMTRDestination.isLegacy ? lineName[0] : '') + '往' + destNames[0]}
+                        {`${customisedMTRDestination.isLegacy ? lineName[0] : ''}往${destNames[0]}`}
                     </text>
                     <text className="rmg-name__en" fontSize={42} dy={66}>
-                        {(customisedMTRDestination.isLegacy ? lineName[1] + ' ' : '') + 'to ' + destNames[1]}
+                        {`${customisedMTRDestination.isLegacy ? `${lineName[1]} ` : ''}to ${destNames[1]}`}
                     </text>
                 </g>
             )}

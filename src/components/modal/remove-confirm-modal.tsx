@@ -1,14 +1,14 @@
-import classes from './common-modal.module.css';
+import { Button, Group, Modal, Notification, Stack, Text } from '@mantine/core';
+import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { checkStationCouldBeRemoved, removeStation } from '../../redux/param/remove-station-action';
-import { setSelectedStation } from '../../redux/app/app-slice';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import { Events } from '../../constants/constants';
-import { removeInvalidColineOnRemoveStation } from '../../redux/param/coline-action';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Button, Group, Modal, Notification, Stack, Text } from '@mantine/core';
 import { MdOutlineClose } from 'react-icons/md';
+import { Events } from '../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { setSelectedStation } from '../../redux/app/app-slice';
+import { removeInvalidColineOnRemoveStation } from '../../redux/param/coline-action';
+import { checkStationCouldBeRemoved, removeStation } from '../../redux/param/remove-station-action';
+import classes from './common-modal.module.css';
 
 interface RemoveConfirmModalProps {
     isOpen: boolean;

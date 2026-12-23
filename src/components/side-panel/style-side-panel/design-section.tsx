@@ -1,6 +1,26 @@
-import classes from '../side-panel.module.css';
+import { Button, Group, NativeSelect, Switch, TextInput, Title } from '@mantine/core';
+import {
+    RMLabelledSegmentedControl,
+    RMSection,
+    RMSectionBody,
+    RMSectionHeader,
+    RMThemeButton,
+} from '@railmapgen/mantine-components';
+import clsx from 'clsx';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineSwapVert } from 'react-icons/md';
+import {
+    FALSE,
+    PanelTypeGZMTR,
+    PanelTypeShmetro,
+    PsdLabel,
+    RmgStyle,
+    ShortDirection,
+    TRUE,
+} from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
+import { openPaletteAppClip } from '../../../redux/app/app-slice';
 import {
     customiseDestinationName,
     flipStationNames,
@@ -17,27 +37,7 @@ import {
     staggerStationNames,
     toggleLineNameBeforeDestination,
 } from '../../../redux/param/param-slice';
-import {
-    FALSE,
-    PanelTypeGZMTR,
-    PanelTypeShmetro,
-    PsdLabel,
-    RmgStyle,
-    ShortDirection,
-    TRUE,
-} from '../../../constants/constants';
-import { MdOutlineSwapVert } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import { openPaletteAppClip } from '../../../redux/app/app-slice';
-import { Button, Group, NativeSelect, Switch, TextInput, Title } from '@mantine/core';
-import {
-    RMLabelledSegmentedControl,
-    RMSection,
-    RMSectionBody,
-    RMSectionHeader,
-    RMThemeButton,
-} from '@railmapgen/mantine-components';
-import clsx from 'clsx';
+import classes from '../side-panel.module.css';
 
 export default function DesignSection() {
     const { t } = useTranslation();
@@ -91,13 +91,13 @@ export default function DesignSection() {
 
     const panelTypeGZMTROptions = Object.values(PanelTypeGZMTR).map(value => ({
         value,
-        label: t('StyleSidePanel.design.' + value),
+        label: t(`StyleSidePanel.design.${value}`),
         disabled: value === PanelTypeGZMTR.gz1822,
     }));
 
     const panelTypeSHMetroOptions = Object.values(PanelTypeShmetro).map(value => ({
         value,
-        label: t('StyleSidePanel.design.' + value),
+        label: t(`StyleSidePanel.design.${value}`),
     }));
 
     const flipNameSelections = [

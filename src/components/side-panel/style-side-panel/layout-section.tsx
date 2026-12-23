@@ -1,7 +1,17 @@
-import classes from '../side-panel.module.css';
+import { Group, NumberInput, Title } from '@mantine/core';
+import { RMLabelledSlider, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
-import { useRootDispatch, useRootSelector } from '../../../redux';
+import {
+    MdOutlineAdd,
+    MdOutlineArrowDropDown,
+    MdOutlineArrowDropUp,
+    MdOutlineArrowLeft,
+    MdOutlineArrowRight,
+    MdOutlineRemove,
+} from 'react-icons/md';
 import { canvasConfig, RmgStyle } from '../../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../../redux';
 import {
     setBranchSpacingPct,
     setDirectionIndicatorX,
@@ -11,17 +21,7 @@ import {
     setSvgWidth,
     setYPercentage,
 } from '../../../redux/param/param-slice';
-import {
-    MdOutlineAdd,
-    MdOutlineArrowDropDown,
-    MdOutlineArrowDropUp,
-    MdOutlineArrowLeft,
-    MdOutlineArrowRight,
-    MdOutlineRemove,
-} from 'react-icons/md';
-import { RMLabelledSlider, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Group, NumberInput, Title } from '@mantine/core';
-import clsx from 'clsx';
+import classes from '../side-panel.module.css';
 
 export default function LayoutSection() {
     const { t } = useTranslation();

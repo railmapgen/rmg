@@ -1,23 +1,21 @@
-import { ShortDirection, StationDict } from '../../constants/constants';
+import { ShortDirection, type StationDict } from '../../constants/constants';
 import {
+    get_pivot_stations,
     split_loop_stns,
     split_loop_stns_with_branch,
     split_loop_stns_with_branches,
-    get_pivot_stations,
 } from './shmetro-loop';
 
-const table = Array.from(new Array(20), (x, i) => i + 2)
+const table = Array.from(new Array(20), (_x, i) => i + 2)
     .map(i => [...Array(i).keys()].map(i => String.fromCharCode(i + 97)))
-    .map(loopline => loopline.map(stn_id => ({ loopline: loopline, current_stn_id: stn_id })))
-    .flat()
-    .map(_ =>
-        Array.from(new Array(_.loopline.length - 1), (x, i) => i + 1).map(bottom_factor => ({
+    .flatMap(loopline => loopline.map(stn_id => ({ loopline: loopline, current_stn_id: stn_id })))
+    .flatMap(_ =>
+        Array.from(new Array(_.loopline.length - 1), (_x, i) => i + 1).map(bottom_factor => ({
             ..._,
             bottom_factor: bottom_factor,
             left_and_right_factor: Math.floor((_.loopline.length - bottom_factor * 2) / 2),
         }))
     )
-    .flat()
     .filter(_ => _.bottom_factor > 0 && _.left_and_right_factor >= 0 && _.bottom_factor + _.left_and_right_factor > 0);
 
 const branch_table = [
@@ -233,7 +231,7 @@ describe('Unit tests for loop methods', () => {
 
         // one pivot is not supported
         // we just make sure no error is returned
-        stn_list['c'].loop_pivot = true;
+        stn_list.c.loop_pivot = true;
         pivots = get_pivot_stations(branches, ShortDirection.left, stn_list, 'b');
         expect(pivots.length).toBe(1);
         expect(pivots).toEqual(['c']);
@@ -241,7 +239,7 @@ describe('Unit tests for loop methods', () => {
         expect(pivots.length).toBe(2);
         expect(pivots).toEqual(['c', 'c']);
 
-        stn_list['e'].loop_pivot = true;
+        stn_list.e.loop_pivot = true;
         pivots = get_pivot_stations(branches, ShortDirection.left, stn_list, 'b');
         expect(pivots.length).toBe(2);
         expect(pivots).toEqual(['e', 'c']);

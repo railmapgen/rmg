@@ -1,4 +1,4 @@
-import { ShortDirection, StationDict } from '../../constants/constants';
+import type { ShortDirection, StationDict } from '../../constants/constants';
 
 /**
  * Split the loopline into four sides according to left_and_right_factor and bottom_factor.
@@ -22,7 +22,7 @@ export const split_loop_stns = (
     left_and_right_factor: number
 ) => {
     const top_factor = loopline.length - left_and_right_factor * 2 - bottom_factor;
-    const current_stn_idx = loopline.findIndex(val => val === current_stn_id);
+    const current_stn_idx = loopline.indexOf(current_stn_id);
     const non_undefined_loopline = [...loopline, ...loopline, ...loopline];
     const split_a = loopline.length + current_stn_idx - Math.floor(top_factor / 2) + (top_factor % 2 === 0 ? 1 : 0);
     const split_b = loopline.length + current_stn_idx + Math.floor(top_factor / 2);
@@ -62,11 +62,11 @@ export const split_loop_stns_with_branch = (
 ) => {
     const top_factor = loopline.length - left_and_right_factor * 2 - bottom_factor;
     const non_undefined_loopline = [...loopline, ...loopline, ...loopline];
-    const split_a = loopline.length + loopline.findIndex(val => val === branch_stn_id);
+    const split_a = loopline.length + loopline.indexOf(branch_stn_id);
     const another_branch_stn_id = non_undefined_loopline[split_a + top_factor - 1];
     const split_b =
         loopline.length +
-        loopline.findIndex(val => val === another_branch_stn_id) +
+        loopline.indexOf(another_branch_stn_id) +
         (split_a + top_factor > loopline.length * 2 ? loopline.length : 0);
     return {
         top: non_undefined_loopline.slice(split_a, split_b + 1),
@@ -102,8 +102,8 @@ export const split_loop_stns_with_branches = (
     left_and_right_factor: number,
     arc: 'major' | 'minor'
 ) => {
-    let split_a = loopline.findIndex(val => val === branch_stn_ids[0]);
-    let split_b = loopline.findIndex(val => val === branch_stn_ids[1]);
+    let split_a = loopline.indexOf(branch_stn_ids[0]);
+    let split_b = loopline.indexOf(branch_stn_ids[1]);
     // swap a and b if a is bigger than b
     [split_a, split_b, branch_stn_ids[0], branch_stn_ids[1]] =
         split_a > split_b
@@ -180,7 +180,7 @@ export const get_pivot_stations = (
     const loop_line = branches[0].filter(stn_id => !['linestart', 'lineend'].includes(stn_id));
     const _ = [...loop_line, ...loop_line, ...loop_line];
     const non_undefined_loop_line = direction === 'r' ? _ : _.reverse();
-    const current_stn_idx = non_undefined_loop_line.findIndex(stn_id => current_stn_id === stn_id) + loop_line.length;
+    const current_stn_idx = non_undefined_loop_line.indexOf(current_stn_id) + loop_line.length;
     return non_undefined_loop_line
         .slice(current_stn_idx + 1)
         .filter(stn_id => stn_list[stn_id].loop_pivot)

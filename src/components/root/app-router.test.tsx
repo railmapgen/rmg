@@ -1,12 +1,12 @@
-import { render } from '../../test-utils';
-import AppRouter from './app-router';
-import rootReducer, { RootStore } from '../../redux';
-import { createParamInLocalStorage, createTestStore } from '../../setupTests';
 import { act, screen } from '@testing-library/react';
 import { vi } from 'vitest';
-import { initParam } from '../../redux/param/util';
 import { RmgStyle } from '../../constants/constants';
+import rootReducer, { type RootStore } from '../../redux';
+import { initParam } from '../../redux/param/util';
+import { createParamInLocalStorage, createTestStore } from '../../setupTests';
+import { render } from '../../test-utils';
 import * as paramUpdaterUtils from '../../util/param-updater-utils';
+import AppRouter from './app-router';
 
 vi.mock('./app-view', () => {
     return {
@@ -93,7 +93,7 @@ describe('AppRouter', () => {
         rmgParam.line_num = 'file.json';
         global.fetch = mockFetch.mockResolvedValue({ ok: true, text: () => Promise.resolve(JSON.stringify(rmgParam)) });
 
-        render(<AppRouter />, { store: mockStore, route: '/?external=' + encodeURIComponent(externalUrl) });
+        render(<AppRouter />, { store: mockStore, route: `/?external=${encodeURIComponent(externalUrl)}` });
         await act(async () => {
             await Promise.resolve();
         });

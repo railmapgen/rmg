@@ -1,10 +1,10 @@
-import StripMTR from './strip-mtr';
-import MainMTR from './main-mtr';
-import { CanvasType } from '../../constants/constants';
-import SvgWrapper from '../svg-wrapper';
-import { useRootSelector } from '../../redux';
-import { memo, SVGProps } from 'react';
 import { AirportIcon, DisneyIcon, HsrIcon, Np360Icon } from '@railmapgen/svg-assets/mtr';
+import { memo, type SVGProps } from 'react';
+import { CanvasType } from '../../constants/constants';
+import { useRootSelector } from '../../redux';
+import SvgWrapper from '../svg-wrapper';
+import MainMTR from './main-mtr';
+import StripMTR from './strip-mtr';
 
 const CANVAS_TYPE = CanvasType.RailMap;
 

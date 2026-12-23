@@ -1,11 +1,11 @@
-import { BranchStyle, RmgStyle, SidePanelMode, StationDict } from '../../constants/constants';
-import { getBranches } from '../../redux/helper/graph-theory-util';
-import rootReducer from '../../redux';
-import { createTestStore } from '../../setupTests';
-import AddStationModal from './add-station-modal';
-import { render } from '../../test-utils';
 import { screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import { BranchStyle, RmgStyle, SidePanelMode, type StationDict } from '../../constants/constants';
+import rootReducer from '../../redux';
+import { getBranches } from '../../redux/helper/graph-theory-util';
+import { createTestStore } from '../../setupTests';
+import { render } from '../../test-utils';
+import AddStationModal from './add-station-modal';
 
 const mockStationList = {
     linestart: {

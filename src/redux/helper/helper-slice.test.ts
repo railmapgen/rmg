@@ -1,6 +1,6 @@
-import { StationDict } from '../../constants/constants';
-import helperReducer, { updateHelper } from './helper-slice';
+import type { StationDict } from '../../constants/constants';
 import rootReducer from '../index';
+import helperReducer, { updateHelper } from './helper-slice';
 
 const realStore = rootReducer.getState();
 

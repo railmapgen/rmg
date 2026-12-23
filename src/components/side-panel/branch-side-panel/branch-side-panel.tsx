@@ -1,17 +1,17 @@
-import classes from '../side-panel.module.css';
-import ColineSection from './coline-section';
-import ActionSection from './action-section';
-import { useRootDispatch, useRootSelector } from '../../../redux';
-import { RmgStyle } from '../../../constants/constants';
-import { isColineBranch } from '../../../redux/param/coline-action';
-import LoopSection from './loop-section';
 import { Button, Divider, Group, Notification, Select, Stack } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import { setSelectedBranch } from '../../../redux/app/app-slice';
-import useBranchOptions from '../../../hooks/use-branch-options';
-import { MdOutlineAdd, MdOutlineClose } from 'react-icons/md';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineAdd, MdOutlineClose } from 'react-icons/md';
+import { RmgStyle } from '../../../constants/constants';
+import useBranchOptions from '../../../hooks/use-branch-options';
+import { useRootDispatch, useRootSelector } from '../../../redux';
+import { setSelectedBranch } from '../../../redux/app/app-slice';
+import { isColineBranch } from '../../../redux/param/coline-action';
 import NewBranchModal from '../../modal/new-branch-modal';
+import classes from '../side-panel.module.css';
+import ActionSection from './action-section';
+import ColineSection from './coline-section';
+import LoopSection from './loop-section';
 
 export default function BranchSidePanel() {
     const { t } = useTranslation();

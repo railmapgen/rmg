@@ -1,9 +1,9 @@
 import { fireEvent, screen } from '@testing-library/react';
-import { StationDict } from '../../constants/constants';
+import type { StationDict } from '../../constants/constants';
+import rootReducer from '../../redux';
 import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import RemoveConfirmModal from './remove-confirm-modal';
-import rootReducer from '../../redux';
 
 const realStore = rootReducer.getState();
 const mockCallbacks = {

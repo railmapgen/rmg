@@ -1,6 +1,6 @@
-import { CanvasType, RmgStyle } from '../constants/constants';
-import { STYLE_CONFIG } from '../svgs/config';
 import rmgRuntime from '@railmapgen/rmg-runtime';
+import type { CanvasType, RmgStyle } from '../constants/constants';
+import { STYLE_CONFIG } from '../svgs/config';
 
 export const cloneSvgCanvas = async (
     canvas: CanvasType,
@@ -19,21 +19,12 @@ export const cloneSvgCanvas = async (
     elem.setAttribute('height', ((thisSVGHeight * (scale || 100)) / 100).toString());
     elem.style.setProperty('all', 'initial');
 
-    ['share']
-        .map(tag =>
-            [
-                ...(
-                    [...document.querySelectorAll('link')].filter(l => l.id === 'css_' + tag)[0]?.sheet as CSSStyleSheet
-                ).cssRules,
-            ]
-                .map(rule => rule.cssText)
-                .join(' ')
-        )
-        .forEach(txt => {
-            const s = document.createElement('style');
-            s.textContent = txt;
-            elem.prepend(s);
-        });
+    const shareStylesheet = [...document.querySelectorAll('link')].find(link => link.id === 'css_share')?.sheet;
+    if (shareStylesheet) {
+        const shareStyle = document.createElement('style');
+        shareStyle.textContent = [...shareStylesheet.cssRules].map(rule => rule.cssText).join(' ');
+        elem.prepend(shareStyle);
+    }
 
     elem.querySelector('rect#canvas-border')?.setAttribute('stroke', isShowBorder ? 'black' : 'none');
     elem.querySelector('rect#canvas-bg')?.setAttribute('fill', isTransparent ? 'none' : 'white');
@@ -108,6 +99,6 @@ export const test = async (svgEl: SVGSVGElement, scale: number, isWait: boolean)
             );
         };
         img.onerror = reject;
-        img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgEl.outerHTML)));
+        img.src = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svgEl.outerHTML)))}`;
     });
 };

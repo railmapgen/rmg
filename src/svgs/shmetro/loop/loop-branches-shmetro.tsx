@@ -1,9 +1,9 @@
-import { useRootSelector } from '../../../redux';
-import { CanvasType, Services } from '../../../constants/constants';
-import StationSHMetro from '../station-shmetro';
-import { StationSHMetro as StationSHMetroIndoor } from '../indoor/station-shmetro';
+import type { ColourHex } from '@railmapgen/rmg-palette-resources';
 import React from 'react';
-import { ColourHex } from '@railmapgen/rmg-palette-resources';
+import { CanvasType, Services } from '../../../constants/constants';
+import { useRootSelector } from '../../../redux';
+import { StationSHMetro as StationSHMetroIndoor } from '../indoor/station-shmetro';
+import StationSHMetro from '../station-shmetro';
 
 export const get_loop_branches = (
     branches: string[][],
@@ -58,7 +58,7 @@ export const LoopBranches = (props: {
 }) => {
     const { loop_branches, edges, xs, ys, canvas } = props;
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const [X_LEFT, X_RIGHT, Y_TOP, Y_BOTTOM] = edges;
+    const [X_LEFT, X_RIGHT, Y_TOP, _Y_BOTTOM] = edges;
 
     const { branches } = useRootSelector(store => store.helper);
     const { current_stn_idx: current_stn_id, direction, coline } = useRootSelector(store => store.param);

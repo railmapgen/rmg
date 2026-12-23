@@ -1,9 +1,9 @@
-import { adjacencyList, criticalPathMethod, drawLine, getStnState, getXShareMTR } from '../methods/share';
-import StationSHMetro from './station-shmetro';
-import ColineSHMetro from './coline-shmetro';
-import { AtLeastOneOfPartial, Services, StationDict } from '../../constants/constants';
-import { useRootSelector } from '../../redux';
 import { useMemo } from 'react';
+import { type AtLeastOneOfPartial, Services, type StationDict } from '../../constants/constants';
+import { useRootSelector } from '../../redux';
+import { adjacencyList, criticalPathMethod, drawLine, getStnState, getXShareMTR } from '../methods/share';
+import ColineSHMetro from './coline-shmetro';
+import StationSHMetro from './station-shmetro';
 
 interface servicesPath {
     main: string[];
@@ -85,8 +85,7 @@ const MainSHMetro = () => {
 
     const servicesAll = Object.values(Services);
     const servicesPresent = Object.values(param.stn_list)
-        .map(stationInfo => stationInfo.services)
-        .flat() // all services in all stations
+        .flatMap(stationInfo => stationInfo.services) // all services in all stations
         .reduce(
             (acc, cur) => {
                 acc[servicesAll.indexOf(cur)] = true;
@@ -255,21 +254,21 @@ export const _linePath = (
         const y = ys[stnId];
         if (!prevY && prevY !== 0) {
             [prevX, prevY] = [x, y];
-            path['start'] = [x, y];
+            path.start = [x, y];
             return;
         }
         if (y === 0) {
             // merge back to main line
             if (y !== prevY) {
-                path['bifurcate'] = [prevX, prevY];
+                path.bifurcate = [prevX, prevY];
             }
         } else {
             // on the branch line
             if (y !== prevY) {
-                path['bifurcate'] = [x, y];
+                path.bifurcate = [x, y];
             }
         }
-        path['end'] = [x, y];
+        path.end = [x, y];
         [prevX, prevY] = [x, y];
     });
 
@@ -281,7 +280,7 @@ export const _linePath = (
     } else if (!('end' in path)) {
         // little line (only beyond terminal station)
         // keys in path: start
-        const [x, y] = path['start'];
+        const [x, y] = path.start;
         if (type === 'main') {
             // current at terminal(end) station, draw the litte main line
             if (direction === 'l') {
@@ -301,8 +300,8 @@ export const _linePath = (
     } else if (!('bifurcate' in path)) {
         // general main line
         // keys in path: start, end
-        const [x, y] = path['start'],
-            h = path['end'][0];
+        const [x, y] = path.start,
+            h = path.end[0];
         if (type === 'main') {
             if (direction === 'l') {
                 return `M ${x - e1 - servicesDelta},${y} H ${h}`;
@@ -323,9 +322,9 @@ export const _linePath = (
         // keys in path: start, bifurcate, end
         // TODO: make diagonal available to `sh`
 
-        const [x, y] = path['start'];
-        const xb = path['bifurcate'][0];
-        const [xm, ym] = path['end'];
+        const [x, y] = path.start;
+        const xb = path.bifurcate[0];
+        const [xm, ym] = path.end;
         if (type === 'main') {
             if (direction === 'l') {
                 if (ym > y) {

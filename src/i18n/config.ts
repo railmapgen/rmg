@@ -1,11 +1,11 @@
 import rmgRuntime from '@railmapgen/rmg-runtime';
+import { defaultTranslation, type LanguageCode, type Translation } from '@railmapgen/rmg-translate';
 import { initReactI18next } from 'react-i18next';
-import { defaultTranslation, LanguageCode, Translation } from '@railmapgen/rmg-translate';
 import enTranslation from './translations/en.json';
-import zhHansTranslation from './translations/zh-Hans.json';
-import zhHantTranslation from './translations/zh-Hant.json';
 import jaTranslation from './translations/ja.json';
 import koTranslation from './translations/ko.json';
+import zhHansTranslation from './translations/zh-Hans.json';
+import zhHantTranslation from './translations/zh-Hant.json';
 
 const i18n = new rmgRuntime.I18nBuilder()
     .use(initReactI18next)

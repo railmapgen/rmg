@@ -1,9 +1,9 @@
-import { RootDispatch } from '../index';
-import { RMGParam } from '../../constants/constants';
+import type { RMGParam } from '../../constants/constants';
+import { getParam } from '../../util/param-manager-utils';
 import { updateParam, updateThemes } from '../../util/param-updater-utils';
+import type { RootDispatch } from '../index';
 import { setFullParam } from '../param/action';
 import { setParamConfig } from './app-slice';
-import { getParam } from '../../util/param-manager-utils';
 
 export const readParam = (paramId: string) => {
     return async (dispatch: RootDispatch): Promise<boolean> => {

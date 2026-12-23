@@ -1,6 +1,6 @@
-import { RootDispatch, RootState } from '../index';
+import type { BranchStyle, StationDict } from '../../constants/constants';
 import { getYShareMTR } from '../../methods';
-import { BranchStyle, StationDict } from '../../constants/constants';
+import type { RootDispatch, RootState } from '../index';
 import { setStationsBulk } from './action';
 
 /**
@@ -8,7 +8,7 @@ import { setStationsBulk } from './action';
  * MUST BE CALLED AND CHECKED BEFORE removeStation!!!
  */
 export const checkStationCouldBeRemoved = (stationId: string) => {
-    return (dispatch: RootDispatch, getState: () => RootState): boolean => {
+    return (_dispatch: RootDispatch, getState: () => RootState): boolean => {
         const { stn_list: stationList, current_stn_idx: currentStationIndex } = getState().param;
 
         if (stationId === currentStationIndex) {
@@ -60,14 +60,10 @@ export const removeStation = (stationId: string) => {
              *               stn4
              */
             parents.forEach(parId => {
-                newStnList[parId].children = newStnList[parId].children
-                    .map(c => (c === stationId ? children : c))
-                    .flat();
+                newStnList[parId].children = newStnList[parId].children.flatMap(c => (c === stationId ? children : c));
             });
             children.forEach(childId => {
-                newStnList[childId].parents = newStnList[childId].parents
-                    .map(p => (p === stationId ? parents : p))
-                    .flat();
+                newStnList[childId].parents = newStnList[childId].parents.flatMap(p => (p === stationId ? parents : p));
             });
             if (parents.length === 1) {
                 newStnList[parents[0]].branch = {

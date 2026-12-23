@@ -1,17 +1,17 @@
-import classes from '../side-panel.module.css';
-import { isColineBranch } from '../../../redux/param/coline-action';
+import { Button, Group, Title } from '@mantine/core';
+import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdCached, MdFilter1, MdRotateLeft, MdRotateRight, MdSwapHoriz } from 'react-icons/md';
-import AutoNumModal from '../../modal/auto-num-modal';
-import { useRootDispatch, useRootSelector } from '../../../redux';
 import { Direction, Events, RmgStyle } from '../../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../../redux';
 import { reverseStations, rotateStations } from '../../../redux/param/action';
+import { isColineBranch } from '../../../redux/param/coline-action';
 import { swapBranch } from '../../../redux/param/swap-branch';
+import AutoNumModal from '../../modal/auto-num-modal';
+import classes from '../side-panel.module.css';
 import ConnectDisconnectCard from './connect-disconnect-card';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Button, Group, Title } from '@mantine/core';
 
 export default function ActionSection() {
     const { t } = useTranslation();

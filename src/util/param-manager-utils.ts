@@ -1,6 +1,6 @@
-import { LocalStorageKey, ParamConfig } from '../constants/constants';
-import { nanoid } from 'nanoid';
 import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
+import { nanoid } from 'nanoid';
+import { LocalStorageKey, type ParamConfig } from '../constants/constants';
 
 export const loadParamRegistry = (): ParamConfig[] => {
     const prefix = `${rmgRuntime.getAppName()}__${LocalStorageKey.PARAM_CONFIG_BY_ID}`;

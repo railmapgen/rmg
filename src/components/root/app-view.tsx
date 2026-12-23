@@ -1,14 +1,14 @@
-import { useRootSelector } from '../../redux';
-import SvgRouter from '../../svgs/svg-router';
-import SidePanel from '../side-panel/side-panel';
-import PageHeader from '../page-header/page-header';
+import { LoadingOverlay, Progress } from '@mantine/core';
+import { RMPage, RMPageBody } from '@railmapgen/mantine-components';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getParamConfig } from '../../util/param-manager-utils';
 import useRootSearchParams from '../../hooks/use-root-search-params';
+import { useRootSelector } from '../../redux';
+import SvgRouter from '../../svgs/svg-router';
 import { updateTitle } from '../../util/metadata-utils';
-import { RMPage, RMPageBody } from '@railmapgen/mantine-components';
-import { LoadingOverlay, Progress } from '@mantine/core';
+import { getParamConfig } from '../../util/param-manager-utils';
+import PageHeader from '../page-header/page-header';
+import SidePanel from '../side-panel/side-panel';
 
 export default function AppView() {
     const { t } = useTranslation();
@@ -21,7 +21,7 @@ export default function AppView() {
     useEffect(() => {
         if (urlParamId) {
             const paramConfig = getParamConfig(urlParamId);
-            updateTitle(paramConfig?.name ?? t('Project') + ' ' + urlParamId);
+            updateTitle(paramConfig?.name ?? `${t('Project')} ${urlParamId}`);
         }
     }, []);
 

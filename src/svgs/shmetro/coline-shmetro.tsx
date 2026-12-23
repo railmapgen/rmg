@@ -1,9 +1,9 @@
 import { Fragment, useMemo } from 'react';
-import { drawLine } from '../methods/share';
-import { calculateColine, calculateColineStations } from '../methods/shmetro-coline';
-import { AtLeastOneOfPartial, ColineColours, Services } from '../../constants/constants';
+import { type AtLeastOneOfPartial, type ColineColours, Services } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
-import { _linePath, StationGroupProps } from './main-shmetro';
+import type { drawLine } from '../methods/share';
+import { calculateColine, calculateColineStations } from '../methods/shmetro-coline';
+import { _linePath, type StationGroupProps } from './main-shmetro';
 import StationSHMetro from './station-shmetro';
 
 interface Props {
@@ -110,38 +110,34 @@ export const ColineSHMetro = (props: Props) => {
     const colineStations = calculateColineStations(
         Object.values(colineInfo).filter(co => co.display),
         branches
-    )
-        .map(co => co.linePath)
-        .flat();
+    ).flatMap(co => co.linePath);
 
     const LINE_WIDTH = 12;
     const COLINE_GAP = info_panel_type === 'sh2020' ? 3 : 0;
     return (
-        <>
-            <g id="coline" transform={`translate(0,${LINE_WIDTH + COLINE_GAP})`}>
-                <CoLine paths={colinePaths} direction={direction} />
-                <ColineStationInMainLine
-                    colineStns={colineStns}
-                    branches={branches}
-                    xs={xs}
-                    ys={colineYs}
-                    stnStates={stnStates}
-                    lineWidth={LINE_WIDTH}
-                    colineGap={COLINE_GAP}
-                />
-                <ColineStationGroup
-                    stnIds={Object.entries(yShares)
-                        .filter(([, v]) => v < 0)
-                        .reduce((acc, [k]) => [...acc, k], [] as string[])
-                        .filter(stnId => !['linestart', 'lineend'].includes(stnId))
-                        .filter(stnId => stn_list[stnId].services.length !== 0)
-                        .filter(stnId => colineStations.includes(stnId))}
-                    xs={xs}
-                    ys={colineYs}
-                    stnStates={stnStates}
-                />
-            </g>
-        </>
+        <g id="coline" transform={`translate(0,${LINE_WIDTH + COLINE_GAP})`}>
+            <CoLine paths={colinePaths} direction={direction} />
+            <ColineStationInMainLine
+                colineStns={colineStns}
+                branches={branches}
+                xs={xs}
+                ys={colineYs}
+                stnStates={stnStates}
+                lineWidth={LINE_WIDTH}
+                colineGap={COLINE_GAP}
+            />
+            <ColineStationGroup
+                stnIds={Object.entries(yShares)
+                    .filter(([, v]) => v < 0)
+                    .reduce((acc, [k]) => [...acc, k], [] as string[])
+                    .filter(stnId => !['linestart', 'lineend'].includes(stnId))
+                    .filter(stnId => stn_list[stnId].services.length !== 0)
+                    .filter(stnId => colineStations.includes(stnId))}
+                xs={xs}
+                ys={colineYs}
+                stnStates={stnStates}
+            />
+        </g>
     );
 };
 
@@ -279,7 +275,7 @@ const ColineStationInMainLine = (props: ColineStationInMainLineProps) => {
     const colineStations = [...colineStns.main, ...colineStns.pass]
         // Merge main and pass station together to minimize the code duplication
         // and its state can obtained by stnStates.
-        .map(stns =>
+        .flatMap(stns =>
             stns.linePath.map(stnId => ({
                 curStn: stnId,
                 x: xs[stnId],
@@ -287,7 +283,6 @@ const ColineStationInMainLine = (props: ColineStationInMainLineProps) => {
                 color: stns.colors.at(-1) ?? [...theme, ...line_name],
             }))
         )
-        .flat()
         .reduce(
             // remove current station as it appears in both main and pass
             (acc, cur) => (acc.find(x => x.curStn === cur.curStn) ? acc : acc.concat(cur)),
@@ -352,8 +347,7 @@ const ColineStationGroup = (props: StationGroupProps) => {
             ...acc,
             [stnId]: colines
                 .filter(coline => coline.linePath.includes(stnId))
-                .map(coline => coline.colors)
-                .flat()
+                .flatMap(coline => coline.colors)
                 // TODO-coline: support multiple colines
                 .at(0) ?? [...theme, ...line_name],
         }),

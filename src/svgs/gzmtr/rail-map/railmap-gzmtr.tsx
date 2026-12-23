@@ -1,11 +1,11 @@
-import { memo, SVGProps, useEffect, useMemo, useRef, useState } from 'react';
-import StripGZMTR from '../strip-gzmtr';
-import MainGZMTR from '../main-gzmtr';
-import { CanvasType, Note, PanelTypeGZMTR, ShortDirection } from '../../../constants/constants';
+import { memo, type SVGProps, useEffect, useMemo, useRef, useState } from 'react';
+import { CanvasType, type Note, PanelTypeGZMTR, ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
 import SvgWrapper from '../../svg-wrapper';
 import ArrowGzmtr from '../arrow-gzmtr';
 import { DoubleDestinations } from '../destination-indicator/double-destinations';
+import MainGZMTR from '../main-gzmtr';
+import StripGZMTR from '../strip-gzmtr';
 import LoopMain from './loop-main';
 
 const CANVAS_TYPE = CanvasType.RailMap;
@@ -142,10 +142,10 @@ const DirectionIndicatorTextGroup = (props: TextGroupProps) => {
     return (
         <g {...others}>
             <text className="rmg-name__zh" fontSize={28}>
-                {destIds.map(stnId => stationList[stnId].localisedName.zh).join('/') + '方向'}
+                {`${destIds.map(stnId => stationList[stnId].localisedName.zh).join('/')}方向`}
             </text>
             <text className="rmg-name__en" fontSize={14} dy={22}>
-                {'Towards ' + destIds.map(stnId => stationList[stnId].localisedName.en?.replace('\\', ' ')).join('/')}
+                {`Towards ${destIds.map(stnId => stationList[stnId].localisedName.en?.replace('\\', ' ')).join('/')}`}
             </text>
         </g>
     );

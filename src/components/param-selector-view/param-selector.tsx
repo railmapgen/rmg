@@ -1,12 +1,12 @@
-import classes from './param-selector-view.module.css';
-import { useState } from 'react';
-import { getRelativeTime } from '../../util/utils';
-import { MdOutlineDeleteOutline, MdOutlineEdit } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import { ParamConfig } from '../../constants/constants';
-import ParamConfigEditModal from '../modal/param-config-edit-modal';
-import { Button, Card, Group, Stack, StackProps, Text } from '@mantine/core';
+import { Button, Card, Group, Stack, type StackProps, Text } from '@mantine/core';
 import clsx from 'clsx';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineDeleteOutline, MdOutlineEdit } from 'react-icons/md';
+import type { ParamConfig } from '../../constants/constants';
+import { getRelativeTime } from '../../util/utils';
+import ParamConfigEditModal from '../modal/param-config-edit-modal';
+import classes from './param-selector-view.module.css';
 
 interface ParamSelectorProps extends StackProps {
     paramRegistry: ParamConfig[];
@@ -49,7 +49,7 @@ export default function ParamSelector({
                             }}
                             disabled
                         >
-                            <span>{t('Downloading') + '...'}</span>
+                            <span>{`${t('Downloading')}...`}</span>
                             <span>{downloading}</span>
                         </Button>
                     </Group>
@@ -72,7 +72,7 @@ export default function ParamSelector({
                                 }}
                                 onClick={() => onParamSelect(config.id)}
                             >
-                                <span>{config.name ?? t('Project') + ' ' + config.id}</span>
+                                <span>{config.name ?? `${t('Project')} ${config.id}`}</span>
                                 <span>
                                     {t('Last modified') +
                                         ': ' +

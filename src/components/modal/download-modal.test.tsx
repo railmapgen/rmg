@@ -1,11 +1,11 @@
-import { render } from '../../test-utils';
-import DownloadModal from './download-modal';
-import rootReducer from '../../redux';
-import { createTestStore } from '../../setupTests';
-import { CanvasType } from '../../constants/constants';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { vi } from 'vitest';
+import { CanvasType } from '../../constants/constants';
+import rootReducer from '../../redux';
 import { setCanvasToShow } from '../../redux/app/app-slice';
+import { createTestStore } from '../../setupTests';
+import { render } from '../../test-utils';
+import DownloadModal from './download-modal';
 
 const realStore = rootReducer.getState();
 

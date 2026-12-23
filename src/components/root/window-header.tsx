@@ -1,10 +1,10 @@
+import { ActionIcon, Group, Title } from '@mantine/core';
+import { RMEnvBadge, RMWindowHeader } from '@railmapgen/mantine-components';
+import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineHelpOutline } from 'react-icons/md';
 import HelpModal from '../modal/help-modal';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { RMEnvBadge, RMWindowHeader } from '@railmapgen/mantine-components';
-import { ActionIcon, Group, Title } from '@mantine/core';
 
 export const WindowHeader = () => {
     const { t } = useTranslation();
@@ -41,7 +41,7 @@ export const ImportViewWindowHeader = () => {
 
     return (
         <RMWindowHeader isAppClipHeader>
-            <Title>{t('Rail Map Generator') + ' - ' + t('Project Selector')}</Title>
+            <Title>{`${t('Rail Map Generator')} - ${t('Project Selector')}`}</Title>
         </RMWindowHeader>
     );
 };

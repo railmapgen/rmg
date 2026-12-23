@@ -1,6 +1,6 @@
-import { getBranches, getRoutes, getTpo } from './graph-theory-util';
 import { BranchStyle } from '../../constants/constants';
 import { mockSimpleStationList } from '../../setupTests';
+import { getBranches, getRoutes, getTpo } from './graph-theory-util';
 
 describe('Unit tests for graph theory utilities', () => {
     it('Can calculate branches as expected', () => {

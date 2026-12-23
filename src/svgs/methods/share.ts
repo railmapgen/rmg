@@ -1,4 +1,4 @@
-import { ShortDirection, StationDict, StationInfo } from '../../constants/constants';
+import { ShortDirection, type StationDict, type StationInfo } from '../../constants/constants';
 
 /**
  * Compute the adjacency list of the graph.
@@ -150,7 +150,7 @@ export class Stations {
      * Increment of the weight of in-bound edge of a station, which increases the horizontal interval from its parents.
      */
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    protected leftWideFactor = (stnId: string) => {
+    protected leftWideFactor = (_stnId: string) => {
         return 0;
     };
 
@@ -158,7 +158,7 @@ export class Stations {
      * Increment of the weight of out-bound edge of a station, which increases the horizontal interval from its children.
      */
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    protected rightWideFactor = (stnId: string) => {
+    protected rightWideFactor = (_stnId: string) => {
         return 0;
     };
 

@@ -1,6 +1,6 @@
+import type { StationState } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
 import Station from './station';
-import { StationState } from '../../constants/constants';
 
 interface StationGroupProps {
     xs: Record<string, number>;

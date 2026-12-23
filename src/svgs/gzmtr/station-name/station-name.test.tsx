@@ -1,6 +1,6 @@
-import StationName from './station-name';
-import { render } from '../../../test-utils';
 import { vi } from 'vitest';
+import { render } from '../../../test-utils';
+import StationName from './station-name';
 
 const mockGetBBox = vi.fn();
 (SVGElement.prototype as any).getBBox = mockGetBBox;

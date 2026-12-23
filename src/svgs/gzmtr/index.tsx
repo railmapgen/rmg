@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
-import { CanvasType } from '../../constants/constants';
+import type { ReactNode } from 'react';
+import type { CanvasType } from '../../constants/constants';
 import RailMapGZMTR from './rail-map/railmap-gzmtr';
 import RunInGZMTR from './runin/runin-gzmtr';
 

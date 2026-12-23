@@ -1,4 +1,4 @@
-import { ColineColours, ColineInfo } from '../../constants/constants';
+import type { ColineColours, ColineInfo } from '../../constants/constants';
 import { drawLine } from './share';
 
 export interface ColineLinePath {

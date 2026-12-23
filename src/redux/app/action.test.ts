@@ -1,10 +1,10 @@
-import { createParamInLocalStorage, createTestStore } from '../../setupTests';
 import rmgRuntime from '@railmapgen/rmg-runtime';
-import { RootStore } from '../index';
-import { LocalStorageKey } from '../../constants/constants';
-import { readParam } from './action';
 import { vi } from 'vitest';
+import { LocalStorageKey } from '../../constants/constants';
+import { createParamInLocalStorage, createTestStore } from '../../setupTests';
 import * as paramUpdaterUtils from '../../util/param-updater-utils';
+import type { RootStore } from '../index';
+import { readParam } from './action';
 
 let mockStore: RootStore;
 
@@ -33,10 +33,10 @@ describe('AppAction', () => {
         });
 
         it('Can read param config and param from localStorage and save to store', async () => {
-            const now = new Date().getTime();
+            const now = Date.now();
             createParamInLocalStorage('test-id');
             rmgRuntime.storage.set(
-                LocalStorageKey.PARAM_CONFIG_BY_ID + 'test-id',
+                `${LocalStorageKey.PARAM_CONFIG_BY_ID}test-id`,
                 JSON.stringify({
                     lastModified: now,
                     name: 'My Masterpiece',
@@ -55,7 +55,7 @@ describe('AppAction', () => {
         });
 
         it('Can return false if param in localStorage is invalid', async () => {
-            rmgRuntime.storage.set(LocalStorageKey.PARAM_BY_ID + 'test-id', 'invalid');
+            rmgRuntime.storage.set(`${LocalStorageKey.PARAM_BY_ID}test-id`, 'invalid');
 
             const result = await mockStore.dispatch(readParam('test-id'));
             expect(result).toBeFalsy();

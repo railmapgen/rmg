@@ -1,12 +1,12 @@
-import classes from './common-modal.module.css';
+import { Button, Group, Modal, NativeSelect, NumberInput, Stack } from '@mantine/core';
+import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useRootDispatch, useRootSelector } from '../../redux';
 import { Events } from '../../constants/constants';
-import { autoNumbering } from '../../redux/param/action';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Button, Group, Modal, NativeSelect, NumberInput, Stack } from '@mantine/core';
 import useBranchOptions from '../../hooks/use-branch-options';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { autoNumbering } from '../../redux/param/action';
+import classes from './common-modal.module.css';
 
 interface AutoNumModalProps {
     isOpen: boolean;
@@ -37,7 +37,7 @@ export default function AutoNumModal(props: AutoNumModalProps) {
         rmgRuntime.event(Events.AUTO_NUMBERING, {});
     };
 
-    const isSubmitDisabled = !from || !maxLength || isNaN(Number(from)) || isNaN(Number(maxLength));
+    const isSubmitDisabled = !from || !maxLength || Number.isNaN(Number(from)) || Number.isNaN(Number(maxLength));
 
     return (
         <Modal opened={isOpen} onClose={onClose} title={t('AutoNumModal.title')}>

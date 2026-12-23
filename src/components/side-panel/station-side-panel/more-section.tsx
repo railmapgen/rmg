@@ -1,9 +1,11 @@
-import classes from '../side-panel.module.css';
+import { Button, Group, MultiSelect, NativeSelect, NumberInput, Switch, Title } from '@mantine/core';
+import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import {
     FACILITIES,
-    Facilities,
     FALSE,
+    type Facilities,
     RmgStyle,
     SERVICE_SUSPENDED,
     Services,
@@ -24,9 +26,7 @@ import {
     updateStationOneLine,
     updateStationServices,
 } from '../../../redux/param/action';
-import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Button, Group, MultiSelect, NativeSelect, NumberInput, Switch, Title } from '@mantine/core';
-import clsx from 'clsx';
+import classes from '../side-panel.module.css';
 
 export default function MoreSection() {
     const { t } = useTranslation();
@@ -47,7 +47,7 @@ export default function MoreSection() {
 
     const serviceSelections = Object.values(Services).map(service => {
         return {
-            label: t('StationSidePanel.more.' + service),
+            label: t(`StationSidePanel.more.${service}`),
             value: service,
             disabled:
                 (service === Services.local && ![RmgStyle.GZMTR, RmgStyle.SHMetro].includes(style)) ||

@@ -1,8 +1,8 @@
-import { ColourHex } from '@railmapgen/rmg-palette-resources';
-import { ExtendedInterchangeInfo, Facilities, InterchangeGroup } from '../../constants/constants';
+import type { ColourHex } from '@railmapgen/rmg-palette-resources';
+import type { Translation } from '@railmapgen/rmg-translate';
+import { forwardRef, type JSX, memo, type Ref, type SVGProps, useEffect, useMemo, useRef, useState } from 'react';
+import type { ExtendedInterchangeInfo, Facilities, InterchangeGroup } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
-import { forwardRef, JSX, memo, Ref, SVGProps, useEffect, useMemo, useRef, useState } from 'react';
-import { Translation } from '@railmapgen/rmg-translate';
 
 interface Props {
     stnId: string;
@@ -110,7 +110,7 @@ const StationNameGElement = (props: StationNameGElementProps) => {
 
     return (
         <>
-            {groups.map(group => group.lines ?? []).flat().length > 0 && (
+            {groups.flatMap(group => group.lines ?? []).length > 0 && (
                 <>
                     <line
                         x1={(lineDx + mainDx) * directionPolarity}
@@ -127,7 +127,7 @@ const StationNameGElement = (props: StationNameGElementProps) => {
                 </>
             )}
 
-            {facility && <use xlinkHref={'#' + facility} x={10 * directionPolarity} y={-30} />}
+            {facility && <use xlinkHref={`#${facility}`} x={10 * directionPolarity} y={-30} />}
 
             <g
                 textAnchor={direction === 'l' ? 'start' : 'end'}
@@ -215,11 +215,7 @@ const StationName = forwardRef(function StationName(
 
 const CurrentStationText = () => {
     const { stn_list } = useRootSelector(store => store.param);
-    const servicesPresent = new Set(
-        Object.values(stn_list)
-            .map(stn => stn.services)
-            .flat()
-    );
+    const servicesPresent = new Set(Object.values(stn_list).flatMap(stn => stn.services));
     const dy = [-1, 35, 50, 75][servicesPresent.size];
 
     return (
@@ -290,11 +286,7 @@ const IntBoxGroup = forwardRef(function IntBoxGroup(
 
 const IntBoxMaglev = memo(
     function IntBoxMaglev(props: { info: ExtendedInterchangeInfo }) {
-        return (
-            <>
-                <use xlinkHref="#intbox_maglev" fill={props.info.theme?.[2]} stroke={props.info.theme?.[2]} />
-            </>
-        );
+        return <use xlinkHref="#intbox_maglev" fill={props.info.theme?.[2]} stroke={props.info.theme?.[2]} />;
     },
     (prevProps, nextProps) => JSON.stringify(prevProps.info) === JSON.stringify(nextProps.info)
 );

@@ -1,11 +1,11 @@
-import { BranchStyle, RmgStyle, StationDict } from '../../constants/constants';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import { BranchStyle, RmgStyle, type StationDict } from '../../constants/constants';
+import rootReducer, { type RootStore } from '../../redux';
 import { getBranches } from '../../redux/helper/graph-theory-util';
-import rootReducer, { RootStore } from '../../redux';
 import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import NewBranchModal from './new-branch-modal';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { userEvent } from '@testing-library/user-event';
 
 const mockStationList = {
     linestart: {

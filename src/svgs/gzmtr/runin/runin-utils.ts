@@ -1,4 +1,4 @@
-import { RMGParam, ShortDirection, StationInfo } from '../../../constants/constants';
+import type { RMGParam, ShortDirection, StationInfo } from '../../../constants/constants';
 
 export const NAME_NUM_GAP = 55;
 export const NUM_WIDTH = 18.5 * 1.4;
@@ -36,15 +36,13 @@ export const getNormalNextStations = (
     direction: ShortDirection
 ): NextViaStations => {
     const key = direction === 'l' ? 'parents' : 'children';
-    const nextStations = stationList[currentStation][key]
-        .map(station => {
-            if (!stationList[station].services.length) {
-                return stationList[station][key];
-            } else {
-                return station;
-            }
-        })
-        .flat();
+    const nextStations = stationList[currentStation][key].flatMap(station => {
+        if (!stationList[station].services.length) {
+            return stationList[station][key];
+        } else {
+            return station;
+        }
+    });
 
     // Branches cannot be properly supported. Only the branch containing the first 'next' station is used.
     const route = routes.find(route => route.includes(currentStation) && route.includes(nextStations[0]));

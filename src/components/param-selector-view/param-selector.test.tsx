@@ -1,8 +1,8 @@
+import { screen } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import type { ParamConfig } from '../../constants/constants';
 import { render } from '../../test-utils';
 import ParamSelector from './param-selector';
-import { screen } from '@testing-library/react';
-import { ParamConfig } from '../../constants/constants';
-import { userEvent } from '@testing-library/user-event';
 
 const mockCallbacks = {
     onParamSelect: vi.fn(),
@@ -18,7 +18,7 @@ describe('ParamSelector', () => {
     });
 
     it('Can sort params by last modified time', () => {
-        const now = new Date().getTime();
+        const now = Date.now();
         const paramRegistry: ParamConfig[] = [
             { id: 'test-01', lastModified: now - 10 * 60 * 1000 }, // 10 mins ago
             { id: 'test-02', lastModified: now - 60 * 1000 }, // 1 min ago
@@ -33,7 +33,7 @@ describe('ParamSelector', () => {
     });
 
     it('Can update param config as expected', async () => {
-        const now = new Date().getTime();
+        const now = Date.now();
         const paramRegistry: ParamConfig[] = [{ id: 'test-01', lastModified: now }];
         render(<ParamSelector paramRegistry={paramRegistry} {...mockCallbacks} />);
 

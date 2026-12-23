@@ -1,9 +1,9 @@
-import { addStation, getNewBranchAllowedEnds, verifyNewBranchEnds } from './add-station-action';
-import { BranchStyle, StationDict } from '../../constants/constants';
-import { getBranches } from '../helper/graph-theory-util';
-import { createTestStore } from '../../setupTests';
-import rootReducer, { RootStore } from '../index';
 import { vi } from 'vitest';
+import { BranchStyle, type StationDict } from '../../constants/constants';
+import { createTestStore } from '../../setupTests';
+import { getBranches } from '../helper/graph-theory-util';
+import rootReducer, { type RootStore } from '../index';
+import { addStation, getNewBranchAllowedEnds, verifyNewBranchEnds } from './add-station-action';
 
 vi.mock('nanoid', () => ({
     nanoid: () => 'testId',

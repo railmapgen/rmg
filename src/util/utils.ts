@@ -18,7 +18,7 @@ export const isSafari = () => {
 
 export const getRelativeTime = (timestamp?: number): string[] => {
     if (timestamp) {
-        const deltaSeconds = new Date().getTime() - timestamp;
+        const deltaSeconds = Date.now() - timestamp;
         if (deltaSeconds < 60 * 1000) {
             return ['Just now'];
         } else if (deltaSeconds < 2 * 60 * 1000) {

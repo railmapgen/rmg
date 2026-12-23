@@ -1,6 +1,6 @@
-import { Name } from '../../constants/constants';
-import { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
 import { Badge } from '@mantine/core';
+import type { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
+import type { Name } from '../../constants/constants';
 
 type RMLineBadgeProps = {
     name: Name | string;

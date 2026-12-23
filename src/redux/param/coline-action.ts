@@ -1,7 +1,7 @@
-import { RootDispatch, RootState } from '../index';
-import { ColineColours, ColineInfo, StationDict } from '../../constants/constants';
-import { setColine } from './param-slice';
 import { nanoid } from 'nanoid';
+import type { ColineColours, ColineInfo, StationDict } from '../../constants/constants';
+import type { RootDispatch, RootState } from '../index';
+import { setColine } from './param-slice';
 
 // Cartesian product of multiple arrays in JavaScript
 // https://stackoverflow.com/questions/12303989/cartesian-product-of-multiple-arrays-in-javascript
@@ -34,8 +34,7 @@ export const getPossibleStnIdsFromMainLine = (branches: string[][], stnList: Sta
             // branches after the first/main line may not have linestart or lineend
             .map(branch => branch.filter(stnId => !['linestart', 'lineend'].includes(stnId)))
             // only stations at both ends need to be taken into consideration
-            .map(branch => [branch[0], branch[branch.length - 1]])
-            .flat()
+            .flatMap(branch => [branch[0], branch[branch.length - 1]])
             .includes(stnId)
     ),
 ];
@@ -48,7 +47,7 @@ export const getPossibleStnIdsFromBranchLine = (branches: string[][], stnList: S
         .map(branch => [branch[0], branch[branch.length - 1]]);
 
 export const getPossibleCombinations = (branchIndex: number) => {
-    return (dispatch: RootDispatch, getState: () => RootState): [string, string][] => {
+    return (_dispatch: RootDispatch, getState: () => RootState): [string, string][] => {
         const branches = getState().helper.branches;
 
         if (branchIndex === 0) {
@@ -80,7 +79,7 @@ export const getPossibleCombinations = (branchIndex: number) => {
  * @param to station id to
  */
 export const checkColineValidity = (from: string, to: string) => {
-    return (dispatch: RootDispatch, getState: () => RootState) => {
+    return (_dispatch: RootDispatch, getState: () => RootState) => {
         const stnList = getState().param.stn_list;
         const branches = getState().helper.branches;
 
@@ -107,7 +106,7 @@ export const checkColineValidity = (from: string, to: string) => {
 };
 
 export const findAllColinesInBranch = (branchIndex: number) => {
-    return (dispatch: RootDispatch, getState: () => RootState) => {
+    return (_dispatch: RootDispatch, getState: () => RootState) => {
         const coline = getState().param.coline;
         const branches = getState().helper.branches;
         const branch = branches[branchIndex];

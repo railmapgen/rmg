@@ -1,12 +1,12 @@
-import classes from './svg-router.module.css';
-import { CanvasType } from '../constants/constants';
-import { useRootDispatch, useRootSelector } from '../redux';
-import useCanvasMap from './use-canvas-map';
 import { ActionIcon, Group, LoadingOverlay, Stack, Title } from '@mantine/core';
 import { RMErrorBoundary } from '@railmapgen/mantine-components';
-import { MdOutlineVisibility, MdOutlineVisibilityOff } from 'react-icons/md';
 import { useTranslation } from 'react-i18next';
+import { MdOutlineVisibility, MdOutlineVisibilityOff } from 'react-icons/md';
+import type { CanvasType } from '../constants/constants';
+import { useRootDispatch, useRootSelector } from '../redux';
 import { addCanvasToShow, removeCanvasToShow } from '../redux/app/app-slice';
+import classes from './svg-router.module.css';
+import useCanvasMap from './use-canvas-map';
 
 export default function SvgRouter() {
     const { t } = useTranslation();
@@ -28,7 +28,7 @@ export default function SvgRouter() {
                     <Stack key={canvas + rmgStyle} gap="xs">
                         <Group className={classes.header}>
                             <Title order={3} size="h4">
-                                {t('CanvasType.' + canvas)}
+                                {t(`CanvasType.${canvas}`)}
                             </Title>
                             {visible ? (
                                 <ActionIcon

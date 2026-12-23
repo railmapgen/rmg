@@ -1,8 +1,8 @@
+import { screen, waitFor } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import { createParamInLocalStorage, createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import AppClipView from './app-clip-view';
-import { screen, waitFor } from '@testing-library/react';
-import { userEvent } from '@testing-library/user-event';
 
 describe('AppClipView', () => {
     const user = userEvent.setup();

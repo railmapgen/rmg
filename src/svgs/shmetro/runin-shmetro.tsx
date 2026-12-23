@@ -1,12 +1,13 @@
 /* eslint @typescript-eslint/no-non-null-assertion: 0 */
-import { memo, SVGAttributes, SVGProps, useMemo } from 'react';
-import { CanvasType, StationDict } from '../../constants/constants';
+
+import type { Translation } from '@railmapgen/rmg-translate';
+import { memo, type SVGAttributes, type SVGProps, useMemo } from 'react';
+import { CanvasType, type StationDict } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
 import { isColineBranch } from '../../redux/param/coline-action';
 import { calculateColineStations } from '../methods/shmetro-coline';
 import SvgWrapper from '../svg-wrapper';
 import PujiangLineDefs from './pujiang-line-filter';
-import { Translation } from '@railmapgen/rmg-translate';
 
 const LINE_WIDTH = 12;
 
@@ -291,20 +292,19 @@ const Line = (props: RunInGeneralProps) => {
 
     return (
         <g transform="translate(0,220)" strokeWidth={12}>
-            <>
-                {nextColor !== 'var(--rmg-theme-colour)' && (
-                    <marker id={`slope_${nextColor}`} viewBox="-1.5 0 3 1.5" refY={0.5}>
-                        <path d="M0,0L1,1H-1z" fill={nextColor} />
-                    </marker>
-                )}
-                <path
-                    stroke={nextColor}
-                    d={`M ${middle},16 H ${direction === 'l' ? 36 : svgWidth.runin - 36}`}
-                    // markerEnd="url(#slope)"
-                    markerEnd={nextColor === 'var(--rmg-theme-colour)' ? 'url(#slope)' : `url(#slope_${nextColor})`}
-                    transform={nextLineStretch ? 'translate(0,-22)scale(1,2)' : undefined}
-                />
-            </>
+            {nextColor !== 'var(--rmg-theme-colour)' && (
+                <marker id={`slope_${nextColor}`} viewBox="-1.5 0 3 1.5" refY={0.5}>
+                    <path d="M0,0L1,1H-1z" fill={nextColor} />
+                </marker>
+            )}
+            <path
+                stroke={nextColor}
+                d={`M ${middle},16 H ${direction === 'l' ? 36 : svgWidth.runin - 36}`}
+                // markerEnd="url(#slope)"
+                markerEnd={nextColor === 'var(--rmg-theme-colour)' ? 'url(#slope)' : `url(#slope_${nextColor})`}
+                transform={nextLineStretch ? 'translate(0,-22)scale(1,2)' : undefined}
+            />
+
             {nextColineMode === 'multiple' && (
                 <>
                     <marker id={`slope_${nextColineColor}`} viewBox="-1.5 0 3 1.5" refY={0.5}>

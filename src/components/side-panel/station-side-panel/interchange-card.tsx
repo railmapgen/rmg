@@ -1,13 +1,13 @@
-import classes from './interchange-card.module.css';
-import { ReactNode, useEffect, useId, useState } from 'react';
-import { ExtendedInterchangeInfo, FACILITIES, RmgStyle } from '../../../constants/constants';
-import { MdOutlineAdd, MdOutlineContentCopy, MdOutlineDeleteOutline } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import { useRootDispatch, useRootSelector } from '../../../redux';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { openPaletteAppClip } from '../../../redux/app/app-slice';
 import { ActionIcon, Box, Fieldset, Flex, Group, Input, NativeSelect, Text } from '@mantine/core';
 import { RMThemeButton } from '@railmapgen/mantine-components';
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import { type ReactNode, useEffect, useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineAdd, MdOutlineContentCopy, MdOutlineDeleteOutline } from 'react-icons/md';
+import { type ExtendedInterchangeInfo, FACILITIES, RmgStyle } from '../../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../../redux';
+import { openPaletteAppClip } from '../../../redux/app/app-slice';
+import classes from './interchange-card.module.css';
 
 interface InterchangeCardProps {
     title: string;
@@ -44,12 +44,12 @@ export default function InterchangeCard(props: InterchangeCardProps) {
             return [
                 [
                     ...new Set(
-                        zhAcc.concat(cur.transfer.groups.map(it => it.lines?.map(line => line.name[0]) ?? []).flat())
+                        zhAcc.concat(cur.transfer.groups.flatMap(it => it.lines?.map(line => line.name[0]) ?? []))
                     ),
                 ],
                 [
                     ...new Set(
-                        enAcc.concat(cur.transfer.groups.map(it => it.lines?.map(line => line.name[1]) ?? []).flat())
+                        enAcc.concat(cur.transfer.groups.flatMap(it => it.lines?.map(line => line.name[1]) ?? []))
                     ),
                 ],
             ];

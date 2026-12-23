@@ -1,6 +1,6 @@
 import { Direction, ShortDirection, StationState } from '../../../constants/constants';
-import InterchangeStation from './interchange-station';
 import { useRootSelector } from '../../../redux';
+import InterchangeStation from './interchange-station';
 import OsiStation from './osi-station';
 import StationNameWrapper from './station-name/station-name-wrapper';
 

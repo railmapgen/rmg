@@ -1,14 +1,4 @@
-import classes from '../side-panel.module.css';
-import { useTranslation } from 'react-i18next';
-import { useRootDispatch, useRootSelector } from '../../../redux';
-import { FALSE, RmgStyle, TRUE } from '../../../constants/constants';
-import {
-    setLoopBank,
-    setLoopBottomFactor,
-    setLoopClockwise,
-    setLoopLeftAndRightFactor,
-    setLoopMidpointStation,
-} from '../../../redux/param/param-slice';
+import { Group, Select, Switch, Title } from '@mantine/core';
 import {
     RMLabelledSegmentedControl,
     RMLabelledSlider,
@@ -16,9 +6,19 @@ import {
     RMSectionBody,
     RMSectionHeader,
 } from '@railmapgen/mantine-components';
-import { Group, Select, Switch, Title } from '@mantine/core';
-import { MdOutlineAdd, MdOutlineRemove } from 'react-icons/md';
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineAdd, MdOutlineRemove } from 'react-icons/md';
+import { FALSE, RmgStyle, TRUE } from '../../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../../redux';
+import {
+    setLoopBank,
+    setLoopBottomFactor,
+    setLoopClockwise,
+    setLoopLeftAndRightFactor,
+    setLoopMidpointStation,
+} from '../../../redux/param/param-slice';
+import classes from '../side-panel.module.css';
 
 export default function LoopSection() {
     const { t } = useTranslation();

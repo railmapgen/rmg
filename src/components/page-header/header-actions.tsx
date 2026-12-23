@@ -1,17 +1,17 @@
-import classes from './page-header.module.css';
+import { ActionIcon, Button, Group, Menu } from '@mantine/core';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MdOutlineDownload, MdOutlineExpandMore, MdOutlineFolder, MdOutlineSettings } from 'react-icons/md';
 import { useDispatch } from 'react-redux';
-import { setIsSidePanelOpen, setParamConfig } from '../../redux/app/app-slice';
-import { useTranslation } from 'react-i18next';
+import { Events } from '../../constants/constants';
 import useRootSearchParams from '../../hooks/use-root-search-params';
-import { ActionIcon, Button, Group, Menu } from '@mantine/core';
-import DownloadModal from '../modal/download-modal';
-import { useState } from 'react';
 import { useRootSelector } from '../../redux';
+import { setIsSidePanelOpen, setParamConfig } from '../../redux/app/app-slice';
 import { sanitiseParam } from '../../util/param-updater-utils';
 import { downloadAs } from '../../util/utils';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Events } from '../../constants/constants';
+import DownloadModal from '../modal/download-modal';
+import classes from './page-header.module.css';
 
 export default function HeaderActions() {
     const { t } = useTranslation();

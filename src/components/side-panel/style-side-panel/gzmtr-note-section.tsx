@@ -1,12 +1,12 @@
-import classes from '../side-panel.module.css';
-import GZMTRNoteCard from './gzmtr-note-card';
-import { addNote, removeNote, updateNote } from '../../../redux/param/param-slice';
+import { Button, Title } from '@mantine/core';
+import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { MdAdd } from 'react-icons/md';
 import { useRootDispatch, useRootSelector } from '../../../redux';
-import { useTranslation } from 'react-i18next';
-import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Button, Title } from '@mantine/core';
-import clsx from 'clsx';
+import { addNote, removeNote, updateNote } from '../../../redux/param/param-slice';
+import classes from '../side-panel.module.css';
+import GZMTRNoteCard from './gzmtr-note-card';
 
 export default function GZMTRNoteSection() {
     const { t } = useTranslation();

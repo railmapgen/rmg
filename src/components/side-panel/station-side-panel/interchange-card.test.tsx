@@ -1,11 +1,11 @@
-import InterchangeCard from './interchange-card';
-import { ExtendedInterchangeInfo } from '../../../constants/constants';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { render } from '../../../test-utils';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { vi } from 'vitest';
-import { createTestStore } from '../../../setupTests';
+import type { ExtendedInterchangeInfo } from '../../../constants/constants';
 import { onPaletteAppClipEmit } from '../../../redux/app/app-slice';
+import { createTestStore } from '../../../setupTests';
+import { render } from '../../../test-utils';
+import InterchangeCard from './interchange-card';
 
 const mockInterchangeInfo1: ExtendedInterchangeInfo = {
     theme: ['hongkong', 'tcl', '#F38B00', MonoColour.white],

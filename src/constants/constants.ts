@@ -1,5 +1,5 @@
-import { Theme } from '@railmapgen/rmg-palette-resources';
-import { Translation } from '@railmapgen/rmg-translate';
+import type { Theme } from '@railmapgen/rmg-palette-resources';
+import type { Translation } from '@railmapgen/rmg-translate';
 
 /**
  * At least one key should exist in Partial

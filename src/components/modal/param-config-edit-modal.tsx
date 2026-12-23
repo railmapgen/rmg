@@ -1,8 +1,8 @@
-import classes from './common-modal.module.css';
+import { Button, Group, Modal, Stack, TextInput } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ParamConfig } from '../../constants/constants';
-import { Button, Group, Modal, Stack, TextInput } from '@mantine/core';
+import type { ParamConfig } from '../../constants/constants';
+import classes from './common-modal.module.css';
 
 interface ParamConfigEditModalProps {
     config?: ParamConfig;

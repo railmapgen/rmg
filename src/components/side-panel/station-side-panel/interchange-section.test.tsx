@@ -1,10 +1,10 @@
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import { fireEvent, screen } from '@testing-library/react';
+import { RmgStyle, ShortDirection, type StationInfo, type StationTransfer } from '../../../constants/constants';
 import rootReducer from '../../../redux';
 import { createTestStore } from '../../../setupTests';
-import InterchangeSection from './interchange-section';
-import { RmgStyle, ShortDirection, StationInfo, StationTransfer } from '../../../constants/constants';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import { render } from '../../../test-utils';
-import { fireEvent, screen } from '@testing-library/react';
+import InterchangeSection from './interchange-section';
 
 const realStore = rootReducer.getState();
 const testStationId = realStore.param.stn_list.linestart.children[0];

@@ -1,7 +1,7 @@
-import { ReactNode, useEffect, useState } from 'react';
-import { CanvasType, Events, RmgStyle } from '../constants/constants';
-import { STYLE_CONFIG } from './config';
 import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
+import { type ReactNode, useEffect, useState } from 'react';
+import { type CanvasType, Events, type RmgStyle } from '../constants/constants';
+import { STYLE_CONFIG } from './config';
 
 export default function useCanvasMap(style: RmgStyle) {
     const [canvasMap, setCanvasMap] = useState<Partial<Record<CanvasType, ReactNode>>>({});
@@ -14,7 +14,7 @@ export default function useCanvasMap(style: RmgStyle) {
         if (!signal.aborted) {
             document
                 .querySelector<HTMLLinkElement>('#css_share')
-                ?.setAttribute('href', import.meta.env.BASE_URL + `styles/share_${style}.css`);
+                ?.setAttribute('href', `${import.meta.env.BASE_URL}styles/share_${style}.css`);
         }
 
         const { default: map } = await components();

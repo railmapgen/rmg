@@ -1,10 +1,10 @@
-import { createTestStore, mockSimpleStationList } from '../../setupTests';
-import rootReducer from '../../redux';
-import { getBranches } from '../../redux/helper/graph-theory-util';
-import { render } from '../../test-utils';
-import AutoNumModal from './auto-num-modal';
 import { screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import rootReducer from '../../redux';
+import { getBranches } from '../../redux/helper/graph-theory-util';
+import { createTestStore, mockSimpleStationList } from '../../setupTests';
+import { render } from '../../test-utils';
+import AutoNumModal from './auto-num-modal';
 
 const realStore = rootReducer.getState();
 const mockStore = createTestStore({

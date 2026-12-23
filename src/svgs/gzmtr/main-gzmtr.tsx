@@ -1,9 +1,9 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { adjacencyList, criticalPathMethod, drawLine, getStnState } from '../methods/share';
-import { CanvasType, ShortDirection, StationDict } from '../../constants/constants';
-import { useRootSelector } from '../../redux';
+import type { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
 import { LineIcon } from '@railmapgen/svg-assets/gzmtr';
-import { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { CanvasType, ShortDirection, type StationDict } from '../../constants/constants';
+import { useRootSelector } from '../../redux';
+import { adjacencyList, criticalPathMethod, drawLine, getStnState } from '../methods/share';
 import StationGroup from './station-group';
 
 const wideFactor = (stnList: StationDict, stnId: string) =>

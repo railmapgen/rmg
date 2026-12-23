@@ -1,4 +1,4 @@
-import { StationDict } from '../../constants/constants';
+import type { StationDict } from '../../constants/constants';
 
 /**
  * @return - negative: above main line, positive: below main line
@@ -60,33 +60,33 @@ export const getSidingPath = (coords: [number, number][]): string => {
     const RIGHT_UP_ARC = `a${TURNING_RADIUS},${TURNING_RADIUS},0,0,0,${TURNING_RADIUS},-${TURNING_RADIUS}`;
     const UP_RIGHT_ARC = `a${TURNING_RADIUS},${TURNING_RADIUS},0,0,1,${TURNING_RADIUS},-${TURNING_RADIUS}`;
 
-    let prevCoord: [number, number] | undefined = undefined;
+    let prevCoord: [number, number] | undefined;
     const paths: string[] = [];
 
     for (const coord of coords) {
         if (!prevCoord) {
-            paths.push('M' + coord.join(','));
+            paths.push(`M${coord.join(',')}`);
         } else {
             if (coord[1] === prevCoord[1]) {
                 // horizontal
-                paths.push('H' + coord[0]);
+                paths.push(`H${coord[0]}`);
             } else {
                 const midPointX = (coord[0] + prevCoord[0]) / 2 - (prevCoord[1] === 0 ? 0 : TURNING_RADIUS * 2);
-                paths.push('H' + midPointX);
+                paths.push(`H${midPointX}`);
 
                 if (coord[1] > prevCoord[1]) {
                     // turn to below
                     paths.push(RIGHT_DOWN_ARC);
-                    paths.push('V' + (coord[1] - TURNING_RADIUS));
+                    paths.push(`V${coord[1] - TURNING_RADIUS}`);
                     paths.push(DOWN_RIGHT_ARC);
                 } else {
                     // turn to above
                     paths.push(RIGHT_UP_ARC);
-                    paths.push('V' + (coord[1] + TURNING_RADIUS));
+                    paths.push(`V${coord[1] + TURNING_RADIUS}`);
                     paths.push(UP_RIGHT_ARC);
                 }
 
-                paths.push('H' + coord[0]);
+                paths.push(`H${coord[0]}`);
             }
         }
         // update prev coordinate

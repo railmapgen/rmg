@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
-import { RootDispatch, RootState } from '../index';
 import { BranchStyle } from '../../constants/constants';
 import { getYShareMTR } from '../../methods';
+import type { RootDispatch, RootState } from '../index';
 import { setStationsBulk } from './action';
 import { initStationInfo } from './util';
 
@@ -110,7 +110,7 @@ export const addStationToExistingBranch = (where: number, preposition: 'before' 
 };
 
 export const getNewBranchAllowedEnds = () => {
-    return (dispatch: RootDispatch, getState: () => RootState): string[] => {
+    return (_dispatch: RootDispatch, getState: () => RootState): string[] => {
         const stationList = getState().param.stn_list;
         const branches = getState().helper.branches;
 
@@ -124,7 +124,7 @@ export const getNewBranchAllowedEnds = () => {
 };
 
 export const verifyNewBranchEnds = (from: string, to: string) => {
-    return (dispatch: RootDispatch, getState: () => RootState): string => {
+    return (_dispatch: RootDispatch, getState: () => RootState): string => {
         const stationList = getState().param.stn_list;
         const branches = getState().helper.branches;
 

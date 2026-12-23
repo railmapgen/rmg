@@ -1,7 +1,7 @@
-import { BranchStyle, LocalStorageKey, RmgStyle, StationDict } from './constants/constants';
+import { setupTest } from '@railmapgen/mantine-components/utils';
+import { BranchStyle, LocalStorageKey, RmgStyle, type StationDict } from './constants/constants';
 import { createStore } from './redux';
 import { initParam } from './redux/param/util';
-import { setupTest } from '@railmapgen/mantine-components/utils';
 
 setupTest();
 
@@ -75,7 +75,7 @@ global.fetch = vi.fn().mockImplementation((...args: any[]) => {
 export const createParamInLocalStorage = (id: string) => {
     const rmgParam = initParam(RmgStyle.MTR, 'en');
     rmgParam.line_num = id;
-    window.localStorage.setItem('rmg__' + LocalStorageKey.PARAM_BY_ID + id, JSON.stringify(rmgParam));
+    window.localStorage.setItem(`rmg__${LocalStorageKey.PARAM_BY_ID}${id}`, JSON.stringify(rmgParam));
 };
 
 Object.defineProperty(document, 'fonts', { value: { ready: Promise.resolve([]), load: () => Promise.resolve([]) } });

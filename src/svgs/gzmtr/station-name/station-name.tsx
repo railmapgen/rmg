@@ -1,5 +1,5 @@
+import type { Translation } from '@railmapgen/rmg-translate';
 import { memo, useEffect, useRef } from 'react';
-import { Translation } from '@railmapgen/rmg-translate';
 
 interface StationNameProps {
     stnName: Translation;

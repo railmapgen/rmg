@@ -1,5 +1,5 @@
-import { RootDispatch, RootState } from '..';
-import { StationDict } from '../../constants/constants';
+import type { StationDict } from '../../constants/constants';
+import type { RootDispatch, RootState } from '..';
 import { setStationsBulk } from './action';
 
 /**
@@ -64,7 +64,7 @@ export const swapBranch = (branchIndex: number) => {
         let modified = false;
 
         // Swap children of divergePoint, then assigned the child preserving index in children to branch.right[1]
-        if (divergePoint.branch && divergePoint.branch.right) {
+        if (divergePoint.branch?.right) {
             const indexOfRightInChildren = divergePoint.children.indexOf(divergePoint.branch.right[1]);
             const [child1, child2] = divergePoint.children;
             divergePoint.children = [child2, child1];
@@ -76,7 +76,7 @@ export const swapBranch = (branchIndex: number) => {
             modified = true;
         }
         // Swap parents of convergePoint, then assigned the parent preserving index in parents to branch.left[1]
-        if (convergePoint.branch && convergePoint.branch.left) {
+        if (convergePoint.branch?.left) {
             const indexOfLeftInParents = convergePoint.parents.indexOf(convergePoint.branch.left[1]);
             const [parent1, parent2] = convergePoint.parents;
             convergePoint.parents = [parent2, parent1];

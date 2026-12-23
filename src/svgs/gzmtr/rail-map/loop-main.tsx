@@ -1,10 +1,10 @@
+import { useMemo } from 'react';
 import { CanvasType } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
-import { useMemo } from 'react';
 import StationGroup from '../station-group';
+import LoopDirection from './loop-direction';
 import { getLineXs, getLoopPath, getStationStates } from './loop-utils';
 import NextStationArrow from './next-station-arrow';
-import LoopDirection from './loop-direction';
 
 export default function LoopMain() {
     const { branches } = useRootSelector(store => store.helper);

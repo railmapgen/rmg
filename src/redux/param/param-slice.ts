@@ -1,20 +1,20 @@
+import type { Theme } from '@railmapgen/rmg-palette-resources';
+import { createSlice, current, type PayloadAction } from '@reduxjs/toolkit';
 import {
-    CanvasType,
-    ColineInfo,
-    Name,
-    Note,
-    PanelTypeGZMTR,
-    PanelTypeShmetro,
-    PsdLabel,
-    RMGParam,
+    type CanvasType,
+    type ColineInfo,
+    type Name,
+    type Note,
+    type PanelTypeGZMTR,
+    type PanelTypeShmetro,
+    type PsdLabel,
+    type RMGParam,
     RmgStyle,
-    ShortDirection,
-    StationDict,
-    StationInfo,
+    type ShortDirection,
+    type StationDict,
+    type StationInfo,
 } from '../../constants/constants';
 import { initParam } from './util';
-import { createSlice, current, PayloadAction } from '@reduxjs/toolkit';
-import { Theme } from '@railmapgen/rmg-palette-resources';
 
 export type ParamState = RMGParam;
 
@@ -175,7 +175,7 @@ const paramSlice = createSlice({
             state.coline = action.payload;
         },
 
-        setFullParam: (state, action: PayloadAction<RMGParam>) => action.payload,
+        setFullParam: (_state, action: PayloadAction<RMGParam>) => action.payload,
     },
 });
 

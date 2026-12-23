@@ -1,16 +1,16 @@
-import classes from '../side-panel.module.css';
+import { Group, Switch, TextInput, Title } from '@mantine/core';
+import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
+import { RmgStyle } from '../../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../../redux';
 import {
     toggleStationSecondaryName,
     updateStationName,
     updateStationNum,
     updateStationSecondaryName,
 } from '../../../redux/param/action';
-import { useRootDispatch, useRootSelector } from '../../../redux';
-import { RmgStyle } from '../../../constants/constants';
-import { useTranslation } from 'react-i18next';
-import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
-import { Group, Switch, TextInput, Title } from '@mantine/core';
-import clsx from 'clsx';
+import classes from '../side-panel.module.css';
 
 export default function InfoSection() {
     const { t } = useTranslation();

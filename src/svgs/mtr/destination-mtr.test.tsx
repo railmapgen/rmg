@@ -1,10 +1,10 @@
-import DestinationMTR from './destination-mtr';
-import { render } from '../../test-utils';
-import { createTestStore, mockSimpleStationList } from '../../setupTests';
-import { getRoutes } from '../../redux/helper/graph-theory-util';
-import rootReducer, { RootStore } from '../../redux';
-import { setCurrentStation } from '../../redux/param/param-slice';
 import { screen } from '@testing-library/react';
+import rootReducer, { type RootStore } from '../../redux';
+import { getRoutes } from '../../redux/helper/graph-theory-util';
+import { setCurrentStation } from '../../redux/param/param-slice';
+import { createTestStore, mockSimpleStationList } from '../../setupTests';
+import { render } from '../../test-utils';
+import DestinationMTR from './destination-mtr';
 
 const realStore = rootReducer.getState();
 let mockStore: RootStore;

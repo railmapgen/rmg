@@ -1,6 +1,6 @@
-import { getLoopNextViaStations, getNormalNextStations } from './runin-utils';
-import { BranchStyle, ShortDirection, StationDict, StationInfo } from '../../../constants/constants';
+import { BranchStyle, ShortDirection, type StationDict, type StationInfo } from '../../../constants/constants';
 import { getRoutes } from '../../../redux/helper/graph-theory-util';
+import { getLoopNextViaStations, getNormalNextStations } from './runin-utils';
 
 describe('GZMTRRuninUtils', () => {
     describe('getLoopNextViaStations', () => {

@@ -1,6 +1,6 @@
-import { CanvasType, ParamConfig, RmgStyle, SidePanelMode } from '../../constants/constants';
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Theme } from '@railmapgen/rmg-palette-resources';
+import type { Theme } from '@railmapgen/rmg-palette-resources';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { CanvasType, type ParamConfig, RmgStyle, SidePanelMode } from '../../constants/constants';
 
 interface AppState {
     rmgStyle: RmgStyle;

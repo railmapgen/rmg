@@ -1,5 +1,5 @@
-import { SVGProps, useEffect, useRef, useState } from 'react';
-import { Translation } from '@railmapgen/rmg-translate';
+import type { Translation } from '@railmapgen/rmg-translate';
+import { type SVGProps, useEffect, useRef, useState } from 'react';
 
 interface StationSecondaryNameProps extends SVGProps<SVGGElement> {
     stnName: Translation;
@@ -23,7 +23,7 @@ export default function StationSecondaryName(props: StationSecondaryNameProps) {
     }, [JSON.stringify(stnName)]);
 
     if (!zhName && !enName) {
-        return <></>;
+        return null;
     }
 
     return (

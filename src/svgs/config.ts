@@ -1,4 +1,4 @@
-import { RmgStyle } from '../constants/constants';
+import type { RmgStyle } from '../constants/constants';
 
 type StyleConfig = {
     components: () => Promise<any>;

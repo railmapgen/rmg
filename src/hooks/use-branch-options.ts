@@ -1,8 +1,8 @@
+import type { ComboboxItem } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
-import { useRootSelector } from '../redux';
 import { RmgStyle } from '../constants/constants';
+import { useRootSelector } from '../redux';
 import { isColineBranch } from '../redux/param/coline-action';
-import { ComboboxItem } from '@mantine/core';
 
 export default function useBranchOptions(): ComboboxItem[] {
     const { t } = useTranslation();
@@ -19,7 +19,7 @@ export default function useBranchOptions(): ComboboxItem[] {
             if (style !== RmgStyle.SHMetro || !isColineBranch(branch, stationList)) {
                 return {
                     value: i.toString(),
-                    label: t('GridTabs.branch') + ' ' + i,
+                    label: `${t('GridTabs.branch')} ${i}`,
                     disabled: loop,
                 };
                 // {loop && (
@@ -29,7 +29,7 @@ export default function useBranchOptions(): ComboboxItem[] {
                 //   />
                 // )}
             } else {
-                return { value: i.toString(), label: t('GridTabs.external') + ' ' + i };
+                return { value: i.toString(), label: `${t('GridTabs.external')} ${i}` };
             }
         }
     });

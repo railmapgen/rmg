@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { ColineColours, ColineInfo } from '../../../constants/constants';
-import { MdOutlineDeleteOutline } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import { useRootDispatch, useRootSelector } from '../../../redux';
-import { openPaletteAppClip } from '../../../redux/app/app-slice';
-import { Theme } from '@railmapgen/rmg-palette-resources';
 import { ActionIcon, Card, Group, NativeSelect, TextInput } from '@mantine/core';
 import { RMThemeButton } from '@railmapgen/mantine-components';
+import type { Theme } from '@railmapgen/rmg-palette-resources';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineDeleteOutline } from 'react-icons/md';
+import type { ColineColours, ColineInfo } from '../../../constants/constants';
+import { useRootDispatch, useRootSelector } from '../../../redux';
+import { openPaletteAppClip } from '../../../redux/app/app-slice';
 
 interface ColineCardProps {
     colineInfo: ColineInfo;

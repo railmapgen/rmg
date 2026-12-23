@@ -1,5 +1,5 @@
+import type { CanvasType } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
-import { CanvasType } from '../../constants/constants';
 
 interface OtisFrameProps {
     canvasType: CanvasType;

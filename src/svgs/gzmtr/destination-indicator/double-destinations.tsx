@@ -1,6 +1,6 @@
-import { useRootSelector } from '../../../redux';
-import { Fragment, SVGProps } from 'react';
+import { Fragment, type SVGProps } from 'react';
 import { ShortDirection } from '../../../constants/constants';
+import { useRootSelector } from '../../../redux';
 import { isSafari } from '../../../util/utils';
 
 interface DoubleDestinationsProps extends SVGProps<SVGGElement> {
@@ -43,7 +43,7 @@ export function DoubleDestinations(props: DoubleDestinationsProps) {
                             x={direction === ShortDirection.left ? 0 : -75}
                             y={-1 + 42 * i}
                         >
-                            {'Towards ' + stationList[id].localisedName.en?.replace('\\', ' ')}
+                            {`Towards ${stationList[id].localisedName.en?.replace('\\', ' ')}`}
                         </text>
                     </Fragment>
                 );

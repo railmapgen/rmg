@@ -1,10 +1,10 @@
-import { render } from '../../../test-utils';
-import { BranchStyle, Direction, StationDict } from '../../../constants/constants';
-import { getBranches } from '../../../redux/helper/graph-theory-util';
-import ConnectDisconnectCard from './connect-disconnect-card';
-import rootReducer from '../../../redux';
-import { createTestStore } from '../../../setupTests';
 import { screen } from '@testing-library/react';
+import { BranchStyle, Direction, type StationDict } from '../../../constants/constants';
+import rootReducer from '../../../redux';
+import { getBranches } from '../../../redux/helper/graph-theory-util';
+import { createTestStore } from '../../../setupTests';
+import { render } from '../../../test-utils';
+import ConnectDisconnectCard from './connect-disconnect-card';
 
 /**
  *                      stn6

@@ -1,17 +1,17 @@
+import { MonoColour, type Theme } from '@railmapgen/rmg-palette-resources';
+import type { LanguageCode } from '@railmapgen/rmg-translate';
+import { nanoid } from 'nanoid';
 import {
-    Name,
+    type Name,
     PanelTypeGZMTR,
     PanelTypeShmetro,
     PsdLabel,
-    RMGParam,
+    type RMGParam,
     RmgStyle,
     Services,
     ShortDirection,
-    StationInfo,
+    type StationInfo,
 } from '../../constants/constants';
-import { MonoColour, Theme } from '@railmapgen/rmg-palette-resources';
-import { LanguageCode } from '@railmapgen/rmg-translate';
-import { nanoid } from 'nanoid';
 
 const initTheme = (style: RmgStyle): Theme => {
     switch (style) {
@@ -38,7 +38,7 @@ const initLineName = (language: LanguageCode): Name => {
 };
 
 export const initStationInfo = (id: string): StationInfo => ({
-    localisedName: { zh: '未命名 ' + id, en: 'Unnamed ' + id },
+    localisedName: { zh: `未命名 ${id}`, en: `Unnamed ${id}` },
     num: '00',
     services: [Services.local],
     parents: [],

@@ -1,15 +1,15 @@
 import './index.css';
 import rmgRuntime from '@railmapgen/rmg-runtime';
-import { createRoot, Root } from 'react-dom/client';
-import i18n from './i18n/config';
+import { StrictMode } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { I18nextProvider } from 'react-i18next';
+import { Provider } from 'react-redux';
 import App from './App';
-import * as serviceWorker from './serviceWorker';
 import { CanvasType, Events } from './constants/constants';
+import i18n from './i18n/config';
 import store from './redux';
 import { initStore } from './redux/init';
-import { StrictMode } from 'react';
-import { Provider } from 'react-redux';
-import { I18nextProvider } from 'react-i18next';
+import * as serviceWorker from './serviceWorker';
 
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.
@@ -21,7 +21,7 @@ document.head.append(
     ...['share', ...Object.values(CanvasType)].map(tag => {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.id = 'css_' + tag;
+        link.id = `css_${tag}`;
         return link;
     })
 );
