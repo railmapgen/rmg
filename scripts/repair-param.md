@@ -33,7 +33,7 @@ This is a conservative heuristic, not a guarantee of recovering the user's inten
 Run the utility's regression tests with:
 
 ```sh
-node --test scripts/repair-param.test.mjs
+node --test scripts/repair-param.node-tests.mjs
 ```
 
 ## Deferred maintenance plan

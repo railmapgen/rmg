@@ -123,7 +123,7 @@ test('drops an edge that would create more than two routes between stations', ()
     assertValidTopology(param.stn_list);
 });
 
-test('refuses repair when no start-to-end route can be recovered', () => {
+test('rejects an unrecoverable graph without writing an output file', () => {
     const input = {
         stn_list: {
             linestart: station([], []),
