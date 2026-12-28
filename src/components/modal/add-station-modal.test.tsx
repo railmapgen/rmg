@@ -1,9 +1,10 @@
-import { act, screen, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { BranchStyle, RmgStyle, SidePanelMode, type StationDict } from '../../constants/constants';
 import rootReducer from '../../redux';
 import { setSelectedBranch } from '../../redux/app/app-slice';
 import { getBranches } from '../../redux/helper/graph-theory-util';
+import { removeStation } from '../../redux/param/remove-station-action';
 import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import AddStationModal from './add-station-modal';
@@ -144,6 +145,30 @@ describe('AddStationModal', () => {
             expect(screen.getByRole('combobox', { name: 'Target location' })).toHaveValue('1');
             expect(screen.getByDisplayValue(/Please select/)).not.toBeNull();
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeDisabled();
+        });
+
+        it('Disables submission when the pivot is removed from the selected branch', async () => {
+            const store = createTestStore({
+                param: {
+                    ...realStore.param,
+                    stn_list: mockStationList,
+                },
+                helper: {
+                    ...realStore.helper,
+                    branches,
+                },
+            });
+            render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
+
+            const pivotSelect = screen.getByRole('combobox', { name: 'Pivot station' });
+            await user.selectOptions(pivotSelect, '車站3/Station 3');
+            expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
+
+            act(() => store.dispatch(removeStation('stn3')));
+
+            await waitFor(() => {
+                expect(screen.getByRole('button', { name: 'Confirm' })).toBeDisabled();
+            });
         });
 
         it('Can add station in existing branch as expected', async () => {
