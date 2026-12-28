@@ -9,6 +9,13 @@ export const addStation = (where: `${number}` | 'new', from: string, to: string,
     return (dispatch: RootDispatch, getState: () => RootState): string | false => {
         const stationList = getState().param.stn_list;
 
+        if (
+            where !== 'new' &&
+            (!stationList[from]?.children.includes(to) || !stationList[to]?.parents.includes(from))
+        ) {
+            return false;
+        }
+
         // get new id
         let newId = nanoid(6);
         while (newId in stationList) {

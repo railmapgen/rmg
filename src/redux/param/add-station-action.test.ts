@@ -85,6 +85,15 @@ describe('Unit tests for addStation action', () => {
         expect(newStationList.testId.children).toEqual(['stn2']);
     });
 
+    it('Rejects adding between non-adjacent stations', () => {
+        const originalStationList = mockStore.getState().param.stn_list;
+
+        const result = mockStore.dispatch(addStation('0', 'stn0', 'stn2'));
+
+        expect(result).toBe(false);
+        expect(mockStore.getState().param.stn_list).toEqual(originalStationList);
+    });
+
     it('Can add station before branch ends as expected', () => {
         /**
          * stn0 - stn1 - stn2 - stn3 - stn4
