@@ -75,3 +75,9 @@ Run the smallest relevant test or check for a change; use the full build or suit
 
 - Name issue branches `#<issue-number>-<short-kebab-case-description>` (for example, `#833-station-branch-browser`).
 - Start commit subjects with `#<issue-number>` followed by a concise imperative summary (for example, `#833 Improve station and branch browsing`). Add an optional commit body after a blank line and place trailers at the end.
+
+## Preview deployment
+
+- After pushing a branch change to the remote, an agent may trigger the `.github/workflows/build2.yml` workflow upon request.
+- Select the branch that was just pushed, set `auto_deploy` to `UAT`, and set `bump_version` to `patch`.
+- Do not select `PRD` for a preview deployment.
