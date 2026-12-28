@@ -10,6 +10,21 @@ Rail Map Generator (RMG) is a React + TypeScript application for creating railwa
 
 The UI dispatches actions to update the store; SVG components select or receive that state and render it. Keep this direction of data flow: rendering should reflect edits, rather than SVG output becoming a separate source of truth. Reusable railway SVG elements are provided by `@railmapgen/svg-assets`; prefer those components where appropriate.
 
+## Alignment with `@railmapgen/svg-assets`
+
+This project and `svg-assets` share the SVG and railway conventions but have complementary responsibilities:
+
+- RMG owns the graph, station topology, branches, routes, loops, canvas dimensions, and final placement of elements in the assembled map.
+- `@railmapgen/svg-assets` owns reusable railway component geometry, such as station numbers, line badges, interchange layouts, midpoint stations, and transport pictograms.
+- Use SVG asset components for supported station and icon primitives instead of copying their shapes or geometry into RMG. Keep RMG layout decisions in graph/layout helpers; let asset components decide their internal normalised geometry.
+- Import asset components from the narrow package entry points (for example, `@railmapgen/svg-assets/gzmtr` or `@railmapgen/svg-assets/mtr`) and preserve public props and SVG transforms instead of accessing package internals.
+- Prefer exported constants from `@railmapgen/svg-assets` for component dimensions and layout values; avoid `useEffect` or DOM measurement for fixed-size geometry. If a needed constant is not exported, ask the user to add and export it from `svg-assets` rather than duplicating it in RMG.
+- Do not duplicate asset constants or recalculate exact station/badge dimensions in RMG. Where placement depends on measured output, use the asset's public handles or SVG measurements. `getBBox()` reports geometry bounds in SVG user units and excludes stroke paint; use a component's corrected bounding-box API when it is available for painted bounds.
+- SVG compound components may expose station coordinates or corrected boxes; translate those returned values by the compound component's SVG transform. Keep RMG responsible for the graph-derived origin and final composition.
+- Station/text components may depend on SVG text measurement. Use `SvgAssetsContextProvider` and update the asset context from RMG when relevant fonts or layout inputs change. Do not introduce timers or DOM measurement as a substitute for the context unless the surrounding code already requires such a bridge.
+- SVG asset alignment is an explicit cross-repository contract. Changes to shared station shapes, dimensions, anchors, transforms, or public handles should be coordinated with the `svg-assets` repository; preserve existing RMG state and package API compatibility in the meantime.
+- Apply asset dimensions and stroke widths consistently with its public constants and props. Distinguish normalised or component-local coordinates from RMG canvas coordinates, and make SVG scaling explicit at the composition boundary.
+
 ## Geometry and rendering principles
 
 Treat map layout as an analytic-geometry and graph-theory problem, not as visual alignment by eye. Station topology, branches, routes, loops, spacing, and canvas dimensions are related: derive positions and paths from the map data and layout rules, and keep calculations deterministic and testable.
