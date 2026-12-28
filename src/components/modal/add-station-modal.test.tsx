@@ -1,7 +1,8 @@
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { BranchStyle, RmgStyle, SidePanelMode, type StationDict } from '../../constants/constants';
 import rootReducer from '../../redux';
+import { setSelectedBranch } from '../../redux/app/app-slice';
 import { getBranches } from '../../redux/helper/graph-theory-util';
 import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
@@ -120,6 +121,29 @@ describe('AddStationModal', () => {
 
             await user.selectOptions(screen.getByRole('combobox', { name: 'Target location' }), 'Branch 1');
             expect(screen.getByDisplayValue(/Please select/)).not.toBeNull();
+        });
+
+        it('Resets a stale pivot when the selected branch changes', async () => {
+            const store = createTestStore({
+                param: {
+                    ...realStore.param,
+                    stn_list: mockStationList,
+                },
+                helper: {
+                    ...realStore.helper,
+                    branches,
+                },
+            });
+            render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
+
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站1/Station 1');
+            expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
+
+            act(() => store.dispatch(setSelectedBranch(1)));
+
+            expect(screen.getByRole('combobox', { name: 'Target location' })).toHaveValue('1');
+            expect(screen.getByDisplayValue(/Please select/)).not.toBeNull();
+            expect(screen.getByRole('button', { name: 'Confirm' })).toBeDisabled();
         });
 
         it('Can add station in existing branch as expected', async () => {
