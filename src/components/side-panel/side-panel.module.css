@@ -50,6 +50,12 @@
     overflow-y: auto;
 }
 
+.station-option {
+    @mixin hover {
+        background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
+    }
+}
+
 .station-settings {
     flex: 1;
     min-height: 0;
