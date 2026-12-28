@@ -418,13 +418,28 @@ export const dottieGet = (obj: any, path: string) => {
     return result;
 };
 
+const isUnsafePathPart = (part: string): boolean => ['__proto__', 'constructor', 'prototype'].includes(part);
+
 const dottieSet = (obj: any, path: string, value: any): void => {
     const pathParts = path.split('.');
     let currentObj: any = obj;
+
     for (let i = 0; i < pathParts.length - 1; i++) {
-        currentObj = currentObj[pathParts[i]];
+        const part = pathParts[i];
+        if (isUnsafePathPart(part)) {
+            return;
+        }
+        if (currentObj == null || !Object.prototype.hasOwnProperty.call(currentObj, part)) {
+            return;
+        }
+        currentObj = currentObj[part];
     }
-    currentObj[pathParts[pathParts.length - 1]] = value;
+
+    const lastPart = pathParts[pathParts.length - 1];
+    if (isUnsafePathPart(lastPart) || currentObj == null) {
+        return;
+    }
+    currentObj[lastPart] = value;
 };
 
 export const updateThemes = async (param: RMGParam): Promise<RMGParam> => {
