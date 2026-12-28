@@ -21,9 +21,6 @@
             "correctness": {
                 "useExhaustiveDependencies": "off"
             },
-            "style": {
-                "noNonNullAssertion": "off"
-            },
             "suspicious": {
                 "noArrayIndexKey": "off",
                 "noExplicitAny": "off"

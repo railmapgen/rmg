@@ -24,7 +24,8 @@ const stationOptionIdMapper = {
         return `${branchId}-${stationId}`;
     },
     destruct: (id: string) => {
-        const matches = id.match(/^(\d+)-(.+)$/)!;
+        const matches = id.match(/^(\d+)-(.+)$/);
+        if (!matches) throw new Error(`Invalid station option value: "${id}"`);
         return { branchId: Number(matches[1]), stationId: matches[2] };
     },
 };
@@ -42,10 +43,17 @@ export default function StationSidePanel() {
     const branchOptions = useBranchOptions();
     const stationOptions = branchOptions.map(branch => ({
         group: branch.label,
-        items: branches[Number(branch.value)].filter(isValidStation).map(stationId => ({
-            value: stationOptionIdMapper.construct(branch.value, stationId)!,
-            label: `${stationList[stationId]?.localisedName.zh}/${stationList[stationId]?.localisedName.en}`,
-        })),
+        items: branches[Number(branch.value)].flatMap(stationId => {
+            const value = stationOptionIdMapper.construct(branch.value, stationId);
+            return value === null
+                ? []
+                : [
+                      {
+                          value,
+                          label: `${stationList[stationId]?.localisedName.zh}/${stationList[stationId]?.localisedName.en}`,
+                      },
+                  ];
+        }),
     }));
 
     const renderOption: SelectProps['renderOption'] = ({ option, checked }) => {

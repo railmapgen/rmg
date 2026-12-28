@@ -11,8 +11,14 @@ const mockInterchangeInfo1: ExtendedInterchangeInfo = {
     theme: ['hongkong', 'tcl', '#F38B00', MonoColour.white],
     name: ['東涌綫', 'Tung Chung Line'],
 };
+const mockInterchangeInfo2Theme: NonNullable<ExtendedInterchangeInfo['theme']> = [
+    'hongkong',
+    'ael',
+    '#007078',
+    MonoColour.white,
+];
 const mockInterchangeInfo2: ExtendedInterchangeInfo = {
-    theme: ['hongkong', 'ael', '#007078', MonoColour.white],
+    theme: mockInterchangeInfo2Theme,
     name: ['機場快綫', 'Airport Express'],
 };
 
@@ -66,7 +72,7 @@ describe('InterchangeCard', () => {
 
         // rerender with next context
         await act(async () => {
-            mockStore.dispatch(onPaletteAppClipEmit(mockInterchangeInfo2.theme!));
+            mockStore.dispatch(onPaletteAppClipEmit(mockInterchangeInfo2Theme));
         });
 
         // update theme to parent

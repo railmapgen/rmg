@@ -351,9 +351,11 @@ const BranchLine = (props: RunInBranchLineProps) => {
     const LINE_BRANCH_Y = 125;
 
     // draw a line between these dots
-    const dotToPos = (dot: [number, number]) => `${dot[0]},${dot[1]}`;
-    const dotsToPath = (dots: [number, number][]) =>
-        `M${dotToPos(dots.at(0)!)} ` +
+    type Dot = [number, number];
+    type NonEmptyDots = [Dot, ...Dot[]];
+    const dotToPos = (dot: Dot) => `${dot[0]},${dot[1]}`;
+    const dotsToPath = (dots: NonEmptyDots) =>
+        `M${dotToPos(dots[0])} ` +
         dots
             .slice(1)
             .map(dot => `L${dotToPos(dot)}`)
@@ -371,7 +373,7 @@ const BranchLine = (props: RunInBranchLineProps) => {
                   [(svgWidth.runin / 6) * 5, nextBranchLineDy],
                   [svgWidth.runin - 36, nextBranchLineDy],
               ]
-    ) as [number, number][];
+    ) as NonEmptyDots;
     const prevDots = (
         direction === 'l'
             ? [
@@ -384,41 +386,30 @@ const BranchLine = (props: RunInBranchLineProps) => {
                   [svgWidth.runin / 6, prevBranchLineDy],
                   [24, prevBranchLineDy],
               ]
-    ) as [number, number][];
+    ) as NonEmptyDots;
 
     let nextColor = 'var(--rmg-theme-colour)';
 
     if (Object.keys(coline).length > 0) {
         const colineStns = calculateColineStations(Object.values(coline), branches);
+        const nextColineStn = colineStns.find(
+            stns => stns.linePath.includes(current_stn_idx) && nextStnIds.some(stnId => stns.linePath.includes(stnId))
+        );
 
         // If the next stns have coline branch here,
         // uplift branch a little bit with coline color.
-        if (
-            nextStnIds.length > 1 &&
-            colineStns.filter(
-                stns =>
-                    stns.linePath.includes(current_stn_idx) && nextStnIds.some(stnId => stns.linePath.includes(stnId))
-            )
-        ) {
+        if (nextStnIds.length > 1 && nextColineStn) {
             // no idea why strokeWidth is 12 but only when dy = -11 will be perfect
             nextDots[0][1] -= LINE_WIDTH - 1;
             nextDots.unshift([middle, LINE_BRANCH_Y - LINE_WIDTH + 1]);
-            nextColor = colineStns
-                .filter(
-                    stns =>
-                        stns.linePath.includes(current_stn_idx) &&
-                        nextStnIds.some(stnId => stns.linePath.includes(stnId))
-                )
-                // TODO-coline: known undefined issues when coline is removed if the station is removed via removeInvalidColineOnRemoveStation
-                .at(0)!
-                .colors.at(0)![2];
+            nextColor = nextColineStn.colors[0]?.[2] ?? nextColor;
         }
 
         // If the prev stns have coline branch here,
         // uplift branch a little bit.
         if (
             prevStnIds.length > 1 &&
-            colineStns.filter(
+            colineStns.some(
                 stns =>
                     stns.linePath.includes(current_stn_idx) && prevStnIds.some(stnId => stns.linePath.includes(stnId))
             )

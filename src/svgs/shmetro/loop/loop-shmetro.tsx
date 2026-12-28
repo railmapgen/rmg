@@ -183,36 +183,43 @@ export const _linePath = (
         }[side];
     };
 
+    if (loop_stns.top.length === 0) {
+        throw new Error('Cannot create loop path without top stations');
+    }
+
     const stn_pos = [] as [number, number][];
+    const getLastStnPos = () => {
+        const position = stn_pos.at(-1);
+        if (!position) throw new Error('Cannot create loop path without station positions');
+        return position;
+    };
     loop_stns.top.forEach(stn_id => {
         stn_pos.push([xs[stn_id], ys[stn_id]]);
     });
     (['right', 'bottom', 'left'] as Exclude<keyof LoopStns, 'top'>[]).forEach(side => {
         if (loop_stns[side].length > 0) {
-            stn_pos.push(
-                corner(stn_pos.at(-1)![0], stn_pos.at(-1)![1], xs[loop_stns[side][0]], ys[loop_stns[side][0]], side)
-            );
+            const [prevX, prevY] = getLastStnPos();
+            stn_pos.push(corner(prevX, prevY, xs[loop_stns[side][0]], ys[loop_stns[side][0]], side));
             loop_stns[side].forEach(stn_id => {
                 stn_pos.push([xs[stn_id], ys[stn_id]]);
             });
         } else {
             // simulate a fake station on the side
             // this station lays on the previous side corner
+            const [prevX, prevY] = getLastStnPos();
             const extra = {
-                right: [X_RIGHT, stn_pos.at(-1)![1]] as [number, number],
-                bottom: [
-                    stn_pos.at(-1)![0] + (Y_BOTTOM - stn_pos.at(-1)![1]) * -bank,
-                    stn_pos.at(-1)![1] + (Y_BOTTOM - stn_pos.at(-1)![1]),
-                ] as [number, number],
-                left: [
-                    X_LEFT + (bank === 0 ? 0 : (Y_BOTTOM - Y_TOP) * (direction === 'l' ? -1 : 1)),
-                    stn_pos.at(-1)![1],
-                ] as [number, number],
+                right: [X_RIGHT, prevY] as [number, number],
+                bottom: [prevX + (Y_BOTTOM - prevY) * -bank, prevY + (Y_BOTTOM - prevY)] as [number, number],
+                left: [X_LEFT + (bank === 0 ? 0 : (Y_BOTTOM - Y_TOP) * (direction === 'l' ? -1 : 1)), prevY] as [
+                    number,
+                    number,
+                ],
             };
             stn_pos.push(extra[side]);
         }
     });
-    stn_pos.push(corner(stn_pos.at(-1)![0], stn_pos.at(-1)![1], xs[loop_stns.top[0]], ys[loop_stns.top[0]], 'top'));
+    const [lastX, lastY] = getLastStnPos();
+    stn_pos.push(corner(lastX, lastY, xs[loop_stns.top[0]], ys[loop_stns.top[0]], 'top'));
 
     const path = stn_pos
         .slice(1)

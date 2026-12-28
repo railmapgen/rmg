@@ -47,7 +47,10 @@ export const getBranches = (stnList: StationDict) => {
                     curId = children[0];
                     break;
                 case 2: {
-                    const rightBranchInfo = stnList[prevId].branch!.right!;
+                    const rightBranchInfo = stnList[prevId].branch?.right;
+                    if (!rightBranchInfo) {
+                        throw new Error(`Missing right-branch information for station "${prevId}"`);
+                    }
                     const branchNextId = rightBranchInfo[1];
                     // if (branchCount === 0) {
                     if (rightBranchInfo[0] === 'through') {
@@ -108,7 +111,10 @@ export const getRoutes = (stnList: StationDict) => {
                     curId = children[0];
                     break;
                 case 2: {
-                    const rightBranchInfo = stnList[prevId].branch!.right!;
+                    const rightBranchInfo = stnList[prevId].branch?.right;
+                    if (!rightBranchInfo) {
+                        throw new Error(`Missing right-branch information for station "${prevId}"`);
+                    }
                     const branchNextId = rightBranchInfo[1];
                     // if (branchCount === 0) {
                     if (rightBranchInfo[0] === 'through') {
