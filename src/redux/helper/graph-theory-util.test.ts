@@ -1,8 +1,20 @@
 import { BranchStyle } from '../../constants/constants';
 import { mockSimpleStationList } from '../../setupTests';
-import { getBranches, getRoutes, getTpo } from './graph-theory-util';
+import { getBranches, getBranchStationIds, getRoutes, getTpo } from './graph-theory-util';
 
 describe('Unit tests for graph theory utilities', () => {
+    it('Can find shared branch station IDs without changing the branches', () => {
+        const branches = [
+            ['linestart', 'stn0', 'stn1', 'lineend'],
+            ['linestart', 'stn2', 'stn1', 'lineend'],
+            ['stn1', 'stn3', 'lineend'],
+        ];
+        const branchesBefore = branches.map(branch => branch.slice());
+
+        expect(getBranchStationIds(branches)).toEqual(['stn1']);
+        expect(branches).toEqual(branchesBefore);
+    });
+
     it('Can calculate branches as expected', () => {
         const branches = getBranches(mockSimpleStationList);
         console.log(branches);

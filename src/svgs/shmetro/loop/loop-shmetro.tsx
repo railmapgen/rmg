@@ -2,6 +2,7 @@
 
 import { CanvasType, Services, type ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
+import { getBranchStationIds } from '../../../redux/helper/graph-theory-util';
 import { isColineBranch } from '../../../redux/param/coline-action';
 import {
     get_xshares_yshares_of_loop,
@@ -32,16 +33,7 @@ const LoopSHMetro = (props: { bank_angle: boolean; canvas: CanvasType.RailMap | 
     } = useRootSelector(store => store.param);
 
     const loopline = branches[0].filter(stn_id => !['linestart', 'lineend'].includes(stn_id));
-    const branch_stn_ids = branches
-        .slice(0, 3) // drop additional branches
-        .flat()
-        .filter(
-            (
-                o => v =>
-                    (o[v] = (o[v] || 0) + 1) === 2
-            )({} as { [stn_id: string]: number })
-        ) // count each occurrence
-        .filter(stn_id => !['linestart', 'lineend'].includes(stn_id)); // find branch stations
+    const branch_stn_ids = getBranchStationIds(branches.slice(0, 3)); // drop additional branches
 
     // find which arc would be displayed on the top side from coline info
     const arc =

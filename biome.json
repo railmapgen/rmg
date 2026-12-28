@@ -29,7 +29,6 @@
             },
             "suspicious": {
                 "noArrayIndexKey": "off",
-                "noAssignInExpressions": "off",
                 "noExplicitAny": "off",
                 "noNonNullAssertedOptionalChain": "off"
             }

@@ -1,5 +1,22 @@
 import type { StationDict } from '../../constants/constants';
 
+export const getBranchStationIds = (branches: string[][]) => {
+    const occurrenceCounts = new Map<string, number>();
+    const branchStationIds: string[] = [];
+
+    for (const stationId of branches.flat()) {
+        // count each occurrence
+        const occurrenceCount = (occurrenceCounts.get(stationId) ?? 0) + 1;
+        occurrenceCounts.set(stationId, occurrenceCount);
+        // find branch stations
+        if (occurrenceCount === 2 && stationId !== 'linestart' && stationId !== 'lineend') {
+            branchStationIds.push(stationId);
+        }
+    }
+
+    return branchStationIds;
+};
+
 /**
  * Getter of all branches (支線段) of the line (both ends included). The first branch must be the main line.
  * @example MTREastRailLine.branches

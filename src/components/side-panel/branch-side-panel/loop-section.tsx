@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { MdOutlineAdd, MdOutlineRemove } from 'react-icons/md';
 import { FALSE, RmgStyle, TRUE } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
+import { getBranchStationIds } from '../../../redux/helper/graph-theory-util';
 import {
     setLoopBank,
     setLoopBottomFactor,
@@ -30,15 +31,7 @@ export default function LoopSection() {
 
     // loop line with 2 branches has no bottom_factor and a specialized left_and_right_factor_max
     const arc: 'major' | 'minor' = 'minor';
-    const branch_stn_ids = branches
-        .flat()
-        .filter(
-            (
-                o => v =>
-                    (o[v] = (o[v] || 0) + 1) === 2
-            )({} as { [stn_id: string]: number })
-        ) // count each occurrence
-        .filter(stn_id => !['linestart', 'lineend'].includes(stn_id)); // find branch stations
+    const branch_stn_ids = getBranchStationIds(branches);
     const _ = Math.abs(branches[0].indexOf(branch_stn_ids[0]) - branches[0].indexOf(branch_stn_ids[1]));
     const left_and_right_factor_max =
         branches.length >= 2
