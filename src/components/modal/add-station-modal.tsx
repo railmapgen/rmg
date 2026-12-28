@@ -34,11 +34,14 @@ export default function AddStationModal(props: AddStationModalProps) {
 
     useEffect(() => {
         setWhere(selectedBranch);
+        setPivot('');
+        setError(false);
     }, [selectedBranch]);
 
     useEffect(() => {
         if (!isOpen) {
             setError(false);
+            setPivot('');
         }
     }, [isOpen]);
 
@@ -105,7 +108,7 @@ export default function AddStationModal(props: AddStationModalProps) {
                 </Group>
 
                 <Group className={classes.footer}>
-                    <Button onClick={handleSubmit} disabled={!pivot}>
+                    <Button onClick={handleSubmit} disabled={!pivot || !selectableStations.includes(pivot)}>
                         {t('Confirm')}
                     </Button>
                 </Group>

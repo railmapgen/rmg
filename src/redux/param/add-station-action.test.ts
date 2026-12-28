@@ -3,7 +3,12 @@ import { BranchStyle, type StationDict } from '../../constants/constants';
 import { createTestStore } from '../../setupTests';
 import { getBranches } from '../helper/graph-theory-util';
 import rootReducer, { type RootStore } from '../index';
-import { addStation, getNewBranchAllowedEnds, verifyNewBranchEnds } from './add-station-action';
+import {
+    addStation,
+    addStationToExistingBranch,
+    getNewBranchAllowedEnds,
+    verifyNewBranchEnds,
+} from './add-station-action';
 
 vi.mock('nanoid', () => ({
     nanoid: () => 'testId',
@@ -83,6 +88,24 @@ describe('Unit tests for addStation action', () => {
         expect(newStationList.stn2.branch?.left?.[1]).toEqual('stn5');
         expect(newStationList.testId.parents).toEqual(['stn1']);
         expect(newStationList.testId.children).toEqual(['stn2']);
+    });
+
+    it('Rejects adding between non-adjacent stations', () => {
+        const originalStationList = mockStore.getState().param.stn_list;
+
+        const result = mockStore.dispatch(addStation('0', 'stn0', 'stn2'));
+
+        expect(result).toBe(false);
+        expect(mockStore.getState().param.stn_list).toEqual(originalStationList);
+    });
+
+    it('Rejects a pivot that is not in the selected branch', () => {
+        const originalStationList = mockStore.getState().param.stn_list;
+
+        const result = mockStore.dispatch(addStationToExistingBranch(1, 'after', 'stn1'));
+
+        expect(result).toBe(false);
+        expect(mockStore.getState().param.stn_list).toEqual(originalStationList);
     });
 
     it('Can add station before branch ends as expected', () => {

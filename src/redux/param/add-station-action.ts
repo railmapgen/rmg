@@ -9,6 +9,13 @@ export const addStation = (where: `${number}` | 'new', from: string, to: string,
     return (dispatch: RootDispatch, getState: () => RootState): string | false => {
         const stationList = getState().param.stn_list;
 
+        if (
+            where !== 'new' &&
+            (!stationList[from]?.children.includes(to) || !stationList[to]?.parents.includes(from))
+        ) {
+            return false;
+        }
+
         // get new id
         let newId = nanoid(6);
         while (newId in stationList) {
@@ -95,16 +102,21 @@ export const addStationToExistingBranch = (where: number, preposition: 'before' 
         const branches = getState().helper.branches;
         const branch = branches[where];
 
-        if (branch?.length) {
-            if (preposition === 'before') {
-                const from = branch[branch.indexOf(pivot) - 1];
-                return dispatch(addStation(where.toString() as `${number}`, from, pivot));
-            } else {
-                const to = branch[branch.indexOf(pivot) + 1];
-                return dispatch(addStation(where.toString() as `${number}`, pivot, to));
-            }
-        } else {
+        if (!branch || branch.length < 3) {
             return false;
+        }
+
+        const pivotIndex = branch.indexOf(pivot);
+        if (pivotIndex <= 0 || pivotIndex >= branch.length - 1) {
+            return false;
+        }
+
+        if (preposition === 'before') {
+            const from = branch[pivotIndex - 1];
+            return dispatch(addStation(where.toString() as `${number}`, from, pivot));
+        } else {
+            const to = branch[pivotIndex + 1];
+            return dispatch(addStation(where.toString() as `${number}`, pivot, to));
         }
     };
 };
