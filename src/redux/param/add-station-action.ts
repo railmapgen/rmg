@@ -8,11 +8,10 @@ import { initStationInfo } from './util';
 export const addStation = (where: `${number}` | 'new', from: string, to: string, position?: 'upper' | 'lower') => {
     return (dispatch: RootDispatch, getState: () => RootState): string | false => {
         const stationList = getState().param.stn_list;
-
-        if (
-            where !== 'new' &&
-            (!stationList[from]?.children.includes(to) || !stationList[to]?.parents.includes(from))
-        ) {
+        if (!stationList[from] || !stationList[to]) {
+            return false;
+        }
+        if (where !== 'new' && (!stationList[from].children.includes(to) || !stationList[to].parents.includes(from))) {
             return false;
         }
 

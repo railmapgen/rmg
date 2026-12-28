@@ -108,6 +108,34 @@ describe('Unit tests for addStation action', () => {
         expect(mockStore.getState().param.stn_list).toEqual(originalStationList);
     });
 
+    it('Rejects insertion when the selected branch no longer has a reciprocal edge', () => {
+        const store = createTestStore({
+            param: {
+                ...realStore.param,
+                stn_list: mockStationList,
+            },
+            helper: {
+                ...realStore.helper,
+                branches: [...branches, ['stn3', 'lineend']],
+            },
+        });
+        const before = store.getState().param.stn_list;
+
+        const result = store.dispatch(addStationToExistingBranch(1, 'after', 'stn1'));
+
+        expect(result).toBe(false);
+        expect(store.getState().param.stn_list).toEqual(before);
+    });
+
+    it('Rejects adding a station between nodes that are not connected', () => {
+        const before = mockStore.getState().param.stn_list;
+
+        const result = mockStore.dispatch(addStation('0', 'stn1', 'stn3'));
+
+        expect(result).toBe(false);
+        expect(mockStore.getState().param.stn_list).toEqual(before);
+    });
+
     it('Can add station before branch ends as expected', () => {
         /**
          * stn0 - stn1 - stn2 - stn3 - stn4
