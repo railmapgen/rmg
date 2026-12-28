@@ -64,7 +64,7 @@ Branch and route helpers traverse outward from `linestart`, but GZMTR's `getXSha
 
 - `npx vitest run src/path/to/file.test.tsx` runs a focused test.
 - `npm test` runs the test suite with coverage.
-- `npm run lint` checks `src/` with ESLint.
+- `npm run lint` checks the repository with Biome.
 - `npm run build` runs the TypeScript check and production Vite build.
 - `npm run dev` starts the local development server.
 
