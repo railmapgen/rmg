@@ -7,11 +7,11 @@
     },
     "license": "GPL-3.0-only",
     "dependencies": {
-        "@mantine/core": "^9.9.1",
-        "@mantine/hooks": "^9.9.1",
+        "@mantine/core": "^9.9.2",
+        "@mantine/hooks": "^9.9.2",
         "@railmapgen/mantine-components": "^1.1.4",
         "@railmapgen/rmg-palette-resources": "^3.0.4",
-        "@railmapgen/rmg-runtime": "^13.3.1",
+        "@railmapgen/rmg-runtime": "^13.4.0",
         "@railmapgen/rmg-translate": "^3.6.0",
         "@railmapgen/svg-assets": "^8.2.3",
         "@reduxjs/toolkit": "^2.17.0",
@@ -20,9 +20,9 @@
         "nanoid": "^6.0.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "react-i18next": "^18.0.4",
+        "react-i18next": "^18.0.5",
         "react-icons": "^5.7.0",
-        "react-redux": "^9.3.2",
+        "react-redux": "^9.3.3",
         "react-router-dom": "^7.18.8"
     },
     "devDependencies": {
@@ -41,7 +41,7 @@
         "postcss-preset-mantine": "^1.18.0",
         "postcss-simple-vars": "^7.0.1",
         "typescript": "^7.1.2",
-        "vite": "^8.4.5",
+        "vite": "^8.4.6",
         "vitest": "^5.1.2"
     },
     "scripts": {
