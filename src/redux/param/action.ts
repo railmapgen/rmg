@@ -117,7 +117,7 @@ export const rotateStations = (clockwise: boolean) => {
                 },
                 [firstStation]: {
                     ...stationList[firstStation],
-                    parent: stationList[firstStation].parents.map(stnId =>
+                    parents: stationList[firstStation].parents.map(stnId =>
                         stnId === 'linestart' ? lastStation : stnId
                     ),
                 },
@@ -155,7 +155,7 @@ export const rotateStations = (clockwise: boolean) => {
                 },
                 [firstStation]: {
                     ...stationList[firstStation],
-                    parent: stationList[firstStation].parents.map(stnId =>
+                    parents: stationList[firstStation].parents.map(stnId =>
                         stnId === 'linestart' ? lastStation : stnId
                     ),
                     children: stationList[firstStation].children.map(stnId =>
@@ -164,7 +164,7 @@ export const rotateStations = (clockwise: boolean) => {
                 },
                 [secondStation]: {
                     ...stationList[secondStation],
-                    parent: stationList[secondStation].parents.map(stnId =>
+                    parents: stationList[secondStation].parents.map(stnId =>
                         stnId === firstStation ? 'linestart' : stnId
                     ),
                 },
