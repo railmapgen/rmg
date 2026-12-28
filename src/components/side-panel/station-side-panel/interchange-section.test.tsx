@@ -21,7 +21,13 @@ describe('InterchangeSection', () => {
                     [testStationId]: {
                         ...realStore.param.stn_list[testStationId],
                         transfer: {
-                            groups: [{ lines: [] }, { lines: [] }, { lines: [] }],
+                            groups: [
+                                {
+                                    lines: [{ name: ['1号线', 'Line 1'] }, { name: ['2号线', 'Line 2'] }],
+                                },
+                                { lines: [] },
+                                { lines: [] },
+                            ],
                             osi_names: [],
                             tick_direc: ShortDirection.right,
                         } as any as StationTransfer,
@@ -35,6 +41,11 @@ describe('InterchangeSection', () => {
         expect(screen.getByRole('group', { name: 'Within-station interchange' })).toBeInTheDocument();
         expect(screen.getByRole('group', { name: 'Out-of-station interchange' })).toBeInTheDocument();
         expect(screen.getByRole('group', { name: 'Out-of-system interchange' })).toBeInTheDocument();
+        const columnsInput = screen.getByRole('textbox', { name: 'Interchange columns' });
+        expect(columnsInput).toBeInTheDocument();
+
+        fireEvent.change(columnsInput, { target: { value: '3' } });
+        expect(mockStore.getState().param.stn_list[testStationId].int_cols).toBe(2);
 
         // no add interchange group button
         expect(screen.queryByRole('button', { name: 'Add interchange group' })).not.toBeInTheDocument();

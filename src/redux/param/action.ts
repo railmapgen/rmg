@@ -226,6 +226,13 @@ export const updateStationNum = (stationId: string, num: string) => {
     };
 };
 
+export const updateStationIntColumns = (stationId: string, int_cols: number) => {
+    return (dispatch: RootDispatch, getState: () => RootState) => {
+        const stationInfo = getState().param.stn_list[stationId];
+        dispatch(setStation(stationId, { ...stationInfo, int_cols: Math.max(1, Math.floor(int_cols)) }));
+    };
+};
+
 /**
  *
  * @param stationId

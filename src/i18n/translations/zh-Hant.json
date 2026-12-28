@@ -119,6 +119,7 @@
         },
         "interchange": {
             "title": "轉乘",
+            "columns": "轉乘框列數",
             "within": "同站轉乘",
             "outStation": "出站轉乘",
             "outSystem": "系統外轉乘",

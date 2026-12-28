@@ -1,8 +1,9 @@
-import { MonoColour, type Theme } from '@railmapgen/rmg-palette-resources';
-import { LineIcon, MidpointStation, StationNumber } from '@railmapgen/svg-assets/gzmtr';
-import { type SVGProps, useEffect, useRef, useState } from 'react';
-import { type ExtendedInterchangeInfo, Services, StationState } from '../../constants/constants';
+import type { Theme } from '@railmapgen/rmg-palette-resources';
+import { MidpointStation, StationNumber } from '@railmapgen/svg-assets/gzmtr';
+import { useEffect, useRef, useState } from 'react';
+import { Services, StationState } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
+import IntGroup from './interchange';
 import StationNameWrapper from './station-name/station-name-wrapper';
 
 interface Props {
@@ -74,6 +75,7 @@ export default function Station(props: Props) {
                 }
                 stnState={loop ? StationState.FUTURE : stnState}
                 tickRotation={tickRotation}
+                columns={stnInfo.int_cols ?? 1}
                 spanDigits={spanLineNum}
             />
             <StationNumber
@@ -107,58 +109,3 @@ export default function Station(props: Props) {
         </>
     );
 }
-
-interface IntGroupProps {
-    intInfos: ExtendedInterchangeInfo[];
-    stnState: StationState;
-    tickRotation: 0 | 180;
-    spanDigits?: boolean;
-}
-
-const IntGroup = (props: IntGroupProps) => (
-    <>
-        <IntTicks strokeWidth={4} {...props} />
-        <IntBoxs transform={`translate(0,${props.tickRotation === 180 ? -47 : 23})`} {...props} />
-    </>
-);
-
-const IntTicks = (props: IntGroupProps & SVGProps<SVGGElement>) => {
-    const { intInfos, stnState, tickRotation, spanDigits, ...others } = props;
-
-    return (
-        <g {...others}>
-            {intInfos.map((info, i) => (
-                <use
-                    key={i}
-                    xlinkHref="#inttick"
-                    stroke={stnState === -1 ? '#aaa' : info.theme?.[2]}
-                    transform={`translate(${-2 * (intInfos.length - 1) + 4 * i},0)rotate(${
-                        tickRotation === 180 ? 180 : 0
-                    })`}
-                />
-            ))}
-        </g>
-    );
-};
-
-const IntBoxs = (props: IntGroupProps & SVGProps<SVGGElement>) => {
-    const { intInfos, tickRotation, stnState, spanDigits, ...other } = props;
-
-    return (
-        <g {...other}>
-            {intInfos.map((info, i) => (
-                <g key={i} transform={`translate(0,${i * 28 * (tickRotation === 180 ? -1 : 1)})`}>
-                    <LineIcon
-                        zhName={info.name[0]}
-                        enName={info.name[1]}
-                        foregroundColour={info.theme?.[3] ?? MonoColour.white}
-                        backgroundColour={info.theme?.[2] ?? '#aaaaaa'}
-                        passed={stnState === -1}
-                        spanDigits={spanDigits}
-                        classNames={{ digits: 'rmg-font__en', zh: 'rmg-font__zh', en: 'rmg-font__en' }}
-                    />
-                </g>
-            ))}
-        </g>
-    );
-};

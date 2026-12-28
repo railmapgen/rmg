@@ -119,6 +119,7 @@
         },
         "interchange": {
             "title": "Correspondance",
+            "columns": "Colonnes de correspondance",
             "within": "Correspondance en station",
             "outStation": "Correspondance hors station",
             "outSystem": "Correspondance hors réseau",

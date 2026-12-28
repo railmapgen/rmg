@@ -119,6 +119,7 @@
         },
         "interchange": {
             "title": "乗換",
+            "columns": "乗換ボックスの列数",
             "within": "駅内乗換",
             "outStation": "駅外乗換",
             "outSystem": "系統外乗換",

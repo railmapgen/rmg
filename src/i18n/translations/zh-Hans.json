@@ -119,6 +119,7 @@
         },
         "interchange": {
             "title": "换乘",
+            "columns": "换乘框列数",
             "within": "同站换乘",
             "outStation": "出站换乘",
             "outSystem": "系统外换乘",

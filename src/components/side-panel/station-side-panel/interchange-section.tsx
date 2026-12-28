@@ -1,4 +1,4 @@
-import { Button, Group, Stack, Switch, TextInput, Title } from '@mantine/core';
+import { Button, Group, NumberInput, Stack, Switch, TextInput, Title } from '@mantine/core';
 import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import clsx from 'clsx';
@@ -10,6 +10,7 @@ import {
     addInterchange,
     removeInterchange,
     updateInterchange,
+    updateStationIntColumns,
     updateStationOsiName,
     updateStationPaidArea,
     updateStationTickDirection,
@@ -23,7 +24,8 @@ export default function InterchangeSection() {
 
     const selectedStation = useRootSelector(state => state.app.selectedStation);
     const { theme, style } = useRootSelector(state => state.param);
-    const { transfer } = useRootSelector(state => state.param.stn_list[selectedStation]);
+    const { transfer, int_cols } = useRootSelector(state => state.param.stn_list[selectedStation]);
+    const maxColumns = Math.max(1, transfer.groups[0].lines?.length ?? 0);
 
     const getOSINameFields = (setIndex: number) => (
         <Group gap="xs" wrap="nowrap">
@@ -97,6 +99,23 @@ export default function InterchangeSection() {
             </RMSectionHeader>
 
             <RMSectionBody className={clsx(classes['section-body'], classes.fields)}>
+                {style === RmgStyle.GZMTR && (
+                    <Group gap="xs">
+                        <NumberInput
+                            label={t('StationSidePanel.interchange.columns')}
+                            value={Math.min(Math.max(1, int_cols ?? 1), maxColumns)}
+                            min={1}
+                            max={maxColumns}
+                            allowDecimal={false}
+                            onChange={value => {
+                                if (typeof value === 'number' && Number.isFinite(value)) {
+                                    dispatch(updateStationIntColumns(selectedStation, Math.min(value, maxColumns)));
+                                }
+                            }}
+                        />
+                    </Group>
+                )}
+
                 {style === RmgStyle.MTR && (
                     <Group gap="xs">
                         <RMLabelledSegmentedControl
