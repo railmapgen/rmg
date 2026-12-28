@@ -542,6 +542,18 @@ describe('ParamSlice', () => {
             });
         });
 
+        const expectReciprocalTopology = () => {
+            const stationList = mockStore.getState().param.stn_list;
+            Object.entries(stationList).forEach(([stationId, station]) => {
+                station.children.forEach(childId => {
+                    expect(stationList[childId].parents).toContain(stationId);
+                });
+                station.parents.forEach(parentId => {
+                    expect(stationList[parentId].children).toContain(stationId);
+                });
+            });
+        };
+
         it('sanity', () => {
             const branches = mockStore.getState().helper.branches;
             expect(branches[0]).toEqual(['linestart', 'stn0', 'stn1', 'stn2', 'lineend']);
@@ -551,18 +563,21 @@ describe('ParamSlice', () => {
         it('Can rotate stations anticlockwise by one station', () => {
             {
                 mockStore.dispatch(rotateStations(false));
+                expectReciprocalTopology();
                 const branches = mockStore.getState().helper.branches;
                 expect(branches[0]).toEqual(['linestart', 'stn2', 'stn0', 'stn1', 'lineend']);
                 expect(branches[1]).toEqual(['stn1', 'stn3', 'stn4', 'lineend']);
             }
             {
                 mockStore.dispatch(rotateStations(false));
+                expectReciprocalTopology();
                 const branches = mockStore.getState().helper.branches;
                 expect(branches[0]).toEqual(['linestart', 'stn1', 'stn2', 'stn0', 'lineend']);
                 expect(branches[1]).toEqual(['stn1', 'stn3', 'stn4', 'lineend']);
             }
             {
                 mockStore.dispatch(rotateStations(false));
+                expectReciprocalTopology();
                 const branches = mockStore.getState().helper.branches;
                 expect(branches[0]).toEqual(['linestart', 'stn0', 'stn1', 'stn2', 'lineend']);
                 expect(branches[1]).toEqual(['stn1', 'stn3', 'stn4', 'lineend']);
@@ -572,18 +587,21 @@ describe('ParamSlice', () => {
         it('Can rotate stations clockwise by one station', () => {
             {
                 mockStore.dispatch(rotateStations(true));
+                expectReciprocalTopology();
                 const branches = mockStore.getState().helper.branches;
                 expect(branches[0]).toEqual(['linestart', 'stn1', 'stn2', 'stn0', 'lineend']);
                 expect(branches[1]).toEqual(['stn1', 'stn3', 'stn4', 'lineend']);
             }
             {
                 mockStore.dispatch(rotateStations(true));
+                expectReciprocalTopology();
                 const branches = mockStore.getState().helper.branches;
                 expect(branches[0]).toEqual(['linestart', 'stn2', 'stn0', 'stn1', 'lineend']);
                 expect(branches[1]).toEqual(['stn1', 'stn3', 'stn4', 'lineend']);
             }
             {
                 mockStore.dispatch(rotateStations(true));
+                expectReciprocalTopology();
                 const branches = mockStore.getState().helper.branches;
                 expect(branches[0]).toEqual(['linestart', 'stn0', 'stn1', 'stn2', 'lineend']);
                 expect(branches[1]).toEqual(['stn1', 'stn3', 'stn4', 'lineend']);
