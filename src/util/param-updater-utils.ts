@@ -429,7 +429,7 @@ const dottieSet = (obj: any, path: string, value: any): void => {
         if (isUnsafePathPart(part)) {
             return;
         }
-        if (currentObj == null || !Object.prototype.hasOwnProperty.call(currentObj, part)) {
+        if (currentObj == null || !Object.hasOwn(currentObj, part)) {
             return;
         }
         currentObj = currentObj[part];
