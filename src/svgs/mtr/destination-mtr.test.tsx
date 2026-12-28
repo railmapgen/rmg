@@ -30,6 +30,7 @@ describe('DestinationMTR', () => {
         mockStore.dispatch(setCurrentStation('stn0'));
         render(
             <svg>
+                <title>Test SVG</title>
                 <DestinationMTR />
             </svg>,
             { store: mockStore }
@@ -44,6 +45,7 @@ describe('DestinationMTR', () => {
         mockStore.dispatch(setCurrentStation('stn1'));
         render(
             <svg>
+                <title>Test SVG</title>
                 <DestinationMTR />
             </svg>,
             { store: mockStore }

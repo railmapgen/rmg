@@ -17,6 +17,7 @@ describe('GZMTRStationName', () => {
     it('Can invoke onChange event when name passed through props is updated', () => {
         render(
             <svg>
+                <title>Test SVG</title>
                 <StationName stnName={{ zh: '体育西路', en: 'Tiyu Xilu' }} onUpdate={onUpdate} />
             </svg>
         );

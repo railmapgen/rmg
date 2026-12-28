@@ -32,6 +32,7 @@ const getMockStationInfo = (within: number, outStation: number, end?: Direction)
 const setup = (within: number, outStation: number, end?: Direction) => {
     render(
         <svg>
+            <title>Test SVG</title>
             <Station stationId="test-id" stationState={StationState.CURRENT} isReversed={false} />
         </svg>,
         {

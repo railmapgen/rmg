@@ -1,5 +1,6 @@
 import type { Theme } from '@railmapgen/rmg-palette-resources';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { CanvasType } from '../constants/constants';
 
 interface SvgWrapperProps {
@@ -13,6 +14,7 @@ interface SvgWrapperProps {
 
 export default function SvgWrapper(props: SvgWrapperProps) {
     const { type, svgWidth, svgHeight, canvasScale, theme, children } = props;
+    const { t } = useTranslation();
 
     return (
         <svg
@@ -29,6 +31,7 @@ export default function SvgWrapper(props: SvgWrapperProps) {
                 ['--rmg-theme-fg' as any]: theme[3],
             }}
         >
+            <title>{t(`CanvasType.${type}`)}</title>
             <rect
                 id="canvas-bg"
                 fill="white"

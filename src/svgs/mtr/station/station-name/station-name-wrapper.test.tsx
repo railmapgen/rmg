@@ -18,6 +18,7 @@ describe('StationNameWrapper', () => {
 
         const { container } = render(
             <svg>
+                <title>Test SVG</title>
                 <StationNameWrapper
                     stationName={{ zh: '迪士尼', en: 'Disneyland Resort' }}
                     stationState={StationState.CURRENT}

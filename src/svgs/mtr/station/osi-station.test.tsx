@@ -14,6 +14,7 @@ describe('MTR OsiStation', () => {
         const setup = (size: number, direction: Direction, isTerminal = false) =>
             render(
                 <svg>
+                    <title>Test SVG</title>
                     <OsiStation
                         interchangeGroup={getInterchangeGroup(size)}
                         direction={direction}

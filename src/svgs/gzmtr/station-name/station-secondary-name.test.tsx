@@ -18,6 +18,7 @@ describe('StationSecondaryName', () => {
     it('Can shift parentheses to expected position', () => {
         render(
             <svg>
+                <title>Test SVG</title>
                 <StationSecondaryName stnName={{ zh: '1号航站楼', en: 'Terminal 1' }} onUpdate={onUpdate} />
             </svg>
         );

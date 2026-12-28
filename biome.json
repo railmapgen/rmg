@@ -21,9 +21,6 @@
             "correctness": {
                 "useExhaustiveDependencies": "off"
             },
-            "a11y": {
-                "noSvgWithoutTitle": "off"
-            },
             "style": {
                 "noNonNullAssertion": "off"
             },
