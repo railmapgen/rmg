@@ -68,6 +68,6 @@ describe('StationSidePanel', () => {
         expect(screen.getByRole('button', { name: /Interchange/, expanded: false })).toBeVisible();
 
         await user.click(screen.getByRole('button', { name: /Interchange/, expanded: false }));
-        expect(screen.getByRole('textbox', { name: 'Search stations' })).toBeVisible();
+        expect(await screen.findByRole('textbox', { name: 'Search stations' })).toBeVisible();
     });
 });
