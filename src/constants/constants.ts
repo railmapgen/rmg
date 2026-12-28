@@ -148,6 +148,11 @@ export interface StationInfo {
      */
     transfer: StationTransfer;
     /**
+     * Number of columns used to arrange GZMTR interchange icons.
+     * Defaults to 1 for maps created before this setting was introduced.
+     */
+    int_cols?: number;
+    /**
      * Array of services at this station.
      */
     services: Services[];

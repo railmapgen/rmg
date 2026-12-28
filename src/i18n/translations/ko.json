@@ -119,6 +119,7 @@
         },
         "interchange": {
             "title": "환승",
+            "columns": "환승 박스 열 수",
             "within": "역내 환승",
             "outStation": "역외 환승",
             "outSystem": "시스템 외 환승",

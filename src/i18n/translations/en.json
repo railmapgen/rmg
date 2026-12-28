@@ -119,6 +119,7 @@
         },
         "interchange": {
             "title": "Interchange",
+            "columns": "Interchange columns",
             "within": "Within-station interchange",
             "outStation": "Out-of-station interchange",
             "outSystem": "Out-of-system interchange",

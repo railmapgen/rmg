@@ -119,6 +119,7 @@
         },
         "interchange": {
             "title": "Transbordo",
+            "columns": "Columnas de transbordo",
             "within": "Transbordo dentro de la estación",
             "outStation": "Transbordo fuera de la estación",
             "outSystem": "Transbordo fuera del sistema",

@@ -48,6 +48,7 @@ export const initStationInfo = (id: string): StationInfo => ({
         tick_direc: ShortDirection.right,
         paid_area: true,
     },
+    int_cols: 1,
     loop_pivot: false,
     one_line: true,
     int_padding: 355,
