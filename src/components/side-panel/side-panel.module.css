@@ -51,6 +51,10 @@
 }
 
 .station-option {
+    &[aria-pressed='true'] {
+        background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-6));
+    }
+
     @mixin hover {
         background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
     }
