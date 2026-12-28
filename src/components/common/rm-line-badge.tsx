@@ -18,9 +18,18 @@ export default function RMLineBadge({ name, fg, bg, showShortName }: RMLineBadge
         }
     };
 
+    const displayName = showShortName ? getShortName(name) : typeof name === 'object' ? name[0] : name;
+    const isSingleDigit = /^\d$/.test(displayName);
+
     return (
-        <Badge radius="sm" color={fg} bg={bg}>
-            {showShortName ? getShortName(name) : typeof name === 'object' ? name[0] : name}
+        <Badge
+            radius="sm"
+            color={fg}
+            bg={bg}
+            px={4}
+            style={isSingleDigit ? { minWidth: 'var(--badge-height)' } : undefined}
+        >
+            {displayName}
         </Badge>
     );
 }

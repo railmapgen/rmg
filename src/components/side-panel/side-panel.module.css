@@ -30,6 +30,32 @@
     }
 }
 
+.branch-options {
+    margin-top: var(--mantine-spacing-xs);
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.station-tab-body {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.station-browser {
+    flex: 0 0 auto;
+}
+
+.station-list {
+    max-height: 144px;
+    overflow-y: auto;
+}
+
+.station-settings {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
 .tab-footer {
     padding-inline: var(--mantine-spacing-xs);
     padding-bottom: calc(env(safe-area-inset-bottom) + var(--mantine-spacing-xs));
