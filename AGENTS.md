@@ -81,3 +81,4 @@ Run the smallest relevant test or check for a change; use the full build or suit
 - After pushing a branch change to the remote, an agent may trigger the `.github/workflows/build2.yml` workflow upon request.
 - Select the branch that was just pushed, set `auto_deploy` to `UAT`, and set `bump_version` to `patch`.
 - Do not select `PRD` for a preview deployment.
+- After triggering the workflow, report the run link and do not wait for the result; it takes a while.
