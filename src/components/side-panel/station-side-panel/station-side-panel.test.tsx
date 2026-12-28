@@ -60,9 +60,10 @@ describe('StationSidePanel', () => {
         expect(screen.getByRole('button', { name: stationRowName, pressed: true })).toBeVisible();
 
         const stationBrowser = screen.getByRole('button', {
-            name: new RegExp(`${station.num}.*Interchange`),
+            name: /Interchange/,
             expanded: true,
         });
+        expect(stationBrowser).not.toHaveAccessibleName(new RegExp(station.num));
         await user.click(stationBrowser);
         expect(screen.queryByRole('textbox', { name: 'Search stations' })).not.toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Interchange/, expanded: false })).toBeVisible();

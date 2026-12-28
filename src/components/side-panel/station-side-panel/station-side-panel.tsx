@@ -1,4 +1,4 @@
-import { Accordion, Badge, Button, Divider, Group, Stack, Text, TextInput } from '@mantine/core';
+import { Accordion, Button, Divider, Group, Stack, Text, TextInput } from '@mantine/core';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import clsx from 'clsx';
 import { useState } from 'react';
@@ -82,18 +82,13 @@ export default function StationSidePanel() {
                             <Text size="sm" truncate flex={1}>
                                 {stationBrowserLabel}
                             </Text>
-                            {hasSelectedStation &&
-                                (style === RmgStyle.GZMTR ? (
-                                    <GzmtrStationCode
-                                        lineNumber={lineNumber}
-                                        stationNumber={selectedStationInfo.num}
-                                        lineColour={theme[2]}
-                                    />
-                                ) : (
-                                    <Badge size="sm" variant="light" color="gray">
-                                        {selectedStationInfo.num}
-                                    </Badge>
-                                ))}
+                            {hasSelectedStation && style === RmgStyle.GZMTR && (
+                                <GzmtrStationCode
+                                    lineNumber={lineNumber}
+                                    stationNumber={selectedStationInfo.num}
+                                    lineColour={theme[2]}
+                                />
+                            )}
                             <Group gap={4} wrap="nowrap">
                                 {selectedInterchangeLines.map((line, i) => (
                                     <RMLineBadge
