@@ -198,6 +198,8 @@
         "shsubrwy": "Shanghai Suburban Railway"
     },
     "Branches": "Branch",
+    "Search stations": "Search stations",
+    "No matching stations": "No matching stations",
     "Station Chinese name": "Chinese station name",
     "Station English name": "English station name",
     "High speed rail": "High-speed rail",

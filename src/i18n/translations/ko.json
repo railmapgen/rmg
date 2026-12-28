@@ -194,6 +194,8 @@
     "Branch right end": "지선 우단",
     "Branch spacing": "지선 간격",
     "Branches": "지선",
+    "Search stations": "역 검색",
+    "No matching stations": "일치하는 역이 없습니다",
     "Branches are not supported in the loop line.": "순환선에서는 지선이 지원되지 않습니다.",
     "Canvas scale": "캔버스 배율",
     "Chinese name": "중국어 이름",

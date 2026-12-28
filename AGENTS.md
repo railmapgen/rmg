@@ -58,6 +58,7 @@ Branch and route helpers traverse outward from `linestart`, but GZMTR's `getXSha
 - Keep SVG rendering declarative and driven by the current parameters. Reuse `@railmapgen/svg-assets` for supported reusable elements, and follow nearby style-specific component patterns for dimensions, typography, colors, and composition.
 - Preserve existing public action/component contracts and serialized map-parameter compatibility when changing state structures or defaults.
 - Add or update focused tests for behavior changes. Test graph/layout calculations numerically where possible; for UI behavior, assert relevant controls, dispatched state effects, or rendered SVG structure rather than relying only on visual inspection.
+- For UI tests, prefer `@testing-library/user-event` over `fireEvent`; query and interact through accessible roles and names, and assert user-visible or accessible outcomes.
 - Keep translations consistent across the locale files when adding or changing user-facing text.
 
 ## Useful commands
@@ -69,3 +70,8 @@ Branch and route helpers traverse outward from `linestart`, but GZMTR's `getXSha
 - `npm run dev` starts the local development server.
 
 Run the smallest relevant test or check for a change; use the full build or suite when the scope warrants it.
+
+## Git naming conventions
+
+- Name issue branches `#<issue-number>-<short-kebab-case-description>` (for example, `#833-station-branch-browser`).
+- Start commit subjects with `#<issue-number>` followed by a concise imperative summary (for example, `#833 Improve station and branch browsing`). Add an optional commit body after a blank line and place trailers at the end.

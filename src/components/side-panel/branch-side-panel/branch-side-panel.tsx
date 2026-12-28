@@ -1,7 +1,7 @@
-import { Button, Divider, Group, Notification, Select, Stack } from '@mantine/core';
+import { Button, Divider, Group, Notification, Stack } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MdOutlineAdd, MdOutlineClose } from 'react-icons/md';
+import { MdOutlineAdd, MdOutlineCheck, MdOutlineClose } from 'react-icons/md';
 import { RmgStyle } from '../../../constants/constants';
 import useBranchOptions from '../../../hooks/use-branch-options';
 import { useRootDispatch, useRootSelector } from '../../../redux';
@@ -27,17 +27,36 @@ export default function BranchSidePanel() {
 
     return (
         <Stack className={classes['tab-body']} gap="xs">
-            <Group gap="xs" mt="xs" align="flex-end">
-                <Select
-                    value={selectedBranch.toString()}
-                    data={branchOptions}
-                    onChange={value => dispatch(setSelectedBranch(Number(value)))}
-                    flex={1}
-                />
-                <Button leftSection={<MdOutlineAdd />} onClick={() => setIsNewBranchModalOpen(true)}>
-                    {t('New branch')}
-                </Button>
-            </Group>
+            <div className={classes['branch-options']}>
+                <Group gap={4} wrap="wrap">
+                    {branchOptions.map(branch => {
+                        const branchId = Number(branch.value);
+                        const isSelected = selectedBranch === branchId;
+                        return (
+                            <Button
+                                key={branch.value}
+                                size="xs"
+                                color="gray"
+                                variant={isSelected ? 'light' : 'subtle'}
+                                aria-pressed={isSelected}
+                                leftSection={isSelected ? <MdOutlineCheck /> : undefined}
+                                disabled={branch.disabled}
+                                onClick={() => dispatch(setSelectedBranch(branchId))}
+                            >
+                                {branch.label}
+                            </Button>
+                        );
+                    })}
+                    <Button
+                        size="xs"
+                        ml="auto"
+                        leftSection={<MdOutlineAdd />}
+                        onClick={() => setIsNewBranchModalOpen(true)}
+                    >
+                        {t('New branch')}
+                    </Button>
+                </Group>
+            </div>
 
             {selectedBranch >= branches.length ? (
                 <Notification icon={<MdOutlineClose />} color="red" withCloseButton={false} mb="xs">
