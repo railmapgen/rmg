@@ -1,6 +1,6 @@
 :root {
     --font-family-zh: Arial, SimHei, STHeitiSC-Medium, 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC';
-    --font-family-en: Arial, Helvetica, 'Noto Sans';
+    --font-family-en: Arial;
 }
 
 .rmg-name__zh {
