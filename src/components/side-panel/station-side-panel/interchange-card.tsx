@@ -138,7 +138,11 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                             >
                                 Aa
                             </RMThemeButton>
-                            <Input.Wrapper size="xs" label={i === 0 && t('Chinese name')} style={{ minWidth: 85 }}>
+                            <Input.Wrapper
+                                size="xs"
+                                label={i === 0 && t('Chinese name')}
+                                className={classes['zh-name']}
+                            >
                                 <Input
                                     size="xs"
                                     value={it.name[0]}
@@ -174,28 +178,17 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                                 <ActionIcon
                                     // No border or filled background: the pictogram
                                     // tile already has its own border, and its
-                                    // colours show the pressed state. It fills the
-                                    // 28px button (same height as the colour
-                                    // button); the margins compensate the button's
-                                    // 1px transparent border so the pictogram sits
-                                    // 10px from its neighbours like the other
-                                    // controls (group gap on the left, copy/delete
-                                    // buttons on the right). The small radius keeps
-                                    // the button from clipping the pictogram's
-                                    // border corners.
+                                    // colours show the pressed state. The small
+                                    // radius keeps the button from clipping the
+                                    // pictogram's border corners. Layout (size,
+                                    // padding, margins) lives in the CSS module.
                                     variant="subtle"
                                     size={28}
                                     radius={2}
+                                    className={classes['intercity-toggle']}
                                     aria-label={t('StationSidePanel.interchange.guangdongIntercity')}
                                     aria-pressed={isIntercity}
                                     title={t('StationSidePanel.interchange.guangdongIntercity')}
-                                    style={{
-                                        flex: '0 0 28px',
-                                        padding: 0,
-                                        marginLeft: -1,
-                                        marginRight: 1,
-                                        alignSelf: 'flex-end',
-                                    }}
                                     onClick={() => handleToggleGuangdongIntercity(i, it)}
                                 >
                                     <IntercityIcon

@@ -5,6 +5,10 @@
     }
 }
 
+.zh-name {
+    min-width: 85px;
+}
+
 .stack {
     flex: 1;
     align-items: flex-end;
@@ -21,6 +25,18 @@
 
         > * {
             flex: 1
+        }
+
+        /* Guangdong Intercity toggle: the pictogram fills the 28px button
+           (same height as the colour button) with no padding, and the
+           margins compensate the button's 1px transparent border so the
+           pictogram sits 10px from its neighbours like the other controls
+           (group gap on the left, copy/delete buttons on the right). */
+        > .intercity-toggle {
+            flex: 0 0 28px;
+            padding: 0;
+            margin-left: -1px;
+            margin-right: 1px;
         }
     }
 
