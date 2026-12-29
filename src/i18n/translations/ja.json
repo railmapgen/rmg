@@ -157,6 +157,7 @@
     "AddStationModal": {
         "title": "駅を追加",
         "where": "対象位置",
+        "count": "駅の数",
         "preposition": "相対位置",
         "before": "前に",
         "after": "後に",

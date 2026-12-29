@@ -155,14 +155,15 @@
         }
     },
     "AddStationModal": {
-        "title": "Añadir estación",
+        "title": "Añadir estaciones",
         "where": "Ubicación de destino",
+        "count": "Número de estaciones",
         "preposition": "Posición relativa",
         "before": "Antes de",
         "after": "Después de",
         "pivot": "Estación pivote",
         "pleaseSelect": "Por favor, selecciona...",
-        "error": "No se pudo añadir la estación. Por favor, comprueba tus selecciones e inténtalo de nuevo."
+        "error": "No se pudo añadir las estaciones. Por favor, comprueba tus selecciones e inténtalo de nuevo."
     },
     "NewBranchModal": {
         "title": "Crear un nuevo ramal o línea externa",

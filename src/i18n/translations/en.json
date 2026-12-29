@@ -155,14 +155,15 @@
         }
     },
     "AddStationModal": {
-        "title": "Add station",
+        "title": "Add stations",
         "where": "Target location",
+        "count": "Number of stations",
         "preposition": "Preposition",
         "before": "Before",
         "after": "After",
         "pivot": "Pivot station",
         "pleaseSelect": "Please select...",
-        "error": "Failed to add station. Please check your selections and try again."
+        "error": "Failed to add stations. Please check your selections and try again."
     },
     "NewBranchModal": {
         "title": "Create a new branch or external line",

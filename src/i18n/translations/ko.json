@@ -157,6 +157,7 @@
     "AddStationModal": {
         "title": "역 추가",
         "where": "목표 위치",
+        "count": "추가할 역 수",
         "preposition": "상대 위치",
         "before": "전에",
         "after": "후에",
