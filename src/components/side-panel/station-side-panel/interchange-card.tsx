@@ -180,9 +180,12 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                                     // 1px transparent border so the pictogram sits
                                     // 10px from its neighbours like the other
                                     // controls (group gap on the left, copy/delete
-                                    // buttons on the right).
+                                    // buttons on the right). The small radius keeps
+                                    // the button from clipping the pictogram's
+                                    // border corners.
                                     variant="subtle"
                                     size={28}
+                                    radius={2}
                                     aria-label={t('StationSidePanel.interchange.guangdongIntercity')}
                                     aria-pressed={isIntercity}
                                     title={t('StationSidePanel.interchange.guangdongIntercity')}
