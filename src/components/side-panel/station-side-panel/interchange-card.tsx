@@ -121,12 +121,14 @@ export default function InterchangeCard(props: InterchangeCardProps) {
 
             {interchangeList.map((it, i) => {
                 const interchangeTheme = it.theme ?? [theme[0], '', '#aaaaaa', MonoColour.white];
+                const isIntercity = isGuangdongIntercity(it);
                 return (
                     <Flex key={i} className={classes.stack} data-testid={`interchange-card-stack-${i}`}>
                         <Group gap="xs">
                             <RMThemeButton
                                 bg={interchangeTheme[2]}
                                 fg={interchangeTheme[3]}
+                                disabled={isIntercity}
                                 aria-label={t('Colour')}
                                 title={t('Colour')}
                                 onClick={() => {
@@ -140,6 +142,7 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                                 <Input
                                     size="xs"
                                     value={it.name[0]}
+                                    disabled={isIntercity}
                                     list={`${cardId}-${i}-zh-list`}
                                     onChange={({ currentTarget: { value } }) =>
                                         onUpdate?.(i, { ...it, name: [value, it.name[1]] })
@@ -155,6 +158,7 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                                 <Input
                                     size="xs"
                                     value={it.name[1]}
+                                    disabled={isIntercity}
                                     list={`${cardId}-${i}-en-list`}
                                     onChange={({ currentTarget: { value } }) =>
                                         onUpdate?.(i, { ...it, name: [it.name[0], value] })
@@ -168,26 +172,34 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                             </Input.Wrapper>
                             {style === RmgStyle.GZMTR && (
                                 <ActionIcon
-                                    variant={isGuangdongIntercity(it) ? 'filled' : 'outline'}
+                                    // No border or filled background: the pictogram
+                                    // tile already has its own border, and its
+                                    // colours show the pressed state. It fills the
+                                    // 28px button (same height as the colour
+                                    // button); the margins compensate the button's
+                                    // 1px transparent border so the pictogram sits
+                                    // 10px from its neighbours like the other
+                                    // controls (group gap on the left, copy/delete
+                                    // buttons on the right).
+                                    variant="subtle"
+                                    size={28}
                                     aria-label={t('StationSidePanel.interchange.guangdongIntercity')}
-                                    aria-pressed={isGuangdongIntercity(it)}
+                                    aria-pressed={isIntercity}
                                     title={t('StationSidePanel.interchange.guangdongIntercity')}
-                                    style={
-                                        isGuangdongIntercity(it)
-                                            ? { backgroundColor: GUANGDONG_INTERCITY_THEME[2], alignSelf: 'flex-end' }
-                                            : { alignSelf: 'flex-end' }
-                                    }
+                                    style={{
+                                        flex: '0 0 28px',
+                                        padding: 0,
+                                        marginLeft: -1,
+                                        marginRight: 1,
+                                        alignSelf: 'flex-end',
+                                    }}
                                     onClick={() => handleToggleGuangdongIntercity(i, it)}
                                 >
                                     <IntercityIcon
-                                        width={20}
-                                        height={20}
-                                        foregroundColour={
-                                            isGuangdongIntercity(it) ? MonoColour.white : GUANGDONG_INTERCITY_THEME[2]
-                                        }
-                                        backgroundColour={
-                                            isGuangdongIntercity(it) ? GUANGDONG_INTERCITY_THEME[2] : 'transparent'
-                                        }
+                                        width={28}
+                                        height={28}
+                                        foregroundColour={isIntercity ? MonoColour.white : GUANGDONG_INTERCITY_THEME[2]}
+                                        backgroundColour={isIntercity ? GUANGDONG_INTERCITY_THEME[2] : 'transparent'}
                                         aria-hidden={true}
                                     />
                                 </ActionIcon>
