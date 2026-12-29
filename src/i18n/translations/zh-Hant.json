@@ -157,6 +157,7 @@
     "AddStationModal": {
         "title": "新增車站",
         "where": "目標位置",
+        "count": "車站數量",
         "preposition": "相對位置",
         "before": "先於",
         "after": "後於",

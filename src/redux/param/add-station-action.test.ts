@@ -1,3 +1,4 @@
+import { nanoid } from 'nanoid';
 import { vi } from 'vitest';
 import { BranchStyle, type StationDict } from '../../constants/constants';
 import { createTestStore } from '../../setupTests';
@@ -5,14 +6,22 @@ import { getBranches } from '../helper/graph-theory-util';
 import rootReducer, { type RootStore } from '../index';
 import {
     addStation,
+    addStationsToExistingBranch,
     addStationToExistingBranch,
     getNewBranchAllowedEnds,
+    MAX_STATIONS_TO_ADD,
     verifyNewBranchEnds,
 } from './add-station-action';
 
 vi.mock('nanoid', () => ({
-    nanoid: () => 'testId',
+    nanoid: vi.fn(() => 'testId'),
 }));
+
+/** Make the mocked nanoid return new1, new2, ... for multi-station inserts. */
+const mockSequentialIds = () => {
+    let next = 0;
+    vi.mocked(nanoid).mockImplementation(() => `new${++next}`);
+};
 
 const mockStationList = {
     linestart: {
@@ -70,6 +79,8 @@ const getMockStore = () =>
 describe('Unit tests for addStation action', () => {
     beforeEach(() => {
         mockStore = getMockStore();
+        vi.mocked(nanoid).mockReset();
+        vi.mocked(nanoid).mockImplementation(() => 'testId');
     });
 
     it('Can add station in main line as expected', () => {
@@ -168,6 +179,105 @@ describe('Unit tests for addStation action', () => {
         expect(newStationList.stn5.parents).toEqual(['testId']);
         expect(newStationList.testId.parents).toEqual(['stn0']);
         expect(newStationList.testId.children).toEqual(['stn5']);
+    });
+
+    it('Can add multiple stations before a pivot on the main line as one chain', () => {
+        mockSequentialIds();
+
+        const result = mockStore.dispatch(addStationsToExistingBranch(0, 'before', 'stn2', 3));
+        expect(result).toEqual(['new1', 'new2', 'new3']);
+
+        const newStationList = mockStore.getState().param.stn_list;
+        // stn1 - new1 - new2 - new3 - stn2, with stn5 still joining at stn2
+        expect(newStationList.stn1.children).toEqual(['new1']);
+        expect(newStationList.new1.parents).toEqual(['stn1']);
+        expect(newStationList.new1.children).toEqual(['new2']);
+        expect(newStationList.new2.parents).toEqual(['new1']);
+        expect(newStationList.new2.children).toEqual(['new3']);
+        expect(newStationList.new3.parents).toEqual(['new2']);
+        expect(newStationList.new3.children).toEqual(['stn2']);
+        expect(newStationList.stn2.parents).toEqual(['new3', 'stn5']);
+        expect(newStationList.stn2.branch?.left?.[1]).toEqual('stn5');
+
+        // branch traversal sees the new stations contiguously, in order
+        expect(getBranches(newStationList)[0]).toEqual([
+            'linestart',
+            'stn0',
+            'stn1',
+            'new1',
+            'new2',
+            'new3',
+            'stn2',
+            'stn3',
+            'stn4',
+            'lineend',
+        ]);
+    });
+
+    it('Can add multiple stations after a pivot on the main line as one chain', () => {
+        mockSequentialIds();
+
+        const result = mockStore.dispatch(addStationsToExistingBranch(0, 'after', 'stn2', 2));
+        expect(result).toEqual(['new1', 'new2']);
+
+        const newStationList = mockStore.getState().param.stn_list;
+        expect(newStationList.stn2.children).toEqual(['new1']);
+        expect(newStationList.new1.parents).toEqual(['stn2']);
+        expect(newStationList.new1.children).toEqual(['new2']);
+        expect(newStationList.new2.parents).toEqual(['new1']);
+        expect(newStationList.new2.children).toEqual(['stn3']);
+        expect(newStationList.stn3.parents).toEqual(['new2']);
+    });
+
+    it('Moves branch.right to the first new station when splicing after a branch start', () => {
+        mockSequentialIds();
+
+        // branch 1 is stn0 - stn5 - stn2; before stn5 splices stn0 -> stn5,
+        // where stn0's branch.right pointed at stn5
+        const result = mockStore.dispatch(addStationsToExistingBranch(1, 'before', 'stn5', 2));
+        expect(result).toEqual(['new1', 'new2']);
+
+        const newStationList = mockStore.getState().param.stn_list;
+        expect(newStationList.stn0.children).toEqual(['stn1', 'new1']);
+        expect(newStationList.stn0.branch?.right?.[1]).toEqual('new1');
+        expect(newStationList.new1.parents).toEqual(['stn0']);
+        expect(newStationList.new2.children).toEqual(['stn5']);
+        expect(newStationList.stn5.parents).toEqual(['new2']);
+    });
+
+    it('Moves branch.left to the last new station when splicing before a branch end', () => {
+        mockSequentialIds();
+
+        // after stn5 splices stn5 -> stn2, where stn2's branch.left pointed at stn5
+        const result = mockStore.dispatch(addStationsToExistingBranch(1, 'after', 'stn5', 3));
+        expect(result).toEqual(['new1', 'new2', 'new3']);
+
+        const newStationList = mockStore.getState().param.stn_list;
+        expect(newStationList.stn5.children).toEqual(['new1']);
+        expect(newStationList.new3.children).toEqual(['stn2']);
+        expect(newStationList.stn2.parents).toEqual(['stn1', 'new3']);
+        expect(newStationList.stn2.branch?.left?.[1]).toEqual('new3');
+    });
+
+    it.each([0, -1, 1.5, Number.NaN, MAX_STATIONS_TO_ADD + 1])(
+        'Rejects an invalid station count (%s) without changing state',
+        count => {
+            const originalStationList = mockStore.getState().param.stn_list;
+
+            const result = mockStore.dispatch(addStationsToExistingBranch(0, 'before', 'stn2', count));
+
+            expect(result).toBe(false);
+            expect(mockStore.getState().param.stn_list).toEqual(originalStationList);
+        }
+    );
+
+    it('Rejects multiple stations for a pivot outside the selected branch', () => {
+        const originalStationList = mockStore.getState().param.stn_list;
+
+        const result = mockStore.dispatch(addStationsToExistingBranch(1, 'after', 'stn1', 3));
+
+        expect(result).toBe(false);
+        expect(mockStore.getState().param.stn_list).toEqual(originalStationList);
     });
 
     it('Can add station in new branch as expected', () => {

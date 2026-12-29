@@ -155,14 +155,15 @@
         }
     },
     "AddStationModal": {
-        "title": "Ajouter une station",
+        "title": "Ajouter des stations",
         "where": "Emplacement cible",
+        "count": "Nombre de stations",
         "preposition": "Position relative",
         "before": "Avant",
         "after": "Après",
         "pivot": "Station pivot",
         "pleaseSelect": "Veuillez sélectionner...",
-        "error": "Échec de l'ajout de la station. Veuillez vérifier vos sélections et réessayer."
+        "error": "Échec de l'ajout des stations. Veuillez vérifier vos sélections et réessayer."
     },
     "NewBranchModal": {
         "title": "Créer une nouvelle branche ou ligne externe",

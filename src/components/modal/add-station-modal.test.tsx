@@ -187,6 +187,71 @@ describe('AddStationModal', () => {
             expect(mockStore.getState().app.selectedStation).toBe(addedStations[0]);
             expect(mockStore.getState().app.sidePanelMode).toBe(SidePanelMode.STATION);
         });
+
+        it('Can add multiple stations at once and selects the first new station in line order', async () => {
+            const store = createTestStore({
+                param: {
+                    ...realStore.param,
+                    stn_list: mockStationList,
+                },
+                helper: {
+                    ...realStore.helper,
+                    branches,
+                },
+            });
+            render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
+            const prevStations = Object.keys(store.getState().param.stn_list);
+
+            const countInput = screen.getByLabelText('Number of stations');
+            expect(countInput).toHaveValue('1');
+            await user.clear(countInput);
+            await user.type(countInput, '3');
+
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站3/Station 3');
+            await user.click(screen.getByRole('button', { name: 'Confirm' }));
+
+            const newStationList = store.getState().param.stn_list;
+            const addedStations = Object.keys(newStationList).filter(id => !prevStations.includes(id));
+            expect(addedStations).toHaveLength(3);
+
+            // the three new stations sit contiguously before stn3, in line order
+            const mainLine = getBranches(newStationList)[0];
+            const pivotIndex = mainLine.indexOf('stn3');
+            expect(mainLine.slice(pivotIndex - 3, pivotIndex)).toEqual(expect.arrayContaining(addedStations));
+            expect(new Set(mainLine.slice(pivotIndex - 3, pivotIndex))).toEqual(new Set(addedStations));
+
+            // first new station in line order is selected
+            expect(store.getState().app.selectedStation).toBe(mainLine[pivotIndex - 3]);
+            expect(store.getState().app.sidePanelMode).toBe(SidePanelMode.STATION);
+        });
+
+        it('Disables submission for an empty or out-of-range station count', async () => {
+            const store = createTestStore({
+                param: {
+                    ...realStore.param,
+                    stn_list: mockStationList,
+                },
+                helper: {
+                    ...realStore.helper,
+                    branches,
+                },
+            });
+            render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
+
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站3/Station 3');
+            expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
+
+            const countInput = screen.getByLabelText('Number of stations');
+            await user.clear(countInput);
+            expect(screen.getByRole('button', { name: 'Confirm' })).toBeDisabled();
+
+            await user.type(countInput, '51');
+            expect(screen.getByRole('button', { name: 'Confirm' })).toBeDisabled();
+
+            await user.clear(countInput);
+            await user.type(countInput, '2');
+            expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
+        });
     });
 
     describe('AddStationModal - SHMetro', () => {

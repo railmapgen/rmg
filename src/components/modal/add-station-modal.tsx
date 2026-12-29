@@ -1,4 +1,4 @@
-import { Button, Group, Modal, NativeSelect, Notification, Stack } from '@mantine/core';
+import { Button, Group, Modal, NativeSelect, Notification, NumberInput, Stack } from '@mantine/core';
 import { RMLabelledSegmentedControl } from '@railmapgen/mantine-components';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useEffect, useState } from 'react';
@@ -8,7 +8,7 @@ import { Events, SidePanelMode } from '../../constants/constants';
 import useBranchOptions from '../../hooks/use-branch-options';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { setSelectedStation, setSidePanelMode } from '../../redux/app/app-slice';
-import { addStationToExistingBranch } from '../../redux/param/add-station-action';
+import { addStationsToExistingBranch, MAX_STATIONS_TO_ADD } from '../../redux/param/add-station-action';
 import classes from './common-modal.module.css';
 
 interface AddStationModalProps {
@@ -28,6 +28,7 @@ export default function AddStationModal(props: AddStationModalProps) {
     const [where, setWhere] = useState(selectedBranch);
     const [preposition, setPreposition] = useState<'before' | 'after'>('before');
     const [pivot, setPivot] = useState('');
+    const [count, setCount] = useState('1');
     const [error, setError] = useState(false);
 
     const branchOptions = useBranchOptions();
@@ -35,6 +36,7 @@ export default function AddStationModal(props: AddStationModalProps) {
     useEffect(() => {
         setWhere(selectedBranch);
         setPivot('');
+        setCount('1');
         setError(false);
     }, [selectedBranch]);
 
@@ -42,6 +44,7 @@ export default function AddStationModal(props: AddStationModalProps) {
         if (!isOpen) {
             setError(false);
             setPivot('');
+            setCount('1');
         }
     }, [isOpen]);
 
@@ -59,18 +62,22 @@ export default function AddStationModal(props: AddStationModalProps) {
         setPivot('');
     };
 
+    const stationCount = Number(count);
+    const isCountValid = Number.isInteger(stationCount) && stationCount >= 1 && stationCount <= MAX_STATIONS_TO_ADD;
+
     const handleSubmit = () => {
-        const result = dispatch(addStationToExistingBranch(where, preposition, pivot));
+        const result = dispatch(addStationsToExistingBranch(where, preposition, pivot, stationCount));
         if (result) {
             onClose();
 
-            dispatch(setSelectedStation(result));
+            // Select the first new station in line order, so renaming can
+            // continue forwards along the line.
+            dispatch(setSelectedStation(result[0]));
             dispatch(setSidePanelMode(SidePanelMode.STATION));
         } else {
-            console.log('false here');
             setError(true);
         }
-        rmgRuntime.event(Events.ADD_STATION, { style, branchIndex: where, success: result });
+        rmgRuntime.event(Events.ADD_STATION, { style, branchIndex: where, count: stationCount, success: !!result });
     };
 
     return (
@@ -90,6 +97,14 @@ export default function AddStationModal(props: AddStationModalProps) {
                         onChange={({ currentTarget: { value } }) => handleSelectWhere(Number(value))}
                         className={classes['mw-full']}
                     />
+                    <NumberInput
+                        label={t('AddStationModal.count')}
+                        value={count}
+                        min={1}
+                        max={MAX_STATIONS_TO_ADD}
+                        allowDecimal={false}
+                        onChange={value => setCount(String(value))}
+                    />
                     <RMLabelledSegmentedControl
                         label={t('AddStationModal.preposition')}
                         value={preposition}
@@ -108,7 +123,10 @@ export default function AddStationModal(props: AddStationModalProps) {
                 </Group>
 
                 <Group className={classes.footer}>
-                    <Button onClick={handleSubmit} disabled={!pivot || !selectableStations.includes(pivot)}>
+                    <Button
+                        onClick={handleSubmit}
+                        disabled={!pivot || !selectableStations.includes(pivot) || !isCountValid}
+                    >
                         {t('Confirm')}
                     </Button>
                 </Group>
