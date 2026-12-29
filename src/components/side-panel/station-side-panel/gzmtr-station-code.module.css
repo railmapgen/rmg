@@ -1,6 +1,9 @@
 .root {
     display: flex;
     height: 24px;
+    /* room for the white ::before border extending 1px to the left,
+       otherwise it is clipped at the start of the station option */
+    margin-left: 2px;
     position: relative;
     color: black;
 
