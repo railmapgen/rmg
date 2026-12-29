@@ -162,6 +162,9 @@ describe('InterchangeCard', () => {
 
             const toggleButton = screen.getByRole('button', { name: 'Guangdong Intercity' });
             expect(toggleButton).toHaveAttribute('aria-pressed', 'false');
+            expect(screen.getByRole('button', { name: 'Colour' })).toBeEnabled();
+            expect(screen.getByRole('combobox', { name: 'Chinese name' })).toBeEnabled();
+            expect(screen.getByRole('combobox', { name: 'English name' })).toBeEnabled();
 
             fireEvent.click(toggleButton);
             expect(mockCallbacks.onUpdate).toBeCalledTimes(1);
@@ -169,6 +172,10 @@ describe('InterchangeCard', () => {
 
             rerender(<InterchangeCard title="Test group" interchangeList={[mockIntercityInfo]} {...mockCallbacks} />);
             expect(screen.getByRole('button', { name: 'Guangdong Intercity' })).toHaveAttribute('aria-pressed', 'true');
+            // colour picker and name inputs are locked while intercity is on
+            expect(screen.getByRole('button', { name: 'Colour' })).toBeDisabled();
+            expect(screen.getByRole('combobox', { name: 'Chinese name' })).toBeDisabled();
+            expect(screen.getByRole('combobox', { name: 'English name' })).toBeDisabled();
 
             // switching back in the same session restores the normal line
             fireEvent.click(screen.getByRole('button', { name: 'Guangdong Intercity' }));
