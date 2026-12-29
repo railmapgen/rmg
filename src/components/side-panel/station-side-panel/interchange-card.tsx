@@ -183,6 +183,7 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                                     // pictogram's border corners. Layout (size,
                                     // padding, margins) lives in the CSS module.
                                     variant="subtle"
+                                    color="gray"
                                     size={28}
                                     radius={2}
                                     className={classes['intercity-toggle']}
