@@ -1,4 +1,4 @@
-import type { Theme } from '@railmapgen/rmg-palette-resources';
+import { MonoColour, type Theme } from '@railmapgen/rmg-palette-resources';
 import type { Translation } from '@railmapgen/rmg-translate';
 
 /**
@@ -88,6 +88,21 @@ export interface ExtendedInterchangeInfo {
     name: Name;
     facility?: Facilities;
 }
+
+/**
+ * Guangdong Intercity interchange in GZMTR style.
+ *
+ * Deliberately stored as a plain interchange entry with no extra param field:
+ * params live in users' browsers with no reliable upgrade path, and older RMG
+ * versions render this as a normal line icon named 「城际 / Intercity」 in the
+ * intercity colour. The theme is the Guangdong Intercity entry (`gdcj`) of
+ * rmg-palette's Guangzhou palette.
+ */
+export const GUANGDONG_INTERCITY_NAME: Name = ['城际', 'Intercity'];
+export const GUANGDONG_INTERCITY_THEME: Theme = ['guangzhou', 'gdcj', '#255aa8', MonoColour.white];
+
+export const isGuangdongIntercity = (info: ExtendedInterchangeInfo): boolean =>
+    info.name[0] === GUANGDONG_INTERCITY_NAME[0] && info.name[1] === GUANGDONG_INTERCITY_NAME[1];
 
 export interface InterchangeGroup {
     name?: Name;

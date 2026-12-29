@@ -127,7 +127,8 @@
             "noInterchanges": "無轉乘",
             "add": "新增轉乘",
             "copy": "複製轉乘",
-            "remove": "刪除轉乘"
+            "remove": "刪除轉乘",
+            "guangdongIntercity": "廣東城際"
         },
         "branch": {
             "firstStation": "首站",

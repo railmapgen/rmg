@@ -127,7 +127,8 @@
             "noInterchanges": "乗換なし",
             "add": "乗換を追加",
             "copy": "乗換を複写",
-            "remove": "乗換を削除"
+            "remove": "乗換を削除",
+            "guangdongIntercity": "広東城際"
         },
         "branch": {
             "firstStation": "最初の駅",

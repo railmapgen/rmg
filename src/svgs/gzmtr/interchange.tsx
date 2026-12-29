@@ -1,7 +1,12 @@
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { DEFAULT_LINE_ICON_BOX_HEIGHT, DEFAULT_LINE_ICON_BOX_WIDTH, LineIcon } from '@railmapgen/svg-assets/gzmtr';
+import {
+    DEFAULT_LINE_ICON_BOX_HEIGHT,
+    DEFAULT_LINE_ICON_BOX_WIDTH,
+    GuangdongIntercityLineIcon,
+    LineIcon,
+} from '@railmapgen/svg-assets/gzmtr';
 import type { SVGProps } from 'react';
-import type { ExtendedInterchangeInfo, StationState } from '../../constants/constants';
+import { type ExtendedInterchangeInfo, isGuangdongIntercity, type StationState } from '../../constants/constants';
 
 export interface InterchangePosition {
     x: number;
@@ -84,15 +89,24 @@ const IntBoxs = (
                     key={i}
                     transform={`translate(${(positions[i] ?? { x: 0, y: 0 }).x},${(positions[i] ?? { x: 0, y: 0 }).y})`}
                 >
-                    <LineIcon
-                        zhName={info.name[0]}
-                        enName={info.name[1]}
-                        foregroundColour={info.theme?.[3] ?? MonoColour.white}
-                        backgroundColour={info.theme?.[2] ?? '#aaaaaa'}
-                        passed={stnState === -1}
-                        spanDigits={spanDigits}
-                        classNames={{ digits: 'rmg-font__en', zh: 'rmg-font__zh', en: 'rmg-font__en' }}
-                    />
+                    {isGuangdongIntercity(info) ? (
+                        <GuangdongIntercityLineIcon
+                            foregroundColour={info.theme?.[3] ?? MonoColour.white}
+                            backgroundColour={info.theme?.[2] ?? '#aaaaaa'}
+                            passed={stnState === -1}
+                            classNames={{ zh: 'rmg-font__zh', en: 'rmg-font__en' }}
+                        />
+                    ) : (
+                        <LineIcon
+                            zhName={info.name[0]}
+                            enName={info.name[1]}
+                            foregroundColour={info.theme?.[3] ?? MonoColour.white}
+                            backgroundColour={info.theme?.[2] ?? '#aaaaaa'}
+                            passed={stnState === -1}
+                            spanDigits={spanDigits}
+                            classNames={{ digits: 'rmg-font__en', zh: 'rmg-font__zh', en: 'rmg-font__en' }}
+                        />
+                    )}
                 </g>
             ))}
         </g>

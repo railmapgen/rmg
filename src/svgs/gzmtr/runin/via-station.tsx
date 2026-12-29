@@ -1,7 +1,7 @@
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { LineIcon } from '@railmapgen/svg-assets/gzmtr';
+import { GuangdongIntercityLineIcon, LineIcon } from '@railmapgen/svg-assets/gzmtr';
 import { forwardRef, type SVGProps, useEffect, useRef, useState } from 'react';
-import type { StationInfo } from '../../../constants/constants';
+import { isGuangdongIntercity, type StationInfo } from '../../../constants/constants';
 
 type ViaStationProps = {
     stationInfo: StationInfo;
@@ -49,18 +49,28 @@ const ViaStation = forwardRef<SVGGElement, ViaStationProps>(function ViaStation(
                                 />
                             ))}
                         </g>
-                        {lines.map((line, i) => (
-                            <LineIcon
-                                key={`line-icon-${i}`}
-                                zhName={line.name[0]}
-                                enName={line.name[1]}
-                                backgroundColour={line.theme?.[2] ?? '#aaa'}
-                                foregroundColour={line.theme?.[3] ?? MonoColour.white}
-                                spanDigits
-                                transform={`translate(${27 + 36 * i},-8.5)scale(0.75)`}
-                                classNames={{ digits: 'rmg-font__en', zh: 'rmg-font__zh', en: 'rmg-font__en' }}
-                            />
-                        ))}
+                        {lines.map((line, i) =>
+                            isGuangdongIntercity(line) ? (
+                                <GuangdongIntercityLineIcon
+                                    key={`line-icon-${i}`}
+                                    backgroundColour={line.theme?.[2] ?? '#aaa'}
+                                    foregroundColour={line.theme?.[3] ?? MonoColour.white}
+                                    transform={`translate(${27 + 36 * i},-8.5)scale(0.75)`}
+                                    classNames={{ zh: 'rmg-font__zh', en: 'rmg-font__en' }}
+                                />
+                            ) : (
+                                <LineIcon
+                                    key={`line-icon-${i}`}
+                                    zhName={line.name[0]}
+                                    enName={line.name[1]}
+                                    backgroundColour={line.theme?.[2] ?? '#aaa'}
+                                    foregroundColour={line.theme?.[3] ?? MonoColour.white}
+                                    spanDigits
+                                    transform={`translate(${27 + 36 * i},-8.5)scale(0.75)`}
+                                    classNames={{ digits: 'rmg-font__en', zh: 'rmg-font__zh', en: 'rmg-font__en' }}
+                                />
+                            )
+                        )}
                     </>
                 )}
             </g>

@@ -127,7 +127,8 @@
             "noInterchanges": "Aucune correspondance",
             "add": "Ajouter une correspondance",
             "copy": "Copier la correspondance",
-            "remove": "Supprimer la correspondance"
+            "remove": "Supprimer la correspondance",
+            "guangdongIntercity": "Intercité du Guangdong"
         },
         "branch": {
             "firstStation": "Première station",

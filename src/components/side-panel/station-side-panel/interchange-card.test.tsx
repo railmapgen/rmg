@@ -1,7 +1,13 @@
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { vi } from 'vitest';
-import type { ExtendedInterchangeInfo } from '../../../constants/constants';
+import {
+    type ExtendedInterchangeInfo,
+    GUANGDONG_INTERCITY_NAME,
+    GUANGDONG_INTERCITY_THEME,
+    RmgStyle,
+} from '../../../constants/constants';
+import rootReducer from '../../../redux';
 import { onPaletteAppClipEmit } from '../../../redux/app/app-slice';
 import { createTestStore } from '../../../setupTests';
 import { render } from '../../../test-utils';
@@ -125,5 +131,68 @@ describe('InterchangeCard', () => {
             });
         expect(within(stack1).getByRole('button', { name: 'Copy interchange' })).toBeInTheDocument();
         expect(within(stack1).getByRole('button', { name: 'Delete interchange' })).toBeInTheDocument();
+    });
+
+    describe('Guangdong Intercity toggle', () => {
+        const realStore = rootReducer.getState();
+        const gzmtrStore = () =>
+            createTestStore({
+                app: realStore.app,
+                param: {
+                    ...realStore.param,
+                    style: RmgStyle.GZMTR,
+                    theme: ['guangzhou', 'gz1', '#F3D03E', MonoColour.black],
+                },
+            });
+
+        const mockNormalInfo: ExtendedInterchangeInfo = {
+            theme: ['guangzhou', 'gz2', '#00629B', MonoColour.white],
+            name: ['2号线', 'Line 2'],
+        };
+        const mockIntercityInfo: ExtendedInterchangeInfo = {
+            theme: GUANGDONG_INTERCITY_THEME,
+            name: GUANGDONG_INTERCITY_NAME,
+        };
+
+        it('Can switch a normal line to Guangdong Intercity and back as expected', () => {
+            const { rerender } = render(
+                <InterchangeCard title="Test group" interchangeList={[mockNormalInfo]} {...mockCallbacks} />,
+                { store: gzmtrStore() }
+            );
+
+            const toggleButton = screen.getByRole('button', { name: 'Guangdong Intercity' });
+            expect(toggleButton).toHaveAttribute('aria-pressed', 'false');
+
+            fireEvent.click(toggleButton);
+            expect(mockCallbacks.onUpdate).toBeCalledTimes(1);
+            expect(mockCallbacks.onUpdate).toBeCalledWith(0, mockIntercityInfo);
+
+            rerender(<InterchangeCard title="Test group" interchangeList={[mockIntercityInfo]} {...mockCallbacks} />);
+            expect(screen.getByRole('button', { name: 'Guangdong Intercity' })).toHaveAttribute('aria-pressed', 'true');
+
+            // switching back in the same session restores the normal line
+            fireEvent.click(screen.getByRole('button', { name: 'Guangdong Intercity' }));
+            expect(mockCallbacks.onUpdate).toBeCalledTimes(2);
+            expect(mockCallbacks.onUpdate).toBeCalledWith(0, mockNormalInfo);
+        });
+
+        it('Can switch Guangdong Intercity back to a blank normal line as expected', () => {
+            render(<InterchangeCard title="Test group" interchangeList={[mockIntercityInfo]} {...mockCallbacks} />, {
+                store: gzmtrStore(),
+            });
+
+            fireEvent.click(screen.getByRole('button', { name: 'Guangdong Intercity' }));
+            expect(mockCallbacks.onUpdate).toBeCalledTimes(1);
+            expect(mockCallbacks.onUpdate).toBeCalledWith(0, {
+                theme: ['guangzhou', '', '#aaaaaa', MonoColour.white],
+                name: ['', ''],
+            });
+        });
+
+        it('Does not show the toggle outside GZMTR style', () => {
+            render(<InterchangeCard title="Test group" interchangeList={[mockNormalInfo]} {...mockCallbacks} />);
+
+            expect(screen.queryByRole('button', { name: 'Guangdong Intercity' })).not.toBeInTheDocument();
+        });
     });
 });
