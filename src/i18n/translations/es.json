@@ -127,7 +127,8 @@
             "noInterchanges": "Sin transbordos",
             "add": "Añadir transbordo",
             "copy": "Copiar transbordo",
-            "remove": "Eliminar transbordo"
+            "remove": "Eliminar transbordo",
+            "guangdongIntercity": "Interurbano de Guangdong"
         },
         "branch": {
             "firstStation": "Primera estación",

@@ -127,7 +127,8 @@
             "noInterchanges": "无换乘",
             "add": "添加换乘",
             "copy": "复制换乘",
-            "remove": "删除换乘"
+            "remove": "删除换乘",
+            "guangdongIntercity": "广东城际"
         },
         "branch": {
             "firstStation": "首站",

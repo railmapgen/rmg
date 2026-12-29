@@ -127,7 +127,8 @@
             "noInterchanges": "No interchanges",
             "add": "Add interchange",
             "copy": "Copy interchange",
-            "remove": "Delete interchange"
+            "remove": "Delete interchange",
+            "guangdongIntercity": "Guangdong Intercity"
         },
         "branch": {
             "firstStation": "First station",

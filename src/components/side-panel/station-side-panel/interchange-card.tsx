@@ -1,10 +1,18 @@
 import { ActionIcon, Box, Fieldset, Flex, Group, Input, NativeSelect, Text } from '@mantine/core';
 import { RMThemeButton } from '@railmapgen/mantine-components';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { type ReactNode, useEffect, useId, useState } from 'react';
+import { IntercityIcon } from '@railmapgen/svg-assets/gzmtr';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineAdd, MdOutlineContentCopy, MdOutlineDeleteOutline } from 'react-icons/md';
-import { type ExtendedInterchangeInfo, FACILITIES, RmgStyle } from '../../../constants/constants';
+import {
+    type ExtendedInterchangeInfo,
+    FACILITIES,
+    GUANGDONG_INTERCITY_NAME,
+    GUANGDONG_INTERCITY_THEME,
+    isGuangdongIntercity,
+    RmgStyle,
+} from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { openPaletteAppClip } from '../../../redux/app/app-slice';
 import classes from './interchange-card.module.css';
@@ -63,6 +71,33 @@ export default function InterchangeCard(props: InterchangeCardProps) {
             .filter(([p]) => !['railway'].includes(p))
             .map(([f, name]) => ({ value: f, label: t(name) })),
     ];
+
+    // Name/theme overwritten by switching an interchange to Guangdong
+    // Intercity, kept for this editing session only so switching back in the
+    // same session restores the normal line instead of losing it. The param
+    // itself stores no extra field (see GUANGDONG_INTERCITY_NAME).
+    const previousInfoRef = useRef(new Map<number, ExtendedInterchangeInfo>());
+
+    const handleToggleGuangdongIntercity = (index: number, info: ExtendedInterchangeInfo) => {
+        if (isGuangdongIntercity(info)) {
+            const previous = previousInfoRef.current.get(index);
+            previousInfoRef.current.delete(index);
+            onUpdate?.(index, previous ?? { theme: [theme[0], '', '#aaaaaa', MonoColour.white], name: ['', ''] });
+        } else {
+            previousInfoRef.current.set(index, info);
+            onUpdate?.(index, { ...info, theme: GUANGDONG_INTERCITY_THEME, name: GUANGDONG_INTERCITY_NAME });
+        }
+    };
+
+    const handleDelete = (index: number) => {
+        // Rows below the deleted one shift up, so their stashed info follows.
+        previousInfoRef.current = new Map(
+            [...previousInfoRef.current.entries()]
+                .filter(([i]) => i !== index)
+                .map(([i, info]) => [i > index ? i - 1 : i, info] as const)
+        );
+        onDelete?.(index);
+    };
 
     return (
         <Fieldset className={classes.card} legend={title}>
@@ -131,6 +166,32 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                                     ))}
                                 </datalist>
                             </Input.Wrapper>
+                            {style === RmgStyle.GZMTR && (
+                                <ActionIcon
+                                    variant={isGuangdongIntercity(it) ? 'filled' : 'outline'}
+                                    aria-label={t('StationSidePanel.interchange.guangdongIntercity')}
+                                    aria-pressed={isGuangdongIntercity(it)}
+                                    title={t('StationSidePanel.interchange.guangdongIntercity')}
+                                    style={
+                                        isGuangdongIntercity(it)
+                                            ? { backgroundColor: GUANGDONG_INTERCITY_THEME[2], alignSelf: 'flex-end' }
+                                            : { alignSelf: 'flex-end' }
+                                    }
+                                    onClick={() => handleToggleGuangdongIntercity(i, it)}
+                                >
+                                    <IntercityIcon
+                                        width={20}
+                                        height={20}
+                                        foregroundColour={
+                                            isGuangdongIntercity(it) ? MonoColour.white : GUANGDONG_INTERCITY_THEME[2]
+                                        }
+                                        backgroundColour={
+                                            isGuangdongIntercity(it) ? GUANGDONG_INTERCITY_THEME[2] : 'transparent'
+                                        }
+                                        aria-hidden={true}
+                                    />
+                                </ActionIcon>
+                            )}
                             {style === RmgStyle.MTR && (
                                 <NativeSelect
                                     size="xs"
@@ -161,7 +222,7 @@ export default function InterchangeCard(props: InterchangeCardProps) {
                                     variant="outline"
                                     aria-label={t('StationSidePanel.interchange.remove')}
                                     title={t('StationSidePanel.interchange.remove')}
-                                    onClick={() => onDelete?.(i)}
+                                    onClick={() => handleDelete(i)}
                                 >
                                     <MdOutlineDeleteOutline />
                                 </ActionIcon>
