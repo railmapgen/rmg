@@ -135,7 +135,7 @@ export default function StationSidePanel() {
                                                 return (
                                                     <Button
                                                         key={`${group.branchId}-${stationId}`}
-                                                        className={classes['station-option']}
+                                                        className={classes['selector-option']}
                                                         fullWidth
                                                         size="xs"
                                                         color="gray"

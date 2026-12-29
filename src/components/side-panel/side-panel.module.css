@@ -50,7 +50,7 @@
     overflow-y: auto;
 }
 
-.station-option {
+.selector-option {
     &[aria-pressed='true'] {
         background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5));
     }

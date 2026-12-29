@@ -35,6 +35,7 @@ export default function BranchSidePanel() {
                         return (
                             <Button
                                 key={branch.value}
+                                className={classes['selector-option']}
                                 size="xs"
                                 color="gray"
                                 variant={isSelected ? 'light' : 'subtle'}
