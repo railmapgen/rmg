@@ -83,10 +83,11 @@ export default function BranchPreview(props: BranchPreviewProps) {
     const mainLabelPosition = isUpper ? 'below' : 'above';
     const branchLabelPosition = isUpper ? 'above' : 'below';
     // Single SVG for both lines: main line + edited branch line, nothing else.
-    // viewBox units: x 0-600 (node columns at 100/300/500), y centres of the
-    // two dot rows at 47/85 for the default label height.
-    const yMain = isUpper ? 85 : 47;
-    const yBranch = isUpper ? 47 : 85;
+    // viewBox units: x 0-600 (node columns at 100/300/500). The SVG spans
+    // only the two dot rows (see CSS), so y centres are 13 and 51 exactly,
+    // independent of label height.
+    const yMain = isUpper ? 51 : 13;
+    const yBranch = isUpper ? 13 : 51;
     const corner = isUpper ? 12 : -12;
     const grey = 'var(--mantine-color-gray-4)';
     const teal = 'var(--mantine-primary-color-filled)';
@@ -117,13 +118,7 @@ export default function BranchPreview(props: BranchPreviewProps) {
           ];
     const mainSegments: { d: string; dashed?: boolean }[] = [
         ...(dashedBefore ? [{ d: `M 0 ${yMain} L 100 ${yMain}`, dashed: true }] : []),
-        ...(middle.kind === 'collapsed'
-            ? [
-                  { d: `M 100 ${yMain} L 200 ${yMain}` },
-                  { d: `M 200 ${yMain} L 400 ${yMain}`, dashed: true },
-                  { d: `M 400 ${yMain} L 500 ${yMain}` },
-              ]
-            : [{ d: `M 100 ${yMain} L 500 ${yMain}` }]),
+        { d: `M 100 ${yMain} L 500 ${yMain}` },
         ...(dashedAfter ? [{ d: `M 500 ${yMain} L 600 ${yMain}`, dashed: true }] : []),
     ];
     // Branch stations sit evenly along the branch line, never in the corner:
@@ -136,7 +131,7 @@ export default function BranchPreview(props: BranchPreviewProps) {
     return (
         <Paper withBorder p="xs" role="group" aria-label={t('AddStationModal.preview')}>
             <div className={classes.diagram}>
-                <svg className={classes.lines} viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+                <svg className={classes.lines} viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">
                     {mainSegments.map((seg, i) => (
                         <path
                             key={`main-${i}`}

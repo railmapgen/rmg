@@ -20,9 +20,12 @@
 /* One main line and one branch line, drawn as a single SVG. */
 .lines {
     position: absolute;
-    inset: 0;
+    left: 0;
+    right: 0;
+    /* Span exactly the two dot rows: labels above, then dot/gap/dot. */
+    top: var(--label-h);
     width: 100%;
-    height: 100%;
+    height: calc(var(--dot-h) * 2 + var(--row-gap));
 }
 
 /* Pure icon marker on the impacted connector, no background. */
