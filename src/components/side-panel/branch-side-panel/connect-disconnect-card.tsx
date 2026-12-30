@@ -212,8 +212,6 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                         </Notification>
                     )}
 
-                    <BranchPreview data={previewData} placeholder={t('ConnectDisconnectCard.previewPlaceholder')} />
-
                     {isConnectable && (
                         <Select
                             label={t('Target station')}
@@ -222,6 +220,8 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                             onChange={value => value && setSelection(value)}
                         />
                     )}
+
+                    <BranchPreview data={previewData} placeholder={t('ConnectDisconnectCard.previewPlaceholder')} />
 
                     <Group justify="flex-end">
                         <Button variant="default" onClick={() => setIsModalOpen(false)}>
