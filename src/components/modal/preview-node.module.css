@@ -28,6 +28,10 @@
     opacity: 0.45;
 }
 
+:global([data-mantine-color-scheme='dark']) .context-dot {
+    opacity: 0.8;
+}
+
 /* Reserve two label lines so single-line labels align with two-line ones. */
 .labels {
     min-height: calc(2 * 1.3 * var(--mantine-font-size-xs));
