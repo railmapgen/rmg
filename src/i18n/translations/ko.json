@@ -176,7 +176,8 @@
         "to": "까지",
         "position": "위치",
         "upper": "위쪽",
-        "lower": "아래쪽"
+        "lower": "아래쪽",
+        "previewPlaceholder": "양쪽 끝을 선택하면 미리보기가 표시됩니다"
     },
     "AutoNumModal": {
         "title": "역 자동 번호 매기기",

@@ -176,7 +176,8 @@
         "to": "et",
         "position": "Position",
         "upper": "Supérieure",
-        "lower": "Inférieure"
+        "lower": "Inférieure",
+        "previewPlaceholder": "Sélectionnez les deux extrémités pour prévisualiser"
     },
     "AutoNumModal": {
         "title": "Numérotation automatique des stations",

@@ -176,7 +176,8 @@
         "to": "與",
         "position": "位置",
         "upper": "上方",
-        "lower": "下方"
+        "lower": "下方",
+        "previewPlaceholder": "選擇兩端以預覽新支線"
     },
     "AutoNumModal": {
         "title": "車站自動編碼",

@@ -10,6 +10,7 @@ import { setSelectedStation, setSidePanelMode } from '../../redux/app/app-slice'
 import { addStationsBetween, MAX_STATIONS_TO_ADD } from '../../redux/param/add-station-action';
 import AddStationPreview, { type PreviewNode } from './add-station-preview';
 import classes from './common-modal.module.css';
+import { stationPreviewLines } from './preview-node';
 
 /** New stations shown individually in the preview before collapsing to a badge. */
 const MAX_PREVIEW_NEW_NODES = 3;
@@ -60,13 +61,7 @@ export default function AddStationModal(props: AddStationModalProps) {
         return name ? `${name.zh}/${name.en}` : id;
     };
 
-    /** Preview label lines: Chinese first, English second. */
-    const stationLines = (id: string): string[] => {
-        if (id === 'linestart') return [t('AddStationModal.lineStart')];
-        if (id === 'lineend') return [t('AddStationModal.lineEnd')];
-        const name = stationList[id]?.localisedName;
-        return name ? [name.zh, name.en].filter((line): line is string => !!line) : [id];
-    };
+    const stationLines = (id: string) => stationPreviewLines(t, stationList, id);
 
     const rangeOptions = [
         { value: '', label: t('AddStationModal.pleaseSelect'), disabled: true },

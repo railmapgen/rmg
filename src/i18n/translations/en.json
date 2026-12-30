@@ -176,7 +176,8 @@
         "to": "and",
         "position": "Position",
         "upper": "Upper",
-        "lower": "Lower"
+        "lower": "Lower",
+        "previewPlaceholder": "Select both ends to preview the new branch"
     },
     "AutoNumModal": {
         "title": "Station auto numbering",

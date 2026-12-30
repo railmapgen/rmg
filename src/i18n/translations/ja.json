@@ -176,7 +176,8 @@
         "to": "と",
         "position": "位置",
         "upper": "上",
-        "lower": "下"
+        "lower": "下",
+        "previewPlaceholder": "両端を選択するとプレビューが表示されます"
     },
     "AutoNumModal": {
         "title": "駅の自動採番",
