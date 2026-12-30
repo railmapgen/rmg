@@ -110,7 +110,9 @@
             "swap": "Swap branch",
             "position": "Position",
             "upper": "Upper",
-            "lower": "Lower"
+            "lower": "Lower",
+            "before": "Before",
+            "after": "After"
         }
     },
     "StationSidePanel": {

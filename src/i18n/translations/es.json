@@ -110,7 +110,9 @@
             "swap": "Intercambiar ramales",
             "position": "Posición",
             "upper": "Superior",
-            "lower": "Inferior"
+            "lower": "Inferior",
+            "before": "Antes",
+            "after": "Después"
         }
     },
     "StationSidePanel": {

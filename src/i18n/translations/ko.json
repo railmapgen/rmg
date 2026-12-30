@@ -110,7 +110,9 @@
             "swap": "지선 교환",
             "position": "위치",
             "upper": "위쪽",
-            "lower": "아래쪽"
+            "lower": "아래쪽",
+            "before": "변경 전",
+            "after": "변경 후"
         }
     },
     "StationSidePanel": {

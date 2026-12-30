@@ -110,7 +110,9 @@
             "swap": "交換支綫",
             "position": "位置",
             "upper": "上方",
-            "lower": "下方"
+            "lower": "下方",
+            "before": "交換前",
+            "after": "交換後"
         }
     },
     "StationSidePanel": {
