@@ -1,4 +1,4 @@
-import { Button, Card, Group, Notification, Select, Switch, Text } from '@mantine/core';
+import { Button, Card, Group, Modal, Notification, Select, Stack, Switch, Text } from '@mantine/core';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -31,7 +31,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
     const selectedBranch = useRootSelector(state => state.app.selectedBranch);
     const { style, stn_list, theme, line_num: lineNumber } = useRootSelector(state => state.param);
 
-    const [isEditing, setIsEditing] = useState(false);
+    const [isModalOpen, setIsModalOpen] = useState(false);
     const [selection, setSelection] = useState('');
     const [error, setError] = useState<string>();
 
@@ -78,7 +78,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
         mode: isUpper ? ('branch-upper' as const) : ('branch-lower' as const),
     };
     let previewData: BranchPreviewData | null = null;
-    if (isConnectable && isEditing && possibleStations.includes(selection)) {
+    if (isConnectable && possibleStations.includes(selection)) {
         const isOpenLeft = branch[0] === 'linestart';
         const fromId = isOpenLeft ? selection : branch[0];
         const toId = isOpenLeft ? branch[branch.length - 1] : selection;
@@ -118,7 +118,6 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
             badge: { side: direction === Direction.left ? 'left' : 'right', kind: 'disconnect' },
         };
     }
-    const showPreview = previewData !== null || (isConnectable && isEditing);
 
     // Through/non-through style of this branch end: branch.right at the
     // diverge station for the left end, branch.left at the converge station
@@ -133,7 +132,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
     const handleConnect = () => {
         const result = dispatch(connect2MainLine(selection, selectedBranch));
         if (result) {
-            setIsEditing(false);
+            setIsModalOpen(false);
         } else {
             setError(t('Unable to connect to main line.'));
         }
@@ -142,7 +141,9 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
 
     const handleDisconnect = () => {
         const result = dispatch(disconnectFromMainLine(direction, selectedBranch));
-        if (!result) {
+        if (result) {
+            setIsModalOpen(false);
+        } else {
             setError(t('Unable to disconnect from main line.'));
         }
         rmgRuntime.event(Events.DISCONNECT_BRANCH, { style, success: result });
@@ -150,12 +151,6 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
 
     return (
         <Card className={classes.card} withBorder>
-            {error && (
-                <Notification icon={<MdOutlineClose />} color="red" onClose={() => setError(undefined)}>
-                    {error}
-                </Notification>
-            )}
-
             <Group gap="xs" wrap="nowrap">
                 <Text fw={600} truncate flex={1}>
                     {`${branchEndInfo.localisedName.zh}/${branchEndInfo.localisedName.en}`}
@@ -164,14 +159,24 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                     <GzmtrStationCode lineNumber={lineNumber} stationNumber={branchEndInfo.num} lineColour={theme[2]} />
                 )}
 
-                {isEditing ? (
-                    <Button variant="default" onClick={() => setIsEditing(false)}>
-                        {t('Cancel')}
+                {isConnectable ? (
+                    <Button
+                        onClick={() => {
+                            setSelection('');
+                            setError(undefined);
+                            setIsModalOpen(true);
+                        }}
+                    >
+                        {t('Connect to main line')}
                     </Button>
-                ) : isConnectable ? (
-                    <Button onClick={() => setIsEditing(true)}>{t('Connect to main line')}</Button>
                 ) : (
-                    <Button onClick={handleDisconnect} disabled={!isDisconnectable}>
+                    <Button
+                        onClick={() => {
+                            setError(undefined);
+                            setIsModalOpen(true);
+                        }}
+                        disabled={!isDisconnectable}
+                    >
                         {t('Disconnect from main line')}
                     </Button>
                 )}
@@ -195,25 +200,45 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                 />
             )}
 
-            {showPreview && (
-                <div className={classes.preview}>
-                    <BranchPreview data={previewData} placeholder={t('ConnectDisconnectCard.previewPlaceholder')} />
-                </div>
-            )}
+            <Modal
+                opened={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                title={t(isConnectable ? 'Connect to main line' : 'Disconnect from main line')}
+            >
+                <Stack>
+                    {error && (
+                        <Notification icon={<MdOutlineClose />} color="red" onClose={() => setError(undefined)}>
+                            {error}
+                        </Notification>
+                    )}
 
-            {isEditing && (
-                <Group gap="xs">
-                    <Select
-                        label={t('Target station')}
-                        value={selection}
-                        data={options}
-                        onChange={value => value && setSelection(value)}
-                    />
-                    <Button onClick={handleConnect} disabled={!selection}>
-                        {t('Confirm')}
-                    </Button>
-                </Group>
-            )}
+                    <BranchPreview data={previewData} placeholder={t('ConnectDisconnectCard.previewPlaceholder')} />
+
+                    {isConnectable && (
+                        <Select
+                            label={t('Target station')}
+                            value={selection}
+                            data={options}
+                            onChange={value => value && setSelection(value)}
+                        />
+                    )}
+
+                    <Group justify="flex-end">
+                        <Button variant="default" onClick={() => setIsModalOpen(false)}>
+                            {t('Cancel')}
+                        </Button>
+                        {isConnectable ? (
+                            <Button onClick={handleConnect} disabled={!selection}>
+                                {t('Confirm')}
+                            </Button>
+                        ) : (
+                            <Button color="red" onClick={handleDisconnect}>
+                                {t('Disconnect from main line')}
+                            </Button>
+                        )}
+                    </Group>
+                </Stack>
+            </Modal>
         </Card>
     );
 }

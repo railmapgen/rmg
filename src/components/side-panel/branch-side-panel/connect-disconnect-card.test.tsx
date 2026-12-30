@@ -152,7 +152,7 @@ describe('ConnectDisconnectCard', () => {
 
             expect(screen.getByRole('button', { name: 'Disconnect from main line' })).toBeInTheDocument();
             expect(screen.getByRole('button', { name: 'Disconnect from main line' })).toBeDisabled();
-            expect(screen.queryByRole('group', { name: 'Preview' })).not.toBeInTheDocument();
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         });
 
         it('Can toggle through style of this branch end', async () => {
@@ -164,10 +164,12 @@ describe('ConnectDisconnectCard', () => {
             expect(mockStore.getState().param.stn_list.stn1.branch?.right?.[0]).toBe(BranchStyle.nonThrough);
         });
 
-        it('Can preview disconnection with cross marker and explicit branch end', () => {
+        it('Can preview disconnection with cross marker and explicit branch end', async () => {
             render(<ConnectDisconnectCard direction={Direction.left} />, { store: mockStore });
 
-            const preview = screen.getByRole('group', { name: 'Preview' });
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+            await user.click(screen.getByRole('button', { name: 'Disconnect from main line' }));
+            const preview = await screen.findByRole('group', { name: 'Preview' });
             expect(within(preview).getByRole('img', { name: 'disconnect' })).toBeInTheDocument();
             expect(within(preview).queryByText('Start')).toBeNull();
             expect(within(preview).getAllByText('Station 3')).not.toHaveLength(0);

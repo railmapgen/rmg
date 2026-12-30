@@ -1,15 +1,3 @@
 .card {
     box-shadow: var(--mantine-shadow-sm);
-
-    > :global(.mantine-Group-root) {
-        align-items: flex-end;
-
-        > :not(:global(.mantine-Button-root)) {
-            flex: 1;
-        }
-    }
-}
-.preview {
-    margin-top: var(--mantine-spacing-xs);
-    margin-bottom: var(--mantine-spacing-xs);
 }
