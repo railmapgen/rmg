@@ -12,7 +12,7 @@
 .node::before {
     content: '';
     position: absolute;
-    top: 13px;
+    top: 12px;
     left: 0;
     right: 0;
     border-top: 2px solid var(--mantine-color-gray-4);
@@ -71,8 +71,16 @@
     z-index: 1;
 }
 
+/* Indicator is inline by default; flex + zero line-height keeps the new
+   station node exactly centred on the track line. */
+.indicator {
+    display: flex;
+    line-height: 0;
+}
+
 .new-dot {
     background: var(--mantine-color-body);
+    flex: none;
 }
 
 .context-dot {
