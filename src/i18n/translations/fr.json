@@ -186,7 +186,8 @@
         "maxLength": "Nombre de chiffres",
         "sort": "Tri",
         "asc": "Croissant",
-        "desc": "Décroissant"
+        "desc": "Décroissant",
+        "previewPlaceholder": "Saisissez un indice de départ et un nombre de chiffres pour prévisualiser"
     },
     "Airport": "Aéroport",
     "All projects": "Tous les projets",

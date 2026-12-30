@@ -186,7 +186,8 @@
         "maxLength": "番号桁数",
         "sort": "並替順序",
         "asc": "昇順",
-        "desc": "降順"
+        "desc": "降順",
+        "previewPlaceholder": "開始番号と桁数を入力するとプレビューが表示されます"
     },
     "Airport": "空港",
     "All projects": "すべての計画",
