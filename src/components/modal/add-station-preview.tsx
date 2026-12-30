@@ -62,7 +62,7 @@ export default function AddStationPreview(props: AddStationPreviewProps) {
                     >
                         <div className={classes['dot-row']}>
                             {node.kind === 'new' ? (
-                                <Indicator processing size={8} offset={2} aria-hidden>
+                                <Indicator processing size={8} offset={2} aria-hidden className={classes.indicator}>
                                     <ThemeIcon
                                         size={26}
                                         radius="xl"
