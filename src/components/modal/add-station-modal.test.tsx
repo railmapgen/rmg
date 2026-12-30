@@ -85,22 +85,29 @@ describe('AddStationModal', () => {
 
             const whereSelect = screen.getByRole('combobox', { name: 'Target location' });
             expect(whereSelect).toBeInTheDocument();
-            expect(screen.getByRole('radiogroup', { name: 'Preposition' })).toBeInTheDocument();
-            expect(screen.getByRole('combobox', { name: 'Pivot station' })).toBeInTheDocument();
+            expect(screen.queryByRole('radiogroup', { name: 'Preposition' })).not.toBeInTheDocument();
+            expect(screen.getByRole('combobox', { name: 'Between' })).toBeInTheDocument();
 
             expect(within(whereSelect).getAllByRole('option')).toHaveLength(2);
             expect(within(whereSelect).getByRole('option', { name: 'Main line' }));
             expect(within(whereSelect).getByRole('option', { name: 'Branch 1' }));
         });
 
-        it('Can render from and to dropdowns for main line as expected', () => {
+        it('Can render range dropdown for main line as expected', () => {
             setup();
 
-            const pivotSelect = screen.getByRole('combobox', { name: 'Pivot station' });
+            const rangeSelect = screen.getByRole('combobox', { name: 'Between' });
 
-            // 4 stations in main line + please select
-            expect(within(pivotSelect).getAllByRole('option')).toHaveLength(5);
-            expect(within(pivotSelect).queryByRole('option', { name: '車站5/Station 5' })).not.toBeInTheDocument();
+            // 5 edges in main line (incl. line start/end) + please select
+            expect(within(rangeSelect).getAllByRole('option')).toHaveLength(6);
+            expect(
+                within(rangeSelect).getByRole('option', { name: 'Line start → 車站1/Station 1' })
+            ).toBeInTheDocument();
+            expect(
+                within(rangeSelect).getByRole('option', { name: '車站2/Station 2 → 車站3/Station 3' })
+            ).toBeInTheDocument();
+            expect(within(rangeSelect).getByRole('option', { name: '車站4/Station 4 → Line end' })).toBeInTheDocument();
+            expect(within(rangeSelect).queryByRole('option', { name: /車站5\/Station 5/ })).not.toBeInTheDocument();
         });
 
         it('Submit button is disabled by default (without selection)', async () => {
@@ -109,22 +116,22 @@ describe('AddStationModal', () => {
             expect(screen.getByDisplayValue(/Please select/)).not.toBeNull();
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeDisabled();
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站3/Station 3');
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
 
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
         });
 
-        it('Can reset pivot selection when where is changed', async () => {
+        it('Can reset range selection when where is changed', async () => {
             setup();
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站3/Station 3');
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
             expect(screen.queryByDisplayValue(/Please select/)).toBeNull();
 
             await user.selectOptions(screen.getByRole('combobox', { name: 'Target location' }), 'Branch 1');
             expect(screen.getByDisplayValue(/Please select/)).not.toBeNull();
         });
 
-        it('Resets a stale pivot when the selected branch changes', async () => {
+        it('Resets a stale range when the selected branch changes', async () => {
             const store = createTestStore({
                 param: {
                     ...realStore.param,
@@ -137,7 +144,7 @@ describe('AddStationModal', () => {
             });
             render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站1/Station 1');
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'linestart|stn1');
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
 
             act(() => store.dispatch(setSelectedBranch(1)));
@@ -147,7 +154,7 @@ describe('AddStationModal', () => {
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeDisabled();
         });
 
-        it('Disables submission when the pivot is removed from the selected branch', async () => {
+        it('Disables submission when a range endpoint is removed from the selected branch', async () => {
             const store = createTestStore({
                 param: {
                     ...realStore.param,
@@ -160,8 +167,8 @@ describe('AddStationModal', () => {
             });
             render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
 
-            const pivotSelect = screen.getByRole('combobox', { name: 'Pivot station' });
-            await user.selectOptions(pivotSelect, '車站3/Station 3');
+            const rangeSelect = screen.getByRole('combobox', { name: 'Between' });
+            await user.selectOptions(rangeSelect, 'stn2|stn3');
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
 
             act(() => store.dispatch(removeStation('stn3')));
@@ -175,7 +182,7 @@ describe('AddStationModal', () => {
             setup();
             const prevStations = Object.keys(mockStore.getState().param.stn_list);
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站3/Station 3');
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
             await user.click(screen.getByRole('button', { name: 'Confirm' }));
 
             const addedStations = Object.keys(mockStore.getState().param.stn_list).filter(
@@ -207,7 +214,7 @@ describe('AddStationModal', () => {
             await user.clear(countInput);
             await user.type(countInput, '3');
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站3/Station 3');
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
             await user.click(screen.getByRole('button', { name: 'Confirm' }));
 
             const newStationList = store.getState().param.stn_list;
@@ -238,7 +245,7 @@ describe('AddStationModal', () => {
             });
             render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
 
-            await user.selectOptions(screen.getByRole('combobox', { name: 'Pivot station' }), '車站3/Station 3');
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
 
             const countInput = screen.getByLabelText('Number of stations');
@@ -251,6 +258,58 @@ describe('AddStationModal', () => {
             await user.clear(countInput);
             await user.type(countInput, '2');
             expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
+        });
+
+        it('Shows a preview placeholder, then existing neighbours and new stations', async () => {
+            const store = createTestStore({
+                param: {
+                    ...realStore.param,
+                    stn_list: mockStationList,
+                },
+                helper: {
+                    ...realStore.helper,
+                    branches,
+                },
+            });
+            render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
+
+            const preview = screen.getByRole('group', { name: 'Preview' });
+            expect(within(preview).getByText(/Select a range to preview/)).toBeInTheDocument();
+
+            const countInput = screen.getByLabelText('Number of stations');
+            await user.clear(countInput);
+            await user.type(countInput, '3');
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
+
+            // context (stn1, stn4), edge endpoints (stn2, stn3) and 3 new stations
+            for (const label of ['車站1/Station 1', '車站2/Station 2', '車站3/Station 3', '車站4/Station 4']) {
+                expect(within(preview).getByText(label)).toBeInTheDocument();
+            }
+            expect(within(preview).getAllByText('New station')).toHaveLength(3);
+            expect(within(preview).queryByText(/×/)).not.toBeInTheDocument();
+        });
+
+        it('Collapses large counts in the preview to a badge', async () => {
+            const store = createTestStore({
+                param: {
+                    ...realStore.param,
+                    stn_list: mockStationList,
+                },
+                helper: {
+                    ...realStore.helper,
+                    branches,
+                },
+            });
+            render(<AddStationModal isOpen={true} onClose={vi.fn()} />, { store });
+
+            const countInput = screen.getByLabelText('Number of stations');
+            await user.clear(countInput);
+            await user.type(countInput, '10');
+            await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
+
+            const preview = screen.getByRole('group', { name: 'Preview' });
+            expect(within(preview).getAllByText('New station')).toHaveLength(3);
+            expect(within(preview).getByText('×10')).toBeInTheDocument();
         });
     });
 
@@ -273,8 +332,8 @@ describe('AddStationModal', () => {
 
             const whereSelect = screen.getByRole('combobox', { name: 'Target location' });
             expect(whereSelect).toBeInTheDocument();
-            expect(screen.getByRole('radiogroup', { name: 'Preposition' })).toBeInTheDocument();
-            expect(screen.getByRole('combobox', { name: 'Pivot station' })).toBeInTheDocument();
+            expect(screen.queryByRole('radiogroup', { name: 'Preposition' })).not.toBeInTheDocument();
+            expect(screen.getByRole('combobox', { name: 'Between' })).toBeInTheDocument();
 
             expect(within(whereSelect).getAllByRole('option')).toHaveLength(2);
             expect(within(whereSelect).getByRole('option', { name: 'Main line' })).toBeInTheDocument();

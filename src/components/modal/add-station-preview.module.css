@@ -1,0 +1,63 @@
+.chain {
+    position: relative;
+}
+
+.node {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+/* Track line behind the dots, trimmed to half a cell at both ends. */
+.node::before {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: 0;
+    right: 0;
+    border-top: 2px solid var(--mantine-color-gray-4);
+}
+
+.ellipsis {
+    flex: 0 0 20px;
+    min-width: 0;
+    position: relative;
+}
+
+.ellipsis::before {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed var(--mantine-color-gray-4);
+}
+
+.node:first-child::before {
+    left: 50%;
+}
+
+.node:last-child::before {
+    right: 50%;
+}
+
+.dot-row {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.new-dot {
+    background: var(--mantine-color-body);
+}
+
+.context-dot {
+    opacity: 0.45;
+}
+
+.label {
+    max-width: 100%;
+}

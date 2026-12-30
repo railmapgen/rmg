@@ -6,6 +6,7 @@ import { getBranches } from '../helper/graph-theory-util';
 import rootReducer, { type RootStore } from '../index';
 import {
     addStation,
+    addStationsBetween,
     addStationsToExistingBranch,
     addStationToExistingBranch,
     getNewBranchAllowedEnds,
@@ -275,6 +276,44 @@ describe('Unit tests for addStation action', () => {
         const originalStationList = mockStore.getState().param.stn_list;
 
         const result = mockStore.dispatch(addStationsToExistingBranch(1, 'after', 'stn1', 3));
+
+        expect(result).toBe(false);
+        expect(mockStore.getState().param.stn_list).toEqual(originalStationList);
+    });
+
+    it('Can add multiple stations between the first and last edges of a branch', () => {
+        mockSequentialIds();
+
+        // first edge of the main line: linestart -> stn0
+        const first = mockStore.dispatch(addStationsBetween(0, 'linestart', 'stn0', 2));
+        expect(first).toEqual(['new1', 'new2']);
+        const newStationList = mockStore.getState().param.stn_list;
+        expect(newStationList.linestart.children).toEqual(['new1']);
+        expect(newStationList.new2.children).toEqual(['stn0']);
+        expect(newStationList.stn0.parents).toEqual(['new2']);
+    });
+
+    it('Can add stations between the last edge of the main line', () => {
+        mockSequentialIds();
+
+        const result = mockStore.dispatch(addStationsBetween(0, 'stn4', 'lineend', 2));
+        expect(result).toEqual(['new1', 'new2']);
+
+        const newStationList = mockStore.getState().param.stn_list;
+        expect(newStationList.stn4.children).toEqual(['new1']);
+        expect(newStationList.new2.children).toEqual(['lineend']);
+        expect(newStationList.lineend.parents).toEqual(['new2']);
+    });
+
+    it.each([
+        ['non-consecutive stations', 0, 'stn1', 'stn3'],
+        ['reversed edge', 0, 'stn3', 'stn2'],
+        ['edge from another branch', 1, 'stn1', 'stn2'],
+        ['unknown station', 0, 'stn2', 'nope'],
+    ])('Rejects adding between %s without changing state', (_label, where, from, to) => {
+        const originalStationList = mockStore.getState().param.stn_list;
+
+        const result = mockStore.dispatch(addStationsBetween(where, from, to, 3));
 
         expect(result).toBe(false);
         expect(mockStore.getState().param.stn_list).toEqual(originalStationList);
