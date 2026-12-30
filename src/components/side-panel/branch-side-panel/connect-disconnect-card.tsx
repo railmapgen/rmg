@@ -64,15 +64,16 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
               ? { kind: 'single', lines: stationPreviewLines(t, stn_list, between[0]) }
               : { kind: 'collapsed', count: between.length };
     };
-    const branchMiddle: BranchPreviewData['branchMiddle'] =
-        branchInner.length === 0
+    // The branch end station on the impacted side is shown explicitly; the
+    // remaining branch stations collapse into the middle.
+    const branchMiddleOf = (rest: string[]): BranchPreviewData['branchMiddle'] =>
+        rest.length === 0
             ? { kind: 'none' }
-            : branchInner.length === 1
-              ? { kind: 'single', lines: stationPreviewLines(t, stn_list, branchInner[0]) }
-              : { kind: 'collapsed', count: branchInner.length };
+            : rest.length === 1
+              ? { kind: 'single', lines: stationPreviewLines(t, stn_list, rest[0]) }
+              : { kind: 'collapsed', count: rest.length };
     const previewBase = {
         mode: isUpper ? ('branch-upper' as const) : ('branch-lower' as const),
-        branchMiddle,
     };
     let previewData: BranchPreviewData | null = null;
     if (isConnectable && isEditing && possibleStations.includes(selection)) {
@@ -88,6 +89,10 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
             dashedAfter: mainLine.indexOf(toId) < mainLine.length - 1,
             branchStartIsTerminus: false,
             branchEndIsTerminus: false,
+            branchMiddle: branchMiddleOf(isOpenLeft ? branchInner.slice(1) : branchInner.slice(0, -1)),
+            ...(isOpenLeft
+                ? { branchStartLines: stationPreviewLines(t, stn_list, branchInner[0]) }
+                : { branchEndLines: stationPreviewLines(t, stn_list, branchInner[branchInner.length - 1]) }),
             badge: { side: isOpenLeft ? 'left' : 'right', kind: 'connect' },
         };
     } else if (!isConnectable && isDisconnectable) {
@@ -100,8 +105,14 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
             middle: mainMiddle(fromId, toId),
             dashedBefore: mainLine.indexOf(fromId) > 0,
             dashedAfter: mainLine.indexOf(toId) < mainLine.length - 1,
-            branchStartIsTerminus: direction === Direction.left,
-            branchEndIsTerminus: direction === Direction.right,
+            branchStartIsTerminus: false,
+            branchEndIsTerminus: false,
+            branchMiddle: branchMiddleOf(
+                direction === Direction.left ? branchInner.slice(1) : branchInner.slice(0, -1)
+            ),
+            ...(direction === Direction.left
+                ? { branchStartLines: stationPreviewLines(t, stn_list, branchInner[0]) }
+                : { branchEndLines: stationPreviewLines(t, stn_list, branchInner[branchInner.length - 1]) }),
             badge: { side: direction === Direction.left ? 'left' : 'right', kind: 'disconnect' },
         };
     }

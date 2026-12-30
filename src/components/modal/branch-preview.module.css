@@ -111,33 +111,82 @@
     border-bottom-right-radius: 0;
 }
 
-/* Connect/disconnect marker on the changed connector, midway between rows. */
-.badge {
+/* Existing branch (connect/disconnect): whole path grey, impacted segment overlaid. */
+.path-existing {
+    border-left-color: var(--mantine-color-gray-4);
+    border-right-color: var(--mantine-color-gray-4);
+}
+
+.path-existing.path-upper {
+    border-top-color: var(--mantine-color-gray-4);
+}
+
+.path-existing.path-lower {
+    border-bottom-color: var(--mantine-color-gray-4);
+}
+
+.branch-track-grey {
     position: absolute;
-    top: calc(var(--label-h) + var(--dot-h) - 4px);
-    z-index: 2;
+    left: calc(100% / 6);
+    right: calc(100% / 6);
+    height: 2px;
+    background: var(--mantine-color-gray-4);
 }
 
-.badge-left {
-    left: calc(100% / 6 - 10px);
-}
-
-.badge-right {
-    right: calc(100% / 6 - 10px);
-}
-
-/* Faint dashed vertical where a connection is being removed. */
-.cut-segment {
+.connector-grey,
+.connector-impacted {
     position: absolute;
     top: calc(var(--label-h) + 12px);
     height: calc(var(--dot-h) + var(--row-gap));
-    border-left: 2px dashed var(--mantine-color-gray-4);
+    width: 2px;
 }
 
-.cut-left {
+.connector-grey {
+    background: var(--mantine-color-gray-4);
+}
+
+.connector-left {
     left: calc(100% / 6 - 1px);
 }
 
-.cut-right {
+.connector-right {
     right: calc(100% / 6 - 1px);
+}
+
+/* Only the impacted connector segment is highlighted. */
+.connector-connect {
+    background: var(--mantine-primary-color-filled);
+}
+
+.connector-disconnect {
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--mantine-color-red-6) 0 4px,
+        transparent 4px 8px
+    );
+}
+
+/* Pure icon marker, no background, white halo so it breaks the line. */
+.badge {
+    position: absolute;
+    top: calc(var(--label-h) + var(--dot-h) - 3px);
+    z-index: 2;
+    line-height: 0;
+    filter: drop-shadow(0 0 2px var(--mantine-color-body)) drop-shadow(0 0 2px var(--mantine-color-body));
+}
+
+.badge-connect {
+    color: var(--mantine-primary-color-filled);
+}
+
+.badge-disconnect {
+    color: var(--mantine-color-red-6);
+}
+
+.badge-left {
+    left: calc(100% / 6 - 9px);
+}
+
+.badge-right {
+    right: calc(100% / 6 - 9px);
 }

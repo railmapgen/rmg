@@ -1,4 +1,4 @@
-import { Paper, Text, ThemeIcon } from '@mantine/core';
+import { Paper, Text } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { MdClose, MdLink } from 'react-icons/md';
 import classes from './branch-preview.module.css';
@@ -24,7 +24,14 @@ export interface BranchPreviewData {
         | { kind: 'single'; lines: string[] }
         | { kind: 'collapsed'; count: number }
         | { kind: 'none' };
-    /** Marker on the connector that is being connected/disconnected. */
+    /** Existing branch end station shown explicitly in the branch row. */
+    branchStartLines?: string[];
+    branchEndLines?: string[];
+    /**
+     * Marker on the connector that is being connected/disconnected. When set,
+     * the branch is existing (grey) and only the impacted connector segment
+     * is highlighted: teal for connect, red for disconnect.
+     */
     badge?: { side: 'left' | 'right'; kind: 'connect' | 'disconnect' };
 }
 
@@ -66,6 +73,8 @@ export default function BranchPreview(props: BranchPreviewProps) {
         branchStartIsTerminus,
         branchEndIsTerminus,
         branchMiddle,
+        branchStartLines,
+        branchEndLines,
         badge,
     } = data;
     const isUpper = mode === 'branch-upper';
@@ -97,25 +106,29 @@ export default function BranchPreview(props: BranchPreviewProps) {
                         isUpper ? classes['path-upper'] : classes['path-lower'],
                         branchStartIsTerminus ? classes['path-no-left'] : '',
                         branchEndIsTerminus ? classes['path-no-right'] : '',
+                        badge ? classes['path-existing'] : '',
                     ].join(' ')}
                 />
-                {/* Faint dashed segment where a connection is being removed. */}
-                {badge?.kind === 'disconnect' && (
-                    <div
-                        className={`${classes['cut-segment']} ${badge.side === 'left' ? classes['cut-left'] : classes['cut-right']}`}
-                    />
-                )}
+                {/* Existing branch: grey, only the impacted connector highlighted. */}
                 {badge && (
-                    <ThemeIcon
-                        size={20}
-                        radius="xl"
-                        color={badge.kind === 'connect' ? undefined : 'red'}
-                        className={`${classes.badge} ${badge.side === 'left' ? classes['badge-left'] : classes['badge-right']}`}
-                        aria-label={badge.kind}
-                        role="img"
-                    >
-                        {badge.kind === 'connect' ? <MdLink size={12} /> : <MdClose size={12} />}
-                    </ThemeIcon>
+                    <>
+                        <div
+                            className={`${classes['branch-track-grey']} ${isUpper ? classes['track-upper-row'] : classes['track-lower-row']}`}
+                        />
+                        <div
+                            className={`${classes['connector-grey']} ${badge.side === 'left' ? classes['connector-right'] : classes['connector-left']}`}
+                        />
+                        <div
+                            className={`${classes['connector-impacted']} ${badge.kind === 'connect' ? classes['connector-connect'] : classes['connector-disconnect']} ${badge.side === 'left' ? classes['connector-left'] : classes['connector-right']}`}
+                        />
+                        <span
+                            className={`${classes.badge} ${badge.kind === 'connect' ? classes['badge-connect'] : classes['badge-disconnect']} ${badge.side === 'left' ? classes['badge-left'] : classes['badge-right']}`}
+                            aria-label={badge.kind}
+                            role="img"
+                        >
+                            {badge.kind === 'connect' ? <MdLink size={18} /> : <MdClose size={18} />}
+                        </span>
+                    </>
                 )}
 
                 <div className={classes.cell} style={{ gridColumn: 1, gridRow: mainRow }}>
@@ -137,11 +150,11 @@ export default function BranchPreview(props: BranchPreviewProps) {
                     <PreviewNodeView lines={toLines} kind="existing" labelPosition={mainLabelPosition} />
                 </div>
 
-                {branchStartIsTerminus && (
+                {(branchStartIsTerminus || branchStartLines) && (
                     <div className={classes.cell} style={{ gridColumn: 1, gridRow: secondRow }}>
                         <PreviewNodeView
-                            lines={[t('AddStationModal.lineStart')]}
-                            kind="terminus"
+                            lines={branchStartLines ?? [t('AddStationModal.lineStart')]}
+                            kind={branchStartLines ? 'existing' : 'terminus'}
                             labelPosition={branchLabelPosition}
                         />
                     </div>
@@ -169,11 +182,11 @@ export default function BranchPreview(props: BranchPreviewProps) {
                         />
                     )}
                 </div>
-                {branchEndIsTerminus && (
+                {(branchEndIsTerminus || branchEndLines) && (
                     <div className={classes.cell} style={{ gridColumn: 3, gridRow: secondRow }}>
                         <PreviewNodeView
-                            lines={[t('AddStationModal.lineEnd')]}
-                            kind="terminus"
+                            lines={branchEndLines ?? [t('AddStationModal.lineEnd')]}
+                            kind={branchEndLines ? 'existing' : 'terminus'}
                             labelPosition={branchLabelPosition}
                         />
                     </div>
