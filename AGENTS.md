@@ -61,6 +61,20 @@ Branch and route helpers traverse outward from `linestart`, but GZMTR's `getXSha
 - For UI tests, prefer `@testing-library/user-event` over `fireEvent`; query and interact through accessible roles and names, and assert user-visible or accessible outcomes.
 - Keep translations consistent across the locale files when adding or changing user-facing text.
 
+## Modal preview diagrams
+
+Several modals preview their result before confirming (add station, new branch/external line, auto numbering). Keep them consistent:
+
+- Reuse the shared node vocabulary in `src/components/modal/preview-node.tsx`: existing station = solid grey node, context = small dimmed grey, new station = outlined pulsing Mantine `Indicator processing` with plus icon, branch terminus = small solid primary-teal node. Labels are two centred truncated lines, Chinese first, English second; use the short `Start`/`End`/`New` labels. Out-of-scope continuation is a dashed segment, never an ellipsis node; many stations collapse to a `×N` node.
+- Preview computation must mirror the underlying action exactly (same branch slice, formula and validation), not an approximation; show a placeholder until inputs are valid.
+- Mantine `Stepper` (button/completed semantics) and `Timeline` (vertical only) are the wrong affordance for read-only previews. `Indicator` is inline by default and offsets nodes from the track line; make it flex with zero line-height and verify centre alignment on the rendered surface.
+- The new branch/external line is primary teal; the existing main line stays grey.
+
+## Style-specific semantics
+
+- SHMetro: a new branch is always upper; an external line is a branch that is always at the bottom. A branch starting at the line start or ending at the line end has its own terminus node plus the new station; between existing stations it bypasses through one new station.
+- Auto numbering is GZMTR-only; its preview uses the HTML `gzmtr-station-code` component from `src/components/common/` as the node, with the track in the line colour.
+
 ## Useful commands
 
 - `npx vitest run src/path/to/file.test.tsx` runs a focused test.
@@ -73,8 +87,11 @@ Run the smallest relevant test or check for a change; use the full build or suit
 
 ## Git naming conventions
 
+- A new task starts with a new issue before branch/code; subtasks may share an issue, and follow-up to a closed issue may reuse its number unless the change is large.
 - Name issue branches `#<issue-number>-<short-kebab-case-description>` (for example, `#833-station-branch-browser`).
 - Start commit subjects with `#<issue-number>` followed by a concise imperative summary (for example, `#833 Improve station and branch browsing`). Add an optional commit body after a blank line and place trailers at the end.
+- Start PR bodies with `Resolve #<issue-number>`; after merge, tick the issue acceptance checklist.
+- Stack review tweaks as new commits; do not amend and force-push a branch under review.
 
 ## Preview deployment
 
