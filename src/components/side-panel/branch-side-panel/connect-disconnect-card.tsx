@@ -2,7 +2,7 @@ import { Button, Card, Group, Modal, Notification, Select, Stack, Switch, Text }
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MdOutlineClose } from 'react-icons/md';
+import { MdLink, MdLinkOff, MdOutlineClose } from 'react-icons/md';
 import { BranchStyle, Direction, Events, RmgStyle } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { updateStationBranchType } from '../../../redux/param/action';
@@ -184,6 +184,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                     variant="default"
                     fullWidth
                     mt="xs"
+                    leftSection={<MdLink />}
                     onClick={() => {
                         setSelection('');
                         setError(undefined);
@@ -197,6 +198,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                     variant="default"
                     fullWidth
                     mt="xs"
+                    leftSection={<MdLinkOff />}
                     onClick={() => {
                         setError(undefined);
                         setIsModalOpen(true);
