@@ -34,6 +34,8 @@
     margin-top: var(--mantine-spacing-xs);
     max-height: 120px;
     overflow-y: auto;
+    /* Never shrink behind the sections below when they grow taller. */
+    flex-shrink: 0;
 }
 
 .station-tab-body {
