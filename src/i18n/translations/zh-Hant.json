@@ -189,6 +189,9 @@
         "desc": "降序",
         "previewPlaceholder": "輸入起始編號同位數以預覽"
     },
+    "ConnectDisconnectCard": {
+        "previewPlaceholder": "選擇目標車站以預覽連接"
+    },
     "Airport": "機場",
     "All projects": "所有項目",
     "Anticlockwise": "反時針",

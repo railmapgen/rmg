@@ -1,4 +1,5 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import { BranchStyle, Direction, type StationDict } from '../../../constants/constants';
 import rootReducer from '../../../redux';
 import { getBranches } from '../../../redux/helper/graph-theory-util';
@@ -69,6 +70,7 @@ const branches = getBranches(mockStationList);
 const realStore = rootReducer.getState();
 
 describe('ConnectDisconnectCard', () => {
+    const user = userEvent.setup();
     describe('ConnectDisconnectCard - branch type 1', () => {
         const mockStore = createTestStore({
             app: {
@@ -90,6 +92,21 @@ describe('ConnectDisconnectCard', () => {
 
             expect(screen.getByRole('button', { name: 'Connect to main line' })).toBeInTheDocument();
             expect(screen.queryByRole('button', { name: 'Disconnect from main line' })).not.toBeInTheDocument();
+        });
+
+        it('Can preview connection with link marker after selecting target', async () => {
+            render(<ConnectDisconnectCard direction={Direction.right} />, { store: mockStore });
+
+            await user.click(screen.getByRole('button', { name: 'Connect to main line' }));
+            const preview = screen.getByRole('group', { name: 'Preview' });
+            expect(within(preview).getByText('Select a target station to preview the connection')).toBeInTheDocument();
+
+            await user.click(screen.getByRole('combobox', { name: 'Target station' }));
+            await user.click(await screen.findByText('Station 5/Station 5'));
+
+            expect(within(preview).getByRole('img', { name: 'connect' })).toBeInTheDocument();
+            expect(within(preview).getAllByText('Station 6')).not.toHaveLength(0);
+            expect(within(preview).queryByText('End')).toBeNull();
         });
 
         it('Can show disabled disconnect button is station is on main line', () => {
@@ -128,6 +145,16 @@ describe('ConnectDisconnectCard', () => {
 
             expect(screen.getByRole('button', { name: 'Disconnect from main line' })).toBeInTheDocument();
             expect(screen.getByRole('button', { name: 'Disconnect from main line' })).toBeDisabled();
+            expect(screen.queryByRole('group', { name: 'Preview' })).not.toBeInTheDocument();
+        });
+
+        it('Can preview disconnection with cross marker and terminus', () => {
+            render(<ConnectDisconnectCard direction={Direction.left} />, { store: mockStore });
+
+            const preview = screen.getByRole('group', { name: 'Preview' });
+            expect(within(preview).getByRole('img', { name: 'disconnect' })).toBeInTheDocument();
+            expect(within(preview).getByText('Start')).toBeInTheDocument();
+            expect(within(preview).getAllByText('Station 3')).not.toHaveLength(0);
         });
     });
 });

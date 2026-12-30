@@ -189,6 +189,9 @@
         "desc": "Décroissant",
         "previewPlaceholder": "Saisissez un indice de départ et un nombre de chiffres pour prévisualiser"
     },
+    "ConnectDisconnectCard": {
+        "previewPlaceholder": "Sélectionnez une station cible pour prévisualiser la connexion"
+    },
     "Airport": "Aéroport",
     "All projects": "Tous les projets",
     "Anticlockwise": "Sens antihoraire",

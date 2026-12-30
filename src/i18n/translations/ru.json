@@ -189,6 +189,9 @@
         "desc": "По убыванию",
         "previewPlaceholder": "Введите начальный номер и количество цифр для предпросмотра"
     },
+    "ConnectDisconnectCard": {
+        "previewPlaceholder": "Выберите целевую станцию для предпросмотра подключения"
+    },
     "Airport": "Аэропорт",
     "All projects": "Все проекты",
     "Anticlockwise": "Против часовой стрелки",
