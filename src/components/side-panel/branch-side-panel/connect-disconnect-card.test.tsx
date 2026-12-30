@@ -148,6 +148,15 @@ describe('ConnectDisconnectCard', () => {
             expect(screen.queryByRole('group', { name: 'Preview' })).not.toBeInTheDocument();
         });
 
+        it('Can toggle through style of this branch end', async () => {
+            render(<ConnectDisconnectCard direction={Direction.left} />, { store: mockStore });
+
+            const throughSwitch = screen.getByRole('switch', { name: 'Through service' });
+            expect(throughSwitch).toBeChecked();
+            await user.click(throughSwitch);
+            expect(mockStore.getState().param.stn_list.stn1.branch?.right?.[0]).toBe(BranchStyle.nonThrough);
+        });
+
         it('Can preview disconnection with cross marker and explicit branch end', () => {
             render(<ConnectDisconnectCard direction={Direction.left} />, { store: mockStore });
 

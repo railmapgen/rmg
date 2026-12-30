@@ -107,7 +107,10 @@
             "autoNum": "駅の自動採番",
             "reverse": "路線全体を反転",
             "flip": "路線全体を左右反転",
-            "swap": "支線を交換"
+            "swap": "支線を交換",
+            "position": "位置",
+            "upper": "上",
+            "lower": "下"
         }
     },
     "StationSidePanel": {
@@ -129,12 +132,6 @@
             "copy": "乗換を複写",
             "remove": "乗換を削除",
             "guangdongIntercity": "広東城際"
-        },
-        "branch": {
-            "firstStation": "最初の駅",
-            "position": "位置",
-            "upper": "上",
-            "lower": "下"
         },
         "more": {
             "title": "詳細設定",

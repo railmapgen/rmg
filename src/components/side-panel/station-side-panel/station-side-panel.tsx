@@ -12,7 +12,6 @@ import GzmtrStationCode from '../../common/gzmtr-station-code';
 import RMLineBadge from '../../common/rm-line-badge';
 import AddStationModal from '../../modal/add-station-modal';
 import classes from '../side-panel.module.css';
-import BranchSection from './branch-section';
 import InfoSection from './info-section';
 import InterchangeSection from './interchange-section';
 import MoreSection from './more-section';
@@ -195,10 +194,6 @@ export default function StationSidePanel() {
                         <Divider />
 
                         <InterchangeSection />
-
-                        <Divider />
-
-                        <BranchSection />
 
                         <Divider />
 

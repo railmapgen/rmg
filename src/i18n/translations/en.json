@@ -107,7 +107,10 @@
             "autoNum": "Auto numbering stations",
             "reverse": "Rotate entire line",
             "flip": "Flip entire line",
-            "swap": "Swap branch"
+            "swap": "Swap branch",
+            "position": "Position",
+            "upper": "Upper",
+            "lower": "Lower"
         }
     },
     "StationSidePanel": {
@@ -129,12 +132,6 @@
             "copy": "Copy interchange",
             "remove": "Delete interchange",
             "guangdongIntercity": "Guangdong Intercity"
-        },
-        "branch": {
-            "firstStation": "First station",
-            "position": "Position",
-            "upper": "Upper",
-            "lower": "Lower"
         },
         "more": {
             "title": "More settings",

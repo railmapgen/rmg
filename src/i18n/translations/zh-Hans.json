@@ -107,7 +107,10 @@
             "autoNum": "车站自动编号",
             "reverse": "旋转整条线路",
             "flip": "翻转整条线路",
-            "swap": "交换支线"
+            "swap": "交换支线",
+            "position": "位置",
+            "upper": "上方",
+            "lower": "下方"
         }
     },
     "StationSidePanel": {
@@ -129,12 +132,6 @@
             "copy": "复制换乘",
             "remove": "删除换乘",
             "guangdongIntercity": "广东城际"
-        },
-        "branch": {
-            "firstStation": "首站",
-            "position": "位置",
-            "upper": "上方",
-            "lower": "下方"
         },
         "more": {
             "title": "更多设置",

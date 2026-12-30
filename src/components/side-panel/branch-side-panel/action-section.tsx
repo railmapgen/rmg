@@ -1,12 +1,12 @@
 import { Button, Group, Title } from '@mantine/core';
-import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdCached, MdFilter1, MdRotateLeft, MdRotateRight, MdSwapHoriz } from 'react-icons/md';
 import { Direction, Events, RmgStyle } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
-import { reverseStations, rotateStations } from '../../../redux/param/action';
+import { flipStationBranchPosition, reverseStations, rotateStations } from '../../../redux/param/action';
 import { isColineBranch } from '../../../redux/param/coline-action';
 import { swapBranch } from '../../../redux/param/swap-branch';
 import AutoNumModal from '../../modal/auto-num-modal';
@@ -26,6 +26,9 @@ export default function ActionSection() {
         dispatch(reverseStations(style === RmgStyle.SHMetro));
         rmgRuntime.event(Events.REVERSE_STATIONS, { style });
     };
+
+    const branch = branches[selectedBranch] ?? [];
+    const isBranchUpper = branch.length > 1 && stn_list[branch[0]]?.children.indexOf(branch[1]) === 0;
 
     const isColine =
         selectedBranch !== 0 && style === RmgStyle.SHMetro && isColineBranch(branches[selectedBranch], stn_list);
@@ -50,6 +53,19 @@ export default function ActionSection() {
                         </Title>
                         <ConnectDisconnectCard direction={Direction.right} />
                     </>
+                )}
+
+                {selectedBranch !== 0 && style !== RmgStyle.SHMetro && (
+                    <RMLabelledSegmentedControl
+                        size="xs"
+                        label={t('BranchSidePanel.action.position')}
+                        value={isBranchUpper ? 'upper' : 'lower'}
+                        data={[
+                            { value: 'upper', label: t('BranchSidePanel.action.upper') },
+                            { value: 'lower', label: t('BranchSidePanel.action.lower') },
+                        ]}
+                        onChange={() => dispatch(flipStationBranchPosition(branch[0], Direction.right))}
+                    />
                 )}
 
                 {style === RmgStyle.GZMTR && (
