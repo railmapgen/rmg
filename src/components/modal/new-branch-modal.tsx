@@ -7,6 +7,8 @@ import { Events, RmgStyle } from '../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { addStation, getNewBranchAllowedEnds, verifyNewBranchEnds } from '../../redux/param/add-station-action';
 import classes from './common-modal.module.css';
+import NewBranchPreview, { type NewBranchPreviewData } from './new-branch-preview';
+import { stationPreviewLines } from './preview-node';
 
 interface NewBranchModalProps {
     isOpen: boolean;
@@ -27,6 +29,7 @@ export default function NewBranchModal(props: NewBranchModalProps) {
     const [toError, setToError] = useState('');
 
     const { style, stn_list: stationList } = useRootSelector(state => state.param);
+    const branches = useRootSelector(state => state.helper.branches);
 
     useEffect(() => {
         // reset whenever modal is closed
@@ -44,9 +47,9 @@ export default function NewBranchModal(props: NewBranchModalProps) {
                 value: id,
                 label:
                     id === 'linestart'
-                        ? `(${t('LEFT END')})`
+                        ? t('AddStationModal.lineStart')
                         : id === 'lineend'
-                          ? `(${t('RIGHT END')})`
+                          ? t('AddStationModal.lineEnd')
                           : `${stationList[id]?.localisedName.zh}/${stationList[id]?.localisedName.en}`,
             })),
         ];
@@ -79,6 +82,33 @@ export default function NewBranchModal(props: NewBranchModalProps) {
             setFromError(dispatch(verifyNewBranchEnds(from, value)));
         }
     };
+
+    const mainLine = branches[0] ?? [];
+    const fromIndex = mainLine.indexOf(from);
+    const toIndex = mainLine.indexOf(to);
+    const isPreviewValid = Boolean(from && to && dispatch(verifyNewBranchEnds(from, to)) === '');
+    const intermediate = isPreviewValid ? mainLine.slice(fromIndex + 1, toIndex) : [];
+    const previewData: NewBranchPreviewData | null = isPreviewValid
+        ? {
+              // External line is a branch that is always at the bottom.
+              mode:
+                  where === 'ext' || (style !== RmgStyle.SHMetro && position === 'lower')
+                      ? 'branch-lower'
+                      : 'branch-upper',
+              fromLines: stationPreviewLines(t, stationList, from),
+              toLines: stationPreviewLines(t, stationList, to),
+              middle:
+                  intermediate.length === 0
+                      ? { kind: 'adjacent' }
+                      : intermediate.length === 1
+                        ? { kind: 'single', lines: stationPreviewLines(t, stationList, intermediate[0]) }
+                        : { kind: 'collapsed', count: intermediate.length },
+              dashedBefore: fromIndex > 0,
+              dashedAfter: toIndex < mainLine.length - 1,
+              branchStartIsNew: from === 'linestart',
+              branchEndIsNew: to === 'lineend',
+          }
+        : null;
 
     const handleSubmit = () => {
         let result: false | string;
@@ -142,6 +172,8 @@ export default function NewBranchModal(props: NewBranchModalProps) {
                         />
                     )}
                 </Group>
+
+                <NewBranchPreview data={previewData} />
 
                 <Group className={classes.footer}>
                     <Button

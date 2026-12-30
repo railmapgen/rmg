@@ -176,7 +176,8 @@
         "to": "和",
         "position": "位置",
         "upper": "上方",
-        "lower": "下方"
+        "lower": "下方",
+        "previewPlaceholder": "选择两端以预览新支线"
     },
     "AutoNumModal": {
         "title": "车站自动编号",

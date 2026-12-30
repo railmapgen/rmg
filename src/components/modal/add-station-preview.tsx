@@ -1,13 +1,13 @@
-import { Badge, Group, Indicator, Paper, Stack, Text, ThemeIcon } from '@mantine/core';
+import { Badge, Group, Paper, Stack, Text } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
-import { MdOutlineAdd } from 'react-icons/md';
 import classes from './add-station-preview.module.css';
+import { type PreviewNodeKind, PreviewNodeView } from './preview-node';
 
 export interface PreviewNode {
     key: string;
     /** Label lines, e.g. Chinese name then English name for existing stations. */
     lines: string[];
-    kind: 'context' | 'existing' | 'new';
+    kind: PreviewNodeKind;
     /** Line continues beyond this node towards the start: dashed outer segment. */
     dashedBefore?: boolean;
     /** Line continues beyond this node towards the end: dashed outer segment. */
@@ -22,11 +22,9 @@ interface AddStationPreviewProps {
 }
 
 /**
- * Preview of an insertion as a simple chain diagram: existing stations are
- * solid ThemeIcon nodes, new stations are outlined nodes with a pulsing
- * Mantine Indicator (`processing`, which respects reduced-motion settings).
- * Stepper/Timeline were considered but not used: Stepper steps are buttons
- * with completed/active semantics, and Timeline is vertical only.
+ * Preview of an insertion as a simple chain diagram. Stepper/Timeline were
+ * considered but not used: Stepper steps are buttons with completed/active
+ * semantics, and Timeline is vertical only.
  */
 export default function AddStationPreview(props: AddStationPreviewProps) {
     const { nodes, newCount } = props;
@@ -60,46 +58,7 @@ export default function AddStationPreview(props: AddStationPreviewProps) {
                         gap={4}
                         align="center"
                     >
-                        <div className={classes['dot-row']}>
-                            {node.kind === 'new' ? (
-                                <Indicator processing size={8} offset={2} aria-hidden className={classes.indicator}>
-                                    <ThemeIcon
-                                        size={26}
-                                        radius="xl"
-                                        variant="outline"
-                                        className={classes['new-dot']}
-                                        aria-hidden
-                                    >
-                                        <MdOutlineAdd size={16} />
-                                    </ThemeIcon>
-                                </Indicator>
-                            ) : (
-                                <ThemeIcon
-                                    size={node.kind === 'existing' ? 20 : 14}
-                                    radius="xl"
-                                    color="gray"
-                                    variant="filled"
-                                    className={node.kind === 'context' ? classes['context-dot'] : undefined}
-                                    aria-hidden
-                                />
-                            )}
-                        </div>
-                        <Stack gap={0} align="center" className={classes.labels}>
-                            {node.lines.map((line, index) => (
-                                <Text
-                                    key={index}
-                                    size="xs"
-                                    lh={1.3}
-                                    ta="center"
-                                    truncate
-                                    className={classes.label}
-                                    c={node.kind === 'context' ? 'dimmed' : undefined}
-                                    fw={node.kind === 'new' ? 600 : undefined}
-                                >
-                                    {line}
-                                </Text>
-                            ))}
-                        </Stack>
+                        <PreviewNodeView lines={node.lines} kind={node.kind} />
                         {node.kind === 'new' && isCollapsed && node.key === lastNewKey && (
                             <Badge size="xs" variant="light">
                                 {`×${newCount}`}

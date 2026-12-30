@@ -176,7 +176,8 @@
         "to": "y",
         "position": "Posición",
         "upper": "Superior",
-        "lower": "Inferior"
+        "lower": "Inferior",
+        "previewPlaceholder": "Selecciona ambos extremos para ver la vista previa"
     },
     "AutoNumModal": {
         "title": "Numeración automática de estaciones",
