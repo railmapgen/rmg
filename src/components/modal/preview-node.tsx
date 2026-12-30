@@ -38,17 +38,14 @@ export function PreviewNodeView(props: PreviewNodeViewProps) {
                     radius="xl"
                     color={kind === 'terminus' ? undefined : 'gray'}
                     variant="filled"
-                    style={
-                        colour
-                            ? { backgroundColor: colour }
-                            : kind === 'existing' || kind === 'context'
-                              ? {
-                                    backgroundColor:
-                                        'light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-3))',
-                                }
+                    style={colour ? { backgroundColor: colour } : undefined}
+                    className={
+                        kind === 'context'
+                            ? `${classes['grey-dot']} ${classes['context-dot']}`
+                            : kind === 'existing' && !colour
+                              ? classes['grey-dot']
                               : undefined
                     }
-                    className={kind === 'context' ? classes['context-dot'] : undefined}
                     aria-hidden
                 />
             )}
