@@ -15,6 +15,7 @@ import {
 } from '../../../redux/param/connect-disconnect-branch';
 import GzmtrStationCode from '../../common/gzmtr-station-code';
 import BranchPreview, { type BranchPreviewData } from '../../modal/branch-preview';
+import modalClasses from '../../modal/common-modal.module.css';
 import { stationPreviewLines } from '../../modal/preview-node';
 import classes from './connect-disconnect-card.module.css';
 
@@ -158,28 +159,6 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                 {style === RmgStyle.GZMTR && branchEndInfo.num && (
                     <GzmtrStationCode lineNumber={lineNumber} stationNumber={branchEndInfo.num} lineColour={theme[2]} />
                 )}
-
-                {isConnectable ? (
-                    <Button
-                        onClick={() => {
-                            setSelection('');
-                            setError(undefined);
-                            setIsModalOpen(true);
-                        }}
-                    >
-                        {t('Connect to main line')}
-                    </Button>
-                ) : (
-                    <Button
-                        onClick={() => {
-                            setError(undefined);
-                            setIsModalOpen(true);
-                        }}
-                        disabled={!isDisconnectable}
-                    >
-                        {t('Disconnect from main line')}
-                    </Button>
-                )}
             </Group>
 
             {branchInfo && (
@@ -198,6 +177,34 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                         )
                     }
                 />
+            )}
+
+            {isConnectable ? (
+                <Button
+                    variant="default"
+                    fullWidth
+                    mt="xs"
+                    onClick={() => {
+                        setSelection('');
+                        setError(undefined);
+                        setIsModalOpen(true);
+                    }}
+                >
+                    {t('Connect to main line')}
+                </Button>
+            ) : (
+                <Button
+                    variant="default"
+                    fullWidth
+                    mt="xs"
+                    onClick={() => {
+                        setError(undefined);
+                        setIsModalOpen(true);
+                    }}
+                    disabled={!isDisconnectable}
+                >
+                    {t('Disconnect from main line')}
+                </Button>
             )}
 
             <Modal
@@ -223,7 +230,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
 
                     <BranchPreview data={previewData} placeholder={t('ConnectDisconnectCard.previewPlaceholder')} />
 
-                    <Group justify="flex-end">
+                    <Group className={modalClasses.footer}>
                         <Button variant="default" onClick={() => setIsModalOpen(false)}>
                             {t('Cancel')}
                         </Button>

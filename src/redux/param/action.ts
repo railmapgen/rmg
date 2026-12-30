@@ -392,89 +392,6 @@ export const updateStationBranchType = (stationId: string, direction: Direction,
     };
 };
 
-// TODO: replace with branch swapping in future change
-export const updateStationBranchFirstStation = (stationId: string, direction: Direction, firstId: string) => {
-    // update both end of the branch
-    return (dispatch: RootDispatch, getState: () => RootState) => {
-        const branches = getState().helper.branches;
-
-        const arg = { stnId: stationId, direction, first: firstId };
-
-        if (direction === Direction.left) {
-            const branchStartId = branches.slice(1).find(branch => branch.slice(-1)[0] === stationId)?.[0];
-            if (branchStartId) {
-                const branchStartFirstId = branches[0][branches[0].indexOf(branchStartId) + 1];
-                dispatch(
-                    updateStationBranchFirstStationLegacy([
-                        arg,
-                        {
-                            stnId: branchStartId,
-                            direction: Direction.right,
-                            first: branchStartFirstId,
-                        },
-                    ])
-                );
-            }
-        } else {
-            const branchEndId = branches
-                .slice(1)
-                .find(branch => branch[0] === stationId)
-                ?.slice(-1)?.[0];
-            if (branchEndId) {
-                const branchEndFirstId = branches[0][branches[0].indexOf(branchEndId) - 1];
-                dispatch(
-                    updateStationBranchFirstStationLegacy([
-                        arg,
-                        {
-                            stnId: branchEndId,
-                            direction: Direction.left,
-                            first: branchEndFirstId,
-                        },
-                    ])
-                );
-            }
-        }
-    };
-};
-
-export type UpdateStationBranchFirstStationLegacyArgType = { stnId: string; direction: Direction; first: string };
-
-/**
- * @deprecated For V3 legacy support
- */
-export const updateStationBranchFirstStationLegacy = (
-    branches: [UpdateStationBranchFirstStationLegacyArgType, UpdateStationBranchFirstStationLegacyArgType]
-) => {
-    return (dispatch: RootDispatch, getState: () => RootState) => {
-        const { stn_list } = getState().param;
-        dispatch(
-            setStationsBulk({
-                ...stn_list,
-                [branches[0].stnId]: {
-                    ...stn_list[branches[0].stnId],
-                    branch: {
-                        ...stn_list[branches[0].stnId].branch,
-                        [branches[0].direction]: stn_list[branches[0].stnId].branch?.[branches[0].direction]?.with(
-                            1,
-                            branches[0].first
-                        ),
-                    },
-                },
-                [branches[1].stnId]: {
-                    ...stn_list[branches[1].stnId],
-                    branch: {
-                        ...stn_list[branches[1].stnId].branch,
-                        [branches[1].direction]: stn_list[branches[1].stnId].branch?.[branches[1].direction]?.with(
-                            1,
-                            branches[1].first
-                        ),
-                    },
-                },
-            })
-        );
-    };
-};
-
 export const flipStationBranchPosition = (stationId: string, direction: Direction) => {
     // flip both end of the branch
     return (dispatch: RootDispatch, getState: () => RootState) => {
@@ -496,7 +413,7 @@ export const flipStationBranchPosition = (stationId: string, direction: Directio
 /**
  * @deprecated For V3 legacy support
  */
-export const flipStationBranchPositionLegacy = (left: string, right: string) => {
+const flipStationBranchPositionLegacy = (left: string, right: string) => {
     return (dispatch: RootDispatch, getState: () => RootState) => {
         const { stn_list } = getState().param;
         dispatch(
