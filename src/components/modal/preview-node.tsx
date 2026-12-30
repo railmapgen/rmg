@@ -34,7 +34,7 @@ export function PreviewNodeView(props: PreviewNodeViewProps) {
                 <ThemeIcon
                     size={kind === 'existing' ? 20 : 14}
                     radius="xl"
-                    color={kind === 'terminus' ? 'green' : 'gray'}
+                    color={kind === 'terminus' ? undefined : 'gray'}
                     variant="filled"
                     className={kind === 'context' ? classes['context-dot'] : undefined}
                     aria-hidden
