@@ -186,7 +186,8 @@
         "maxLength": "编号位数",
         "sort": "排序方式",
         "asc": "升序",
-        "desc": "降序"
+        "desc": "降序",
+        "previewPlaceholder": "输入起始编号和位数以预览"
     },
     "Airport": "机场",
     "All projects": "所有项目",

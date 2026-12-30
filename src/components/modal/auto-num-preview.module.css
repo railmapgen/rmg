@@ -1,0 +1,46 @@
+.chain {
+    position: relative;
+    display: flex;
+}
+
+/* Track line in the line colour, behind the station code pills (24px tall). */
+.track {
+    position: absolute;
+    top: 11px;
+    height: 2px;
+    background: var(--auto-num-track-color);
+}
+
+.track-dashed {
+    background: repeating-linear-gradient(
+        to right,
+        var(--auto-num-track-color) 0 4px,
+        transparent 4px 8px
+    );
+}
+
+.cell {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.station {
+    min-width: 0;
+}
+
+/* Align the collapsed dot centre with the station code pill centre. */
+.collapsed {
+    margin-top: -1px;
+}
+
+/* Reserve two label lines so single-line labels align with two-line ones. */
+.labels {
+    min-height: calc(2 * 1.3 * var(--mantine-font-size-xs));
+    max-width: 100%;
+}
+
+.label {
+    max-width: 100%;
+}

@@ -186,7 +186,8 @@
         "maxLength": "編碼位數",
         "sort": "排序方式",
         "asc": "升序",
-        "desc": "降序"
+        "desc": "降序",
+        "previewPlaceholder": "輸入起始編號同位數以預覽"
     },
     "Airport": "機場",
     "All projects": "所有項目",

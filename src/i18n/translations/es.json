@@ -186,7 +186,8 @@
         "maxLength": "Número de dígitos",
         "sort": "Ordenación",
         "asc": "Ascendente",
-        "desc": "Descendente"
+        "desc": "Descendente",
+        "previewPlaceholder": "Introduce un índice inicial y número de dígitos para ver la vista previa"
     },
     "Airport": "Aeropuerto",
     "All projects": "Todos los proyectos",

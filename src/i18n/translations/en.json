@@ -186,7 +186,8 @@
         "maxLength": "Number of digits",
         "sort": "Sorting",
         "asc": "Ascending",
-        "desc": "Descending"
+        "desc": "Descending",
+        "previewPlaceholder": "Enter a starting index and number of digits to preview"
     },
     "CanvasType": {
         "all": "All",
