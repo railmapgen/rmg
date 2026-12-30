@@ -100,13 +100,11 @@ describe('AddStationModal', () => {
 
             // 5 edges in main line (incl. line start/end) + please select
             expect(within(rangeSelect).getAllByRole('option')).toHaveLength(6);
+            expect(within(rangeSelect).getByRole('option', { name: 'Start - 車站1/Station 1' })).toBeInTheDocument();
             expect(
-                within(rangeSelect).getByRole('option', { name: 'Line start → 車站1/Station 1' })
+                within(rangeSelect).getByRole('option', { name: '車站2/Station 2 - 車站3/Station 3' })
             ).toBeInTheDocument();
-            expect(
-                within(rangeSelect).getByRole('option', { name: '車站2/Station 2 → 車站3/Station 3' })
-            ).toBeInTheDocument();
-            expect(within(rangeSelect).getByRole('option', { name: '車站4/Station 4 → Line end' })).toBeInTheDocument();
+            expect(within(rangeSelect).getByRole('option', { name: '車站4/Station 4 - End' })).toBeInTheDocument();
             expect(within(rangeSelect).queryByRole('option', { name: /車站5\/Station 5/ })).not.toBeInTheDocument();
         });
 
@@ -281,11 +279,21 @@ describe('AddStationModal', () => {
             await user.type(countInput, '3');
             await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
 
-            // context (stn1, stn4), edge endpoints (stn2, stn3) and 3 new stations
-            for (const label of ['車站1/Station 1', '車站2/Station 2', '車站3/Station 3', '車站4/Station 4']) {
+            // context (stn1, stn4), edge endpoints (stn2, stn3) and 3 new stations;
+            // existing names are shown on two lines, Chinese then English
+            for (const label of [
+                '車站1',
+                'Station 1',
+                '車站2',
+                'Station 2',
+                '車站3',
+                'Station 3',
+                '車站4',
+                'Station 4',
+            ]) {
                 expect(within(preview).getByText(label)).toBeInTheDocument();
             }
-            expect(within(preview).getAllByText('New station')).toHaveLength(3);
+            expect(within(preview).getAllByText('New')).toHaveLength(3);
             expect(within(preview).queryByText(/×/)).not.toBeInTheDocument();
         });
 
@@ -308,7 +316,7 @@ describe('AddStationModal', () => {
             await user.selectOptions(screen.getByRole('combobox', { name: 'Between' }), 'stn2|stn3');
 
             const preview = screen.getByRole('group', { name: 'Preview' });
-            expect(within(preview).getAllByText('New station')).toHaveLength(3);
+            expect(within(preview).getAllByText('New')).toHaveLength(3);
             expect(within(preview).getByText('×10')).toBeInTheDocument();
         });
     });

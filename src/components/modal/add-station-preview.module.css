@@ -18,27 +18,48 @@
     border-top: 2px solid var(--mantine-color-gray-4);
 }
 
-.ellipsis {
-    flex: 0 0 20px;
-    min-width: 0;
-    position: relative;
-}
-
-.ellipsis::before {
-    content: '';
-    position: absolute;
-    top: 13px;
-    left: 0;
-    right: 0;
-    border-top: 2px dashed var(--mantine-color-gray-4);
-}
-
 .node:first-child::before {
     left: 50%;
 }
 
 .node:last-child::before {
     right: 50%;
+}
+
+/*
+ * Out-of-scope continuation: the outer half of a context node's segment is
+ * dashed, showing the line carries on beyond the preview.
+ */
+.node.dashed-before::before {
+    left: 0;
+    border-top: none;
+    height: 2px;
+    background-image:
+        repeating-linear-gradient(to right, var(--mantine-color-gray-4) 0 4px, transparent 4px 8px),
+        linear-gradient(var(--mantine-color-gray-4), var(--mantine-color-gray-4));
+    background-size:
+        50% 100%,
+        50% 100%;
+    background-position:
+        left,
+        right;
+    background-repeat: no-repeat;
+}
+
+.node.dashed-after::before {
+    right: 0;
+    border-top: none;
+    height: 2px;
+    background-image:
+        linear-gradient(var(--mantine-color-gray-4), var(--mantine-color-gray-4)),
+        repeating-linear-gradient(to right, var(--mantine-color-gray-4) 0 4px, transparent 4px 8px);
+    background-size:
+        50% 100%,
+        50% 100%;
+    background-position:
+        left,
+        right;
+    background-repeat: no-repeat;
 }
 
 .dot-row {
@@ -56,6 +77,12 @@
 
 .context-dot {
     opacity: 0.45;
+}
+
+/* Reserve two label lines so single-line labels align with two-line ones. */
+.labels {
+    min-height: calc(2 * 1.3 * var(--mantine-font-size-xs));
+    max-width: 100%;
 }
 
 .label {

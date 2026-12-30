@@ -60,13 +60,21 @@ export default function AddStationModal(props: AddStationModalProps) {
         return name ? `${name.zh}/${name.en}` : id;
     };
 
+    /** Preview label lines: Chinese first, English second. */
+    const stationLines = (id: string): string[] => {
+        if (id === 'linestart') return [t('AddStationModal.lineStart')];
+        if (id === 'lineend') return [t('AddStationModal.lineEnd')];
+        const name = stationList[id]?.localisedName;
+        return name ? [name.zh, name.en].filter((line): line is string => !!line) : [id];
+    };
+
     const rangeOptions = [
         { value: '', label: t('AddStationModal.pleaseSelect'), disabled: true },
         ...branch.slice(0, -1).map((from, index) => {
             const to = branch[index + 1];
             return {
                 value: `${from}|${to}`,
-                label: `${stationLabel(from)} → ${stationLabel(to)}`,
+                label: `${stationLabel(from)} - ${stationLabel(to)}`,
             };
         }),
     ];
@@ -80,34 +88,32 @@ export default function AddStationModal(props: AddStationModalProps) {
 
     const previewNodes: PreviewNode[] | null = isRangeValid
         ? [
-              ...(fromIndex > 1 ? [{ key: 'ellipsis-before', label: '', kind: 'ellipsis' as const }] : []),
               ...(fromIndex > 0
                   ? [
                         {
                             key: `context-${branch[fromIndex - 1]}`,
-                            label: stationLabel(branch[fromIndex - 1]),
+                            lines: stationLines(branch[fromIndex - 1]),
                             kind: 'context' as const,
+                            dashedBefore: fromIndex > 1,
                         },
                     ]
                   : []),
-              { key: `existing-${from}`, label: stationLabel(from), kind: 'existing' as const },
+              { key: `existing-${from}`, lines: stationLines(from), kind: 'existing' as const },
               ...Array.from({ length: isCountValid ? Math.min(stationCount, MAX_PREVIEW_NEW_NODES) : 0 }, (_, i) => ({
                   key: `new-${i}`,
-                  label: t('AddStationModal.newStation'),
+                  lines: [t('AddStationModal.newStation')],
                   kind: 'new' as const,
               })),
-              { key: `existing-${to}`, label: stationLabel(to), kind: 'existing' as const },
+              { key: `existing-${to}`, lines: stationLines(to), kind: 'existing' as const },
               ...(fromIndex + 2 < branch.length
                   ? [
                         {
                             key: `context-${branch[fromIndex + 2]}`,
-                            label: stationLabel(branch[fromIndex + 2]),
+                            lines: stationLines(branch[fromIndex + 2]),
                             kind: 'context' as const,
+                            dashedAfter: fromIndex + 3 < branch.length,
                         },
                     ]
-                  : []),
-              ...(fromIndex + 3 < branch.length
-                  ? [{ key: 'ellipsis-after', label: '', kind: 'ellipsis' as const }]
                   : []),
           ]
         : null;
