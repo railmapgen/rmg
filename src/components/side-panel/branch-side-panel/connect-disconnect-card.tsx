@@ -157,7 +157,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                     {`${branchEndInfo.localisedName.zh}/${branchEndInfo.localisedName.en}`}
                 </Text>
                 {style === RmgStyle.GZMTR && branchEndInfo.num && (
-                    <div style={{ marginLeft: 'auto' }}>
+                    <div style={{ marginLeft: 'auto', flex: 'none' }}>
                         <GzmtrStationCode
                             lineNumber={lineNumber}
                             stationNumber={branchEndInfo.num}
