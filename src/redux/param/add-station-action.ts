@@ -120,37 +120,28 @@ export const addStation = (where: `${number}` | 'new', from: string, to: string,
 };
 
 /**
- * Add `count` new stations to an existing main line or branch, as one chain
- * before or after the pivot station, in a single bulk topology update.
+ * Add `count` new stations between two consecutive stations of an existing
+ * main line or branch, as one chain in a single bulk topology update.
  * Returns the new station IDs in line order, or `false` (leaving the
- * station list unchanged) when the count, branch or pivot is no longer
- * valid, or the adjacent endpoints no longer form a reciprocal edge.
+ * station list unchanged) when the count is invalid, `from`/`to` are no
+ * longer consecutive stations of the selected branch, or they no longer
+ * form a reciprocal edge.
  */
-export const addStationsToExistingBranch = (
-    where: number,
-    preposition: 'before' | 'after',
-    pivot: string,
-    count: number
-) => {
+export const addStationsBetween = (where: number, from: string, to: string, count: number) => {
     return (dispatch: RootDispatch, getState: () => RootState): false | string[] => {
         if (!Number.isInteger(count) || count < 1 || count > MAX_STATIONS_TO_ADD) {
             return false;
         }
 
-        const branches = getState().helper.branches;
-        const branch = branches[where];
-
-        if (!branch || branch.length < 3) {
+        const branch = getState().helper.branches[where];
+        if (!branch || branch.length < 2) {
             return false;
         }
 
-        const pivotIndex = branch.indexOf(pivot);
-        if (pivotIndex <= 0 || pivotIndex >= branch.length - 1) {
+        const fromIndex = branch.indexOf(from);
+        if (fromIndex < 0 || branch[fromIndex + 1] !== to) {
             return false;
         }
-
-        const from = preposition === 'before' ? branch[pivotIndex - 1] : pivot;
-        const to = preposition === 'before' ? pivot : branch[pivotIndex + 1];
 
         const stationList = getState().param.stn_list;
         if (
@@ -174,6 +165,35 @@ export const addStationsToExistingBranch = (
 
         dispatch(setStationsBulk(spliceStationsBetween(stationList, from, to, newIds)));
         return newIds;
+    };
+};
+
+/**
+ * Add `count` new stations to an existing main line or branch, as one chain
+ * before or after the pivot station. Kept for callers that still think in
+ * pivot terms; the modal selects an edge directly via `addStationsBetween`.
+ */
+export const addStationsToExistingBranch = (
+    where: number,
+    preposition: 'before' | 'after',
+    pivot: string,
+    count: number
+) => {
+    return (dispatch: RootDispatch, getState: () => RootState): false | string[] => {
+        const branch = getState().helper.branches[where];
+
+        if (!branch || branch.length < 3) {
+            return false;
+        }
+
+        const pivotIndex = branch.indexOf(pivot);
+        if (pivotIndex <= 0 || pivotIndex >= branch.length - 1) {
+            return false;
+        }
+
+        const from = preposition === 'before' ? branch[pivotIndex - 1] : pivot;
+        const to = preposition === 'before' ? pivot : branch[pivotIndex + 1];
+        return dispatch(addStationsBetween(where, from, to, count));
     };
 };
 

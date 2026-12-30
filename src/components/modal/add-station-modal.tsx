@@ -1,5 +1,4 @@
 import { Button, Group, Modal, NativeSelect, Notification, NumberInput, Stack } from '@mantine/core';
-import { RMLabelledSegmentedControl } from '@railmapgen/mantine-components';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,8 +7,12 @@ import { Events, SidePanelMode } from '../../constants/constants';
 import useBranchOptions from '../../hooks/use-branch-options';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { setSelectedStation, setSidePanelMode } from '../../redux/app/app-slice';
-import { addStationsToExistingBranch, MAX_STATIONS_TO_ADD } from '../../redux/param/add-station-action';
+import { addStationsBetween, MAX_STATIONS_TO_ADD } from '../../redux/param/add-station-action';
+import AddStationPreview, { type PreviewNode } from './add-station-preview';
 import classes from './common-modal.module.css';
+
+/** New stations shown individually in the preview before collapsing to a badge. */
+const MAX_PREVIEW_NEW_NODES = 3;
 
 interface AddStationModalProps {
     isOpen: boolean;
@@ -26,8 +29,8 @@ export default function AddStationModal(props: AddStationModalProps) {
     const branches = useRootSelector(state => state.helper.branches);
 
     const [where, setWhere] = useState(selectedBranch);
-    const [preposition, setPreposition] = useState<'before' | 'after'>('before');
-    const [pivot, setPivot] = useState('');
+    // Selected insertion edge as `${from}|${to}` (station IDs never contain |).
+    const [range, setRange] = useState('');
     const [count, setCount] = useState('1');
     const [error, setError] = useState(false);
 
@@ -35,7 +38,7 @@ export default function AddStationModal(props: AddStationModalProps) {
 
     useEffect(() => {
         setWhere(selectedBranch);
-        setPivot('');
+        setRange('');
         setCount('1');
         setError(false);
     }, [selectedBranch]);
@@ -43,30 +46,79 @@ export default function AddStationModal(props: AddStationModalProps) {
     useEffect(() => {
         if (!isOpen) {
             setError(false);
-            setPivot('');
+            setRange('');
             setCount('1');
         }
     }, [isOpen]);
 
-    const selectableStations = branches[Number(where)]?.slice(1, -1) ?? [];
-    const stationOptions = [
+    const branch = branches[Number(where)] ?? [];
+
+    const stationLabel = (id: string) => {
+        if (id === 'linestart') return t('AddStationModal.lineStart');
+        if (id === 'lineend') return t('AddStationModal.lineEnd');
+        const name = stationList[id]?.localisedName;
+        return name ? `${name.zh}/${name.en}` : id;
+    };
+
+    const rangeOptions = [
         { value: '', label: t('AddStationModal.pleaseSelect'), disabled: true },
-        ...selectableStations.map(id => ({
-            value: id,
-            label: `${stationList[id]?.localisedName.zh}/${stationList[id]?.localisedName.en}`,
-        })),
+        ...branch.slice(0, -1).map((from, index) => {
+            const to = branch[index + 1];
+            return {
+                value: `${from}|${to}`,
+                label: `${stationLabel(from)} → ${stationLabel(to)}`,
+            };
+        }),
     ];
 
-    const handleSelectWhere = (value: number) => {
-        setWhere(value);
-        setPivot('');
-    };
+    const [from, to] = range.split('|');
+    const fromIndex = branch.indexOf(from);
+    const isRangeValid = !!from && !!to && fromIndex >= 0 && branch[fromIndex + 1] === to;
 
     const stationCount = Number(count);
     const isCountValid = Number.isInteger(stationCount) && stationCount >= 1 && stationCount <= MAX_STATIONS_TO_ADD;
 
+    const previewNodes: PreviewNode[] | null = isRangeValid
+        ? [
+              ...(fromIndex > 1 ? [{ key: 'ellipsis-before', label: '', kind: 'ellipsis' as const }] : []),
+              ...(fromIndex > 0
+                  ? [
+                        {
+                            key: `context-${branch[fromIndex - 1]}`,
+                            label: stationLabel(branch[fromIndex - 1]),
+                            kind: 'context' as const,
+                        },
+                    ]
+                  : []),
+              { key: `existing-${from}`, label: stationLabel(from), kind: 'existing' as const },
+              ...Array.from({ length: isCountValid ? Math.min(stationCount, MAX_PREVIEW_NEW_NODES) : 0 }, (_, i) => ({
+                  key: `new-${i}`,
+                  label: t('AddStationModal.newStation'),
+                  kind: 'new' as const,
+              })),
+              { key: `existing-${to}`, label: stationLabel(to), kind: 'existing' as const },
+              ...(fromIndex + 2 < branch.length
+                  ? [
+                        {
+                            key: `context-${branch[fromIndex + 2]}`,
+                            label: stationLabel(branch[fromIndex + 2]),
+                            kind: 'context' as const,
+                        },
+                    ]
+                  : []),
+              ...(fromIndex + 3 < branch.length
+                  ? [{ key: 'ellipsis-after', label: '', kind: 'ellipsis' as const }]
+                  : []),
+          ]
+        : null;
+
+    const handleSelectWhere = (value: number) => {
+        setWhere(value);
+        setRange('');
+    };
+
     const handleSubmit = () => {
-        const result = dispatch(addStationsToExistingBranch(where, preposition, pivot, stationCount));
+        const result = dispatch(addStationsBetween(where, from, to, stationCount));
         if (result) {
             onClose();
 
@@ -97,6 +149,13 @@ export default function AddStationModal(props: AddStationModalProps) {
                         onChange={({ currentTarget: { value } }) => handleSelectWhere(Number(value))}
                         className={classes['mw-full']}
                     />
+                    <NativeSelect
+                        label={t('AddStationModal.between')}
+                        value={range}
+                        data={rangeOptions}
+                        onChange={({ currentTarget: { value } }) => setRange(value)}
+                        className={classes['mw-full']}
+                    />
                     <NumberInput
                         label={t('AddStationModal.count')}
                         value={count}
@@ -105,28 +164,12 @@ export default function AddStationModal(props: AddStationModalProps) {
                         allowDecimal={false}
                         onChange={value => setCount(String(value))}
                     />
-                    <RMLabelledSegmentedControl
-                        label={t('AddStationModal.preposition')}
-                        value={preposition}
-                        data={[
-                            { value: 'before', label: t('AddStationModal.before') },
-                            { value: 'after', label: t('AddStationModal.after') },
-                        ]}
-                        onChange={value => setPreposition(value as 'before' | 'after')}
-                    />
-                    <NativeSelect
-                        label={t('AddStationModal.pivot')}
-                        value={pivot}
-                        data={stationOptions}
-                        onChange={({ currentTarget: { value } }) => setPivot(value)}
-                    />
                 </Group>
 
+                <AddStationPreview nodes={previewNodes} newCount={isCountValid ? stationCount : 0} />
+
                 <Group className={classes.footer}>
-                    <Button
-                        onClick={handleSubmit}
-                        disabled={!pivot || !selectableStations.includes(pivot) || !isCountValid}
-                    >
+                    <Button onClick={handleSubmit} disabled={!isRangeValid || !isCountValid}>
                         {t('Confirm')}
                     </Button>
                 </Group>
