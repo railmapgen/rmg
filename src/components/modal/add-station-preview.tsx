@@ -5,8 +5,13 @@ import classes from './add-station-preview.module.css';
 
 export interface PreviewNode {
     key: string;
-    label: string;
-    kind: 'context' | 'existing' | 'new' | 'ellipsis';
+    /** Label lines, e.g. Chinese name then English name for existing stations. */
+    lines: string[];
+    kind: 'context' | 'existing' | 'new';
+    /** Line continues beyond this node towards the start: dashed outer segment. */
+    dashedBefore?: boolean;
+    /** Line continues beyond this node towards the end: dashed outer segment. */
+    dashedAfter?: boolean;
 }
 
 interface AddStationPreviewProps {
@@ -47,16 +52,16 @@ export default function AddStationPreview(props: AddStationPreviewProps) {
                 {nodes.map(node => (
                     <Stack
                         key={node.key}
-                        className={node.kind === 'ellipsis' ? classes.ellipsis : classes.node}
+                        className={[
+                            classes.node,
+                            node.dashedBefore ? classes['dashed-before'] : '',
+                            node.dashedAfter ? classes['dashed-after'] : '',
+                        ].join(' ')}
                         gap={4}
                         align="center"
                     >
                         <div className={classes['dot-row']}>
-                            {node.kind === 'ellipsis' ? (
-                                <Text size="sm" c="dimmed" aria-hidden>
-                                    …
-                                </Text>
-                            ) : node.kind === 'new' ? (
+                            {node.kind === 'new' ? (
                                 <Indicator processing size={8} offset={2} aria-hidden>
                                     <ThemeIcon
                                         size={26}
@@ -79,18 +84,22 @@ export default function AddStationPreview(props: AddStationPreviewProps) {
                                 />
                             )}
                         </div>
-                        {node.kind !== 'ellipsis' && (
-                            <Text
-                                size="xs"
-                                ta="center"
-                                truncate
-                                className={classes.label}
-                                c={node.kind === 'context' ? 'dimmed' : undefined}
-                                fw={node.kind === 'new' ? 600 : undefined}
-                            >
-                                {node.label}
-                            </Text>
-                        )}
+                        <Stack gap={0} align="center" className={classes.labels}>
+                            {node.lines.map((line, index) => (
+                                <Text
+                                    key={index}
+                                    size="xs"
+                                    lh={1.3}
+                                    ta="center"
+                                    truncate
+                                    className={classes.label}
+                                    c={node.kind === 'context' ? 'dimmed' : undefined}
+                                    fw={node.kind === 'new' ? 600 : undefined}
+                                >
+                                    {line}
+                                </Text>
+                            ))}
+                        </Stack>
                         {node.kind === 'new' && isCollapsed && node.key === lastNewKey && (
                             <Badge size="xs" variant="light">
                                 {`×${newCount}`}
