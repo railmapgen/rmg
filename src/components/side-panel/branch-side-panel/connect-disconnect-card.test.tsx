@@ -109,6 +109,13 @@ describe('ConnectDisconnectCard', () => {
             expect(within(preview).queryByText('End')).toBeNull();
         });
 
+        it('Does not show through switch when end is line end', () => {
+            render(<ConnectDisconnectCard direction={Direction.right} />, { store: mockStore });
+
+            expect(screen.queryByRole('switch', { name: 'Through service' })).not.toBeInTheDocument();
+            expect(screen.queryByRole('textbox', { name: 'Station name' })).not.toBeInTheDocument();
+        });
+
         it('Can show disabled disconnect button is station is on main line', () => {
             render(<ConnectDisconnectCard direction={Direction.left} />, { store: mockStore });
 

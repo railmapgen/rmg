@@ -1,5 +1,5 @@
-import { Button, Group, Title } from '@mantine/core';
-import { RMLabelledSegmentedControl, RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
+import { Button, Group, SegmentedControl, Title } from '@mantine/core';
+import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -56,16 +56,21 @@ export default function ActionSection() {
                 )}
 
                 {selectedBranch !== 0 && style !== RmgStyle.SHMetro && (
-                    <RMLabelledSegmentedControl
-                        size="xs"
-                        label={t('BranchSidePanel.action.position')}
-                        value={isBranchUpper ? 'upper' : 'lower'}
-                        data={[
-                            { value: 'upper', label: t('BranchSidePanel.action.upper') },
-                            { value: 'lower', label: t('BranchSidePanel.action.lower') },
-                        ]}
-                        onChange={() => dispatch(flipStationBranchPosition(branch[0], Direction.right))}
-                    />
+                    <>
+                        <Title order={4} size="h5">
+                            {t('BranchSidePanel.action.position')}
+                        </Title>
+                        <SegmentedControl
+                            size="xs"
+                            fullWidth
+                            value={isBranchUpper ? 'upper' : 'lower'}
+                            data={[
+                                { value: 'upper', label: t('BranchSidePanel.action.upper') },
+                                { value: 'lower', label: t('BranchSidePanel.action.lower') },
+                            ]}
+                            onChange={() => dispatch(flipStationBranchPosition(branch[0], Direction.right))}
+                        />
+                    </>
                 )}
 
                 {style === RmgStyle.GZMTR && (
