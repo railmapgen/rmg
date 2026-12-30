@@ -623,26 +623,33 @@ export const updateStationCharacterSpacingToAll = (stationId: string) => {
     };
 };
 
+/**
+ * Station numbers auto numbering will apply to a branch, in branch order.
+ * Endpoints (linestart, lineend, branch-out stations) are not renumbered.
+ * Shared by the autoNumbering action and the modal preview so the preview
+ * can never drift from what confirming will do.
+ */
+export const computeAutoNumbering = (
+    branch: string[] | undefined,
+    from: number,
+    maxLength = 2,
+    sort: 'asc' | 'desc' = 'asc'
+): { id: string; num: string }[] =>
+    (branch?.slice(1, -1) ?? []).map((id, idx) => ({
+        id,
+        num: (from + idx * (sort === 'desc' ? -1 : 1)).toString().padStart(maxLength, '0'),
+    }));
+
 export const autoNumbering = (branchIndex: number, from: number, maxLength = 2, sort: 'asc' | 'desc' = 'asc') => {
     return (dispatch: RootDispatch, getState: () => RootState) => {
         const stationList = getState().param.stn_list;
         const branches = getState().helper.branches;
 
-        // not altering station code of linestart, lineend, branch out station
-        const branch = branches[branchIndex]?.slice(1, -1);
-
-        if (branch) {
+        if (branches[branchIndex]) {
             const nextStationList = Object.fromEntries([
                 ...Object.entries(stationList),
-                ...branch.map(
-                    (cur, idx) =>
-                        [
-                            cur,
-                            {
-                                ...stationList[cur],
-                                num: (from + idx * (sort === 'desc' ? -1 : 1)).toString().padStart(maxLength, '0'),
-                            },
-                        ] as const
+                ...computeAutoNumbering(branches[branchIndex], from, maxLength, sort).map(
+                    ({ id, num }) => [id, { ...stationList[id], num }] as const
                 ),
             ]) as typeof stationList;
 
