@@ -1,9 +1,9 @@
-import { Button, Card, Group, Notification, Select, Switch, TextInput } from '@mantine/core';
+import { Button, Card, Group, Notification, Select, Switch, Text } from '@mantine/core';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineClose } from 'react-icons/md';
-import { BranchStyle, Direction, Events } from '../../../constants/constants';
+import { BranchStyle, Direction, Events, RmgStyle } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { updateStationBranchType } from '../../../redux/param/action';
 import {
@@ -13,6 +13,7 @@ import {
     getPossibleDirection,
     getPossibleStations,
 } from '../../../redux/param/connect-disconnect-branch';
+import GzmtrStationCode from '../../common/gzmtr-station-code';
 import BranchPreview, { type BranchPreviewData } from '../../modal/branch-preview';
 import { stationPreviewLines } from '../../modal/preview-node';
 import classes from './connect-disconnect-card.module.css';
@@ -28,7 +29,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
 
     const { branches } = useRootSelector(state => state.helper);
     const selectedBranch = useRootSelector(state => state.app.selectedBranch);
-    const { style, stn_list } = useRootSelector(state => state.param);
+    const { style, stn_list, theme, line_num: lineNumber } = useRootSelector(state => state.param);
 
     const [isEditing, setIsEditing] = useState(false);
     const [selection, setSelection] = useState('');
@@ -124,7 +125,10 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
     // for the right end.
     const endStationId = direction === Direction.left ? branch[0] : branch[branch.length - 1];
     const endDirection = direction === Direction.left ? Direction.right : Direction.left;
-    const branchInfo = endStationId ? stn_list[endStationId]?.branch?.[endDirection] : undefined;
+    const branchInfo =
+        endStationId && !['linestart', 'lineend'].includes(endStationId)
+            ? stn_list[endStationId]?.branch?.[endDirection]
+            : undefined;
 
     const handleConnect = () => {
         const result = dispatch(connect2MainLine(selection, selectedBranch));
@@ -152,12 +156,13 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                 </Notification>
             )}
 
-            <Group gap="xs">
-                <TextInput
-                    label={t('Station name')}
-                    value={`${branchEndInfo.localisedName.zh}/${branchEndInfo.localisedName.en}`}
-                    readOnly
-                />
+            <Group gap="xs" wrap="nowrap">
+                <Text fw={600} truncate flex={1}>
+                    {`${branchEndInfo.localisedName.zh}/${branchEndInfo.localisedName.en}`}
+                </Text>
+                {style === RmgStyle.GZMTR && branchEndInfo.num && (
+                    <GzmtrStationCode lineNumber={lineNumber} stationNumber={branchEndInfo.num} lineColour={theme[2]} />
+                )}
 
                 {isEditing ? (
                     <Button variant="default" onClick={() => setIsEditing(false)}>
