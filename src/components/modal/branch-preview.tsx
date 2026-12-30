@@ -193,7 +193,12 @@ export default function BranchPreview(props: BranchPreviewProps) {
                 )}
 
                 <div className={classes.cell} style={{ gridColumn: 1, gridRow: mainRow }}>
-                    <PreviewNodeView lines={fromLines} kind="existing" labelPosition={mainLabelPosition} />
+                    <PreviewNodeView
+                        lines={fromLines}
+                        kind="existing"
+                        labelPosition={mainLabelPosition}
+                        colour={detailed && branchStartIsTerminus ? mainColour : undefined}
+                    />
                 </div>
                 {detailed && mainStartLines && (
                     <div className={classes.cell} style={{ gridColumn: 2, gridRow: mainRow }}>
@@ -234,7 +239,12 @@ export default function BranchPreview(props: BranchPreviewProps) {
                     </div>
                 )}
                 <div className={classes.cell} style={{ gridColumn: detailed ? 5 : 3, gridRow: mainRow }}>
-                    <PreviewNodeView lines={toLines} kind="existing" labelPosition={mainLabelPosition} />
+                    <PreviewNodeView
+                        lines={toLines}
+                        kind="existing"
+                        labelPosition={mainLabelPosition}
+                        colour={detailed && branchEndIsTerminus ? mainColour : undefined}
+                    />
                 </div>
 
                 {branchStartIsTerminus && (
