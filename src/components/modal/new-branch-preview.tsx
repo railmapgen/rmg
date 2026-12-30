@@ -103,7 +103,7 @@ export default function NewBranchPreview(props: NewBranchPreviewProps) {
                     <div className={classes.cell} style={{ gridColumn: 1, gridRow: secondRow }}>
                         <PreviewNodeView
                             lines={[t('AddStationModal.lineStart')]}
-                            kind="new"
+                            kind="terminus"
                             labelPosition={isUpper ? 'above' : 'below'}
                         />
                     </div>
@@ -119,7 +119,7 @@ export default function NewBranchPreview(props: NewBranchPreviewProps) {
                     <div className={classes.cell} style={{ gridColumn: 3, gridRow: secondRow }}>
                         <PreviewNodeView
                             lines={[t('AddStationModal.lineEnd')]}
-                            kind="new"
+                            kind="terminus"
                             labelPosition={isUpper ? 'above' : 'below'}
                         />
                     </div>

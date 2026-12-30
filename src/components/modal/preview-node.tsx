@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 import { MdOutlineAdd } from 'react-icons/md';
 import classes from './preview-node.module.css';
 
-export type PreviewNodeKind = 'context' | 'existing' | 'new';
+export type PreviewNodeKind = 'context' | 'existing' | 'new' | 'terminus';
 
 interface PreviewNodeViewProps {
     /** Label lines, e.g. Chinese name then English name for existing stations. */
@@ -34,7 +34,7 @@ export function PreviewNodeView(props: PreviewNodeViewProps) {
                 <ThemeIcon
                     size={kind === 'existing' ? 20 : 14}
                     radius="xl"
-                    color="gray"
+                    color={kind === 'terminus' ? 'green' : 'gray'}
                     variant="filled"
                     className={kind === 'context' ? classes['context-dot'] : undefined}
                     aria-hidden
