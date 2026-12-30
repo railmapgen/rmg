@@ -11,6 +11,8 @@ interface PreviewNodeViewProps {
     kind: PreviewNodeKind;
     /** Labels sit on the outer side of the diagram to avoid the other row. */
     labelPosition?: 'above' | 'below';
+    /** Override node colour, e.g. coloured sections in swap preview. */
+    colour?: string;
 }
 
 /**
@@ -20,7 +22,7 @@ interface PreviewNodeViewProps {
  * Shared by the add station and new branch previews.
  */
 export function PreviewNodeView(props: PreviewNodeViewProps) {
-    const { lines, kind, labelPosition = 'below' } = props;
+    const { lines, kind, labelPosition = 'below', colour } = props;
 
     const dot = (
         <div className={classes['dot-row']}>
@@ -36,6 +38,7 @@ export function PreviewNodeView(props: PreviewNodeViewProps) {
                     radius="xl"
                     color={kind === 'terminus' ? undefined : 'gray'}
                     variant="filled"
+                    style={colour ? { backgroundColor: colour } : undefined}
                     className={kind === 'context' ? classes['context-dot'] : undefined}
                     aria-hidden
                 />
