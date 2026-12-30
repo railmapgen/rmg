@@ -153,11 +153,17 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
     return (
         <Card className={classes.card} withBorder>
             <Group gap="xs" wrap="nowrap">
-                <Text fw={600} truncate flex={1}>
+                <Text fw={600} truncate>
                     {`${branchEndInfo.localisedName.zh}/${branchEndInfo.localisedName.en}`}
                 </Text>
                 {style === RmgStyle.GZMTR && branchEndInfo.num && (
-                    <GzmtrStationCode lineNumber={lineNumber} stationNumber={branchEndInfo.num} lineColour={theme[2]} />
+                    <div style={{ marginLeft: 'auto' }}>
+                        <GzmtrStationCode
+                            lineNumber={lineNumber}
+                            stationNumber={branchEndInfo.num}
+                            lineColour={theme[2]}
+                        />
+                    </div>
                 )}
             </Group>
 
