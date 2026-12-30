@@ -110,7 +110,9 @@
             "swap": "支線を交換",
             "position": "位置",
             "upper": "上",
-            "lower": "下"
+            "lower": "下",
+            "before": "変更前",
+            "after": "変更後"
         }
     },
     "StationSidePanel": {

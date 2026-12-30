@@ -8,8 +8,8 @@ import { Direction, Events, RmgStyle } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { flipStationBranchPosition, reverseStations, rotateStations } from '../../../redux/param/action';
 import { isColineBranch } from '../../../redux/param/coline-action';
-import { swapBranch } from '../../../redux/param/swap-branch';
 import AutoNumModal from '../../modal/auto-num-modal';
+import SwapBranchModal from '../../modal/swap-branch-modal';
 import classes from '../side-panel.module.css';
 import ConnectDisconnectCard from './connect-disconnect-card';
 
@@ -21,6 +21,7 @@ export default function ActionSection() {
     const selectedBranch = useRootSelector(state => state.app.selectedBranch);
     const branches = useRootSelector(state => state.helper.branches);
     const [isAutoNumModalOpen, setIsAutoNumModalOpen] = useState(false);
+    const [isSwapModalOpen, setIsSwapModalOpen] = useState(false);
 
     const handleReverseStations = () => {
         dispatch(reverseStations(style === RmgStyle.SHMetro));
@@ -73,6 +74,17 @@ export default function ActionSection() {
                     </>
                 )}
 
+                {selectedBranch !== 0 && !isColine && (
+                    <Button
+                        size="sm"
+                        variant="default"
+                        leftSection={<MdSwapHoriz />}
+                        onClick={() => setIsSwapModalOpen(true)}
+                    >
+                        {t('BranchSidePanel.action.swap')}
+                    </Button>
+                )}
+
                 {style === RmgStyle.GZMTR && (
                     <Button
                         size="sm"
@@ -89,17 +101,6 @@ export default function ActionSection() {
                         ? t('BranchSidePanel.action.flip')
                         : t('BranchSidePanel.action.reverse')}
                 </Button>
-
-                {selectedBranch !== 0 && !isColine && (
-                    <Button
-                        size="sm"
-                        variant="default"
-                        leftSection={<MdSwapHoriz />}
-                        onClick={() => dispatch(swapBranch(selectedBranch))}
-                    >
-                        {t('BranchSidePanel.action.swap')}
-                    </Button>
-                )}
 
                 {loop && style === RmgStyle.GZMTR && (
                     <Group gap="xs">
@@ -124,6 +125,7 @@ export default function ActionSection() {
             </RMSectionBody>
 
             <AutoNumModal isOpen={isAutoNumModalOpen} onClose={() => setIsAutoNumModalOpen(false)} />
+            <SwapBranchModal isOpen={isSwapModalOpen} onClose={() => setIsSwapModalOpen(false)} />
         </RMSection>
     );
 }
