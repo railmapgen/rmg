@@ -12,6 +12,8 @@ import {
     getPossibleDirection,
     getPossibleStations,
 } from '../../../redux/param/connect-disconnect-branch';
+import BranchPreview, { type BranchPreviewData } from '../../modal/branch-preview';
+import { stationPreviewLines } from '../../modal/preview-node';
 import classes from './connect-disconnect-card.module.css';
 
 interface ConnectDisconnectCardProps {
@@ -49,6 +51,61 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
             label: `${stn_list[value]?.localisedName.zh}/${stn_list[value]?.localisedName.en}`,
         })),
     ];
+
+    const branch = branches[selectedBranch] ?? [];
+    const mainLine = branches[0] ?? [];
+    const branchInner = branch.slice(1, -1);
+    const isUpper = branch.length > 1 && stn_list[branch[0]]?.children.indexOf(branch[1]) === 0;
+    const mainMiddle = (fromId: string, toId: string): BranchPreviewData['middle'] => {
+        const between = mainLine.slice(mainLine.indexOf(fromId) + 1, mainLine.indexOf(toId));
+        return between.length === 0
+            ? { kind: 'adjacent' }
+            : between.length === 1
+              ? { kind: 'single', lines: stationPreviewLines(t, stn_list, between[0]) }
+              : { kind: 'collapsed', count: between.length };
+    };
+    const branchMiddle: BranchPreviewData['branchMiddle'] =
+        branchInner.length === 0
+            ? { kind: 'none' }
+            : branchInner.length === 1
+              ? { kind: 'single', lines: stationPreviewLines(t, stn_list, branchInner[0]) }
+              : { kind: 'collapsed', count: branchInner.length };
+    const previewBase = {
+        mode: isUpper ? ('branch-upper' as const) : ('branch-lower' as const),
+        branchMiddle,
+    };
+    let previewData: BranchPreviewData | null = null;
+    if (isConnectable && isEditing && possibleStations.includes(selection)) {
+        const isOpenLeft = branch[0] === 'linestart';
+        const fromId = isOpenLeft ? selection : branch[0];
+        const toId = isOpenLeft ? branch[branch.length - 1] : selection;
+        previewData = {
+            ...previewBase,
+            fromLines: stationPreviewLines(t, stn_list, fromId),
+            toLines: stationPreviewLines(t, stn_list, toId),
+            middle: mainMiddle(fromId, toId),
+            dashedBefore: mainLine.indexOf(fromId) > 0,
+            dashedAfter: mainLine.indexOf(toId) < mainLine.length - 1,
+            branchStartIsTerminus: false,
+            branchEndIsTerminus: false,
+            badge: { side: isOpenLeft ? 'left' : 'right', kind: 'connect' },
+        };
+    } else if (!isConnectable && isDisconnectable) {
+        const fromId = branch[0];
+        const toId = branch[branch.length - 1];
+        previewData = {
+            ...previewBase,
+            fromLines: stationPreviewLines(t, stn_list, fromId),
+            toLines: stationPreviewLines(t, stn_list, toId),
+            middle: mainMiddle(fromId, toId),
+            dashedBefore: mainLine.indexOf(fromId) > 0,
+            dashedAfter: mainLine.indexOf(toId) < mainLine.length - 1,
+            branchStartIsTerminus: direction === Direction.left,
+            branchEndIsTerminus: direction === Direction.right,
+            badge: { side: direction === Direction.left ? 'left' : 'right', kind: 'disconnect' },
+        };
+    }
+    const showPreview = previewData !== null || (isConnectable && isEditing);
 
     const handleConnect = () => {
         const result = dispatch(connect2MainLine(selection, selectedBranch));
@@ -95,6 +152,12 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                     </Button>
                 )}
             </Group>
+
+            {showPreview && (
+                <div className={classes.preview}>
+                    <BranchPreview data={previewData} placeholder={t('ConnectDisconnectCard.previewPlaceholder')} />
+                </div>
+            )}
 
             {isEditing && (
                 <Group gap="xs">

@@ -189,6 +189,9 @@
         "desc": "내림차순",
         "previewPlaceholder": "시작 번호와 자릿수를 입력하면 미리보기가 표시됩니다"
     },
+    "ConnectDisconnectCard": {
+        "previewPlaceholder": "연결할 역을 선택하면 미리보기가 표시됩니다"
+    },
     "Airport": "공항",
     "All projects": "모든 프로젝트",
     "Anticlockwise": "반시계 방향",

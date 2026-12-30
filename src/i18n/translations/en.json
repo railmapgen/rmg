@@ -189,6 +189,9 @@
         "desc": "Descending",
         "previewPlaceholder": "Enter a starting index and number of digits to preview"
     },
+    "ConnectDisconnectCard": {
+        "previewPlaceholder": "Select a target station to preview the connection"
+    },
     "CanvasType": {
         "all": "All",
         "destination": "Destination",

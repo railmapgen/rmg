@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { Events, RmgStyle } from '../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { addStation, getNewBranchAllowedEnds, verifyNewBranchEnds } from '../../redux/param/add-station-action';
+import BranchPreview, { type BranchPreviewData } from './branch-preview';
 import classes from './common-modal.module.css';
-import NewBranchPreview, { type NewBranchPreviewData } from './new-branch-preview';
 import { stationPreviewLines } from './preview-node';
 
 interface NewBranchModalProps {
@@ -88,7 +88,7 @@ export default function NewBranchModal(props: NewBranchModalProps) {
     const toIndex = mainLine.indexOf(to);
     const isPreviewValid = Boolean(from && to && dispatch(verifyNewBranchEnds(from, to)) === '');
     const intermediate = isPreviewValid ? mainLine.slice(fromIndex + 1, toIndex) : [];
-    const previewData: NewBranchPreviewData | null = isPreviewValid
+    const previewData: BranchPreviewData | null = isPreviewValid
         ? {
               // External line is a branch that is always at the bottom.
               mode:
@@ -105,8 +105,9 @@ export default function NewBranchModal(props: NewBranchModalProps) {
                         : { kind: 'collapsed', count: intermediate.length },
               dashedBefore: fromIndex > 0,
               dashedAfter: toIndex < mainLine.length - 1,
-              branchStartIsNew: from === 'linestart',
-              branchEndIsNew: to === 'lineend',
+              branchStartIsTerminus: from === 'linestart',
+              branchEndIsTerminus: to === 'lineend',
+              branchMiddle: { kind: 'new' },
           }
         : null;
 
@@ -173,7 +174,7 @@ export default function NewBranchModal(props: NewBranchModalProps) {
                     )}
                 </Group>
 
-                <NewBranchPreview data={previewData} />
+                <BranchPreview data={previewData} placeholder={t('NewBranchModal.previewPlaceholder')} />
 
                 <Group className={classes.footer}>
                     <Button

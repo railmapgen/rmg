@@ -110,3 +110,34 @@
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
+
+/* Connect/disconnect marker on the changed connector, midway between rows. */
+.badge {
+    position: absolute;
+    top: calc(var(--label-h) + var(--dot-h) - 4px);
+    z-index: 2;
+}
+
+.badge-left {
+    left: calc(100% / 6 - 10px);
+}
+
+.badge-right {
+    right: calc(100% / 6 - 10px);
+}
+
+/* Faint dashed vertical where a connection is being removed. */
+.cut-segment {
+    position: absolute;
+    top: calc(var(--label-h) + 12px);
+    height: calc(var(--dot-h) + var(--row-gap));
+    border-left: 2px dashed var(--mantine-color-gray-4);
+}
+
+.cut-left {
+    left: calc(100% / 6 - 1px);
+}
+
+.cut-right {
+    right: calc(100% / 6 - 1px);
+}
