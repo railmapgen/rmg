@@ -148,12 +148,12 @@ describe('ConnectDisconnectCard', () => {
             expect(screen.queryByRole('group', { name: 'Preview' })).not.toBeInTheDocument();
         });
 
-        it('Can preview disconnection with cross marker and terminus', () => {
+        it('Can preview disconnection with cross marker and explicit branch end', () => {
             render(<ConnectDisconnectCard direction={Direction.left} />, { store: mockStore });
 
             const preview = screen.getByRole('group', { name: 'Preview' });
             expect(within(preview).getByRole('img', { name: 'disconnect' })).toBeInTheDocument();
-            expect(within(preview).getByText('Start')).toBeInTheDocument();
+            expect(within(preview).queryByText('Start')).toBeNull();
             expect(within(preview).getAllByText('Station 3')).not.toHaveLength(0);
         });
     });
