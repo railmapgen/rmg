@@ -24,12 +24,20 @@
     flex: none;
 }
 
-.context-dot {
-    opacity: 0.45;
+.grey-dot {
+    background-color: var(--mantine-color-gray-5);
+
+    @mixin dark {
+        background-color: var(--mantine-color-gray-6);
+    }
 }
 
-:global([data-mantine-color-scheme='dark']) .context-dot {
-    opacity: 0.8;
+.context-dot {
+    opacity: 0.45;
+
+    @mixin dark {
+        opacity: 0.8;
+    }
 }
 
 /* Reserve two label lines so single-line labels align with two-line ones. */
