@@ -33,6 +33,16 @@ export interface BranchPreviewData {
      * is highlighted: teal for connect, red for disconnect.
      */
     badge?: { side: 'left' | 'right'; kind: 'connect' | 'disconnect' };
+    /** Section colours; colour follows the station group in swap preview. */
+    mainColour?: string;
+    branchColour?: string;
+    /**
+     * Detailed inner stations (swap preview): first/last inner station of
+     * each row shown explicitly in a 5-column diagram, middle collapsed.
+     */
+    mainStartLines?: string[];
+    mainEndLines?: string[];
+    detailed?: boolean;
 }
 
 interface BranchPreviewProps {
@@ -76,6 +86,11 @@ export default function BranchPreview(props: BranchPreviewProps) {
         branchStartLines,
         branchEndLines,
         badge,
+        mainColour,
+        branchColour,
+        mainStartLines,
+        mainEndLines,
+        detailed,
     } = data;
     const isUpper = mode === 'branch-upper';
     const mainRow = isUpper ? 2 : 1;
@@ -92,10 +107,11 @@ export default function BranchPreview(props: BranchPreviewProps) {
     const grey = 'var(--mantine-color-gray-4)';
     const teal = 'var(--mantine-primary-color-filled)';
     const impacted = badge?.kind === 'disconnect' ? 'var(--mantine-color-red-6)' : teal;
+    const xRight = detailed ? 900 : 500;
     const leftTurn = (xEnd: number) =>
         `M 100 ${yMain} L 100 ${yBranch + corner} Q 100 ${yBranch} 112 ${yBranch} L ${xEnd} ${yBranch}`;
     const rightTurn = (xStart: number) =>
-        `M ${xStart} ${yBranch} L 488 ${yBranch} Q 500 ${yBranch} 500 ${yBranch + corner} L 500 ${yMain}`;
+        `M ${xStart} ${yBranch} L ${xRight - 12} ${yBranch} Q ${xRight} ${yBranch} ${xRight} ${yBranch + corner} L ${xRight} ${yMain}`;
     // Impacted segment runs node to node: to the explicit branch end station,
     // which sits at 1/3 (or 2/3) with a collapsed rest, or mid-branch alone.
     const explicitX = branchMiddle.kind === 'none' ? 300 : badge?.side === 'left' ? 200 : 400;
@@ -114,15 +130,15 @@ export default function BranchPreview(props: BranchPreviewProps) {
                   d: branchStartIsTerminus
                       ? rightTurn(100)
                       : branchEndIsTerminus
-                        ? leftTurn(500)
+                        ? leftTurn(xRight)
                         : `${leftTurn(300)} ${rightTurn(300).replace(/^M 300/, 'L 300')}`,
-                  stroke: teal,
+                  stroke: branchColour ?? teal,
               },
           ];
     const mainSegments: { d: string; dashed?: boolean }[] = [
         ...(dashedBefore ? [{ d: `M 0 ${yMain} L 100 ${yMain}`, dashed: true }] : []),
-        { d: `M 100 ${yMain} L 500 ${yMain}` },
-        ...(dashedAfter ? [{ d: `M 500 ${yMain} L 600 ${yMain}`, dashed: true }] : []),
+        { d: `M 100 ${yMain} L ${xRight} ${yMain}` },
+        ...(dashedAfter ? [{ d: `M ${xRight} ${yMain} L ${detailed ? 1000 : 600} ${yMain}`, dashed: true }] : []),
     ];
     // Branch stations sit evenly along the branch line, never in the corner:
     // explicit end + collapsed rest at 1/3 and 2/3 of the branch segment.
@@ -133,14 +149,22 @@ export default function BranchPreview(props: BranchPreviewProps) {
 
     return (
         <Paper withBorder p="xs" role="group" aria-label={t('AddStationModal.preview')}>
-            <div className={classes.diagram}>
-                <svg className={classes.lines} viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">
+            <div
+                className={classes.diagram}
+                style={detailed ? { gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' } : undefined}
+            >
+                <svg
+                    className={classes.lines}
+                    viewBox={`0 0 ${detailed ? 1000 : 600} 64`}
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                >
                     {mainSegments.map((seg, i) => (
                         <path
                             key={`main-${i}`}
                             d={seg.d}
                             fill="none"
-                            stroke={grey}
+                            stroke={seg.dashed ? grey : (mainColour ?? grey)}
                             strokeWidth={2}
                             strokeDasharray={seg.dashed ? '4 4' : undefined}
                             vectorEffect="non-scaling-stroke"
@@ -171,38 +195,79 @@ export default function BranchPreview(props: BranchPreviewProps) {
                 <div className={classes.cell} style={{ gridColumn: 1, gridRow: mainRow }}>
                     <PreviewNodeView lines={fromLines} kind="existing" labelPosition={mainLabelPosition} />
                 </div>
-                <div className={classes.cell} style={{ gridColumn: 2, gridRow: mainRow }}>
+                {detailed && mainStartLines && (
+                    <div className={classes.cell} style={{ gridColumn: 2, gridRow: mainRow }}>
+                        <PreviewNodeView
+                            lines={mainStartLines}
+                            kind="existing"
+                            labelPosition={mainLabelPosition}
+                            colour={mainColour}
+                        />
+                    </div>
+                )}
+                <div className={classes.cell} style={{ gridColumn: detailed ? 3 : 2, gridRow: mainRow }}>
                     {middle.kind === 'single' && (
-                        <PreviewNodeView lines={middle.lines} kind="context" labelPosition={mainLabelPosition} />
+                        <PreviewNodeView
+                            lines={middle.lines}
+                            kind={detailed ? 'existing' : 'context'}
+                            labelPosition={mainLabelPosition}
+                            colour={mainColour}
+                        />
                     )}
                     {middle.kind === 'collapsed' && (
                         <PreviewNodeView
                             lines={[`×${middle.count}`]}
                             kind="context"
                             labelPosition={mainLabelPosition}
+                            colour={mainColour}
                         />
                     )}
                 </div>
-                <div className={classes.cell} style={{ gridColumn: 3, gridRow: mainRow }}>
+                {detailed && mainEndLines && (
+                    <div className={classes.cell} style={{ gridColumn: 4, gridRow: mainRow }}>
+                        <PreviewNodeView
+                            lines={mainEndLines}
+                            kind="existing"
+                            labelPosition={mainLabelPosition}
+                            colour={mainColour}
+                        />
+                    </div>
+                )}
+                <div className={classes.cell} style={{ gridColumn: detailed ? 5 : 3, gridRow: mainRow }}>
                     <PreviewNodeView lines={toLines} kind="existing" labelPosition={mainLabelPosition} />
                 </div>
 
-                {(branchStartIsTerminus || branchStartLines) && (
+                {branchStartIsTerminus && (
+                    <div className={classes.cell} style={{ gridColumn: 1, gridRow: secondRow }}>
+                        <PreviewNodeView
+                            lines={[t('AddStationModal.lineStart')]}
+                            kind="terminus"
+                            labelPosition={branchLabelPosition}
+                            colour={branchColour}
+                        />
+                    </div>
+                )}
+                {branchStartLines && (
                     <div
                         className={classes.cell}
-                        style={{ gridColumn: 1, gridRow: secondRow, ...(branchStartLines ? shiftStyle(1) : {}) }}
+                        style={{
+                            gridColumn: detailed ? 2 : 1,
+                            gridRow: secondRow,
+                            ...(!detailed ? shiftStyle(1) : {}),
+                        }}
                     >
                         <PreviewNodeView
-                            lines={branchStartLines ?? [t('AddStationModal.lineStart')]}
-                            kind={branchStartLines ? 'existing' : 'terminus'}
+                            lines={branchStartLines}
+                            kind="existing"
                             labelPosition={branchLabelPosition}
+                            colour={branchColour}
                         />
                     </div>
                 )}
                 <div
                     className={classes.cell}
                     style={{
-                        gridColumn: 2,
+                        gridColumn: detailed ? 3 : 2,
                         gridRow: secondRow,
                         ...(badge && hasBranchMiddle ? shiftStyle(badge.side === 'left' ? 1 : -1) : {}),
                     }}
@@ -219,6 +284,7 @@ export default function BranchPreview(props: BranchPreviewProps) {
                             lines={branchMiddle.lines}
                             kind="existing"
                             labelPosition={branchLabelPosition}
+                            colour={branchColour}
                         />
                     )}
                     {branchMiddle.kind === 'collapsed' && (
@@ -226,18 +292,34 @@ export default function BranchPreview(props: BranchPreviewProps) {
                             lines={[`×${branchMiddle.count}`]}
                             kind="context"
                             labelPosition={branchLabelPosition}
+                            colour={branchColour}
                         />
                     )}
                 </div>
-                {(branchEndIsTerminus || branchEndLines) && (
+                {branchEndLines && (
                     <div
                         className={classes.cell}
-                        style={{ gridColumn: 3, gridRow: secondRow, ...(branchEndLines ? shiftStyle(-1) : {}) }}
+                        style={{
+                            gridColumn: detailed ? 4 : 3,
+                            gridRow: secondRow,
+                            ...(!detailed ? shiftStyle(-1) : {}),
+                        }}
                     >
                         <PreviewNodeView
-                            lines={branchEndLines ?? [t('AddStationModal.lineEnd')]}
-                            kind={branchEndLines ? 'existing' : 'terminus'}
+                            lines={branchEndLines}
+                            kind="existing"
                             labelPosition={branchLabelPosition}
+                            colour={branchColour}
+                        />
+                    </div>
+                )}
+                {branchEndIsTerminus && (
+                    <div className={classes.cell} style={{ gridColumn: detailed ? 5 : 3, gridRow: secondRow }}>
+                        <PreviewNodeView
+                            lines={[t('AddStationModal.lineEnd')]}
+                            kind="terminus"
+                            labelPosition={branchLabelPosition}
+                            colour={branchColour}
                         />
                     </div>
                 )}
