@@ -98,7 +98,7 @@ describe('ConnectDisconnectCard', () => {
             render(<ConnectDisconnectCard direction={Direction.right} />, { store: mockStore });
 
             await user.click(screen.getByRole('button', { name: 'Connect to main line' }));
-            const preview = screen.getByRole('group', { name: 'Preview' });
+            const preview = await screen.findByRole('group', { name: 'Preview' });
             expect(within(preview).getByText('Select a target station to preview the connection')).toBeInTheDocument();
 
             await user.click(screen.getByRole('combobox', { name: 'Target station' }));
