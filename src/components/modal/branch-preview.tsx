@@ -96,15 +96,18 @@ export default function BranchPreview(props: BranchPreviewProps) {
         `M 100 ${yMain} L 100 ${yBranch + corner} Q 100 ${yBranch} 112 ${yBranch} L ${xEnd} ${yBranch}`;
     const rightTurn = (xStart: number) =>
         `M ${xStart} ${yBranch} L 488 ${yBranch} Q 500 ${yBranch} 500 ${yBranch + corner} L 500 ${yMain}`;
+    // Impacted segment runs node to node: to the explicit branch end station,
+    // which sits at 1/3 (or 2/3) with a collapsed rest, or mid-branch alone.
+    const explicitX = branchMiddle.kind === 'none' ? 300 : badge?.side === 'left' ? 200 : 400;
     const branchSegments: { d: string; stroke: string; dashed?: boolean }[] = badge
         ? badge.side === 'left'
             ? [
-                  { d: leftTurn(200), stroke: impacted, dashed: badge.kind === 'disconnect' },
-                  { d: rightTurn(200), stroke: grey },
+                  { d: leftTurn(explicitX), stroke: impacted, dashed: badge.kind === 'disconnect' },
+                  { d: rightTurn(explicitX), stroke: grey },
               ]
             : [
-                  { d: leftTurn(400), stroke: grey },
-                  { d: rightTurn(400), stroke: impacted, dashed: badge.kind === 'disconnect' },
+                  { d: leftTurn(explicitX), stroke: grey },
+                  { d: rightTurn(explicitX), stroke: impacted, dashed: badge.kind === 'disconnect' },
               ]
         : [
               {
