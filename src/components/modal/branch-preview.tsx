@@ -82,53 +82,92 @@ export default function BranchPreview(props: BranchPreviewProps) {
     const secondRow = isUpper ? 1 : 2;
     const mainLabelPosition = isUpper ? 'below' : 'above';
     const branchLabelPosition = isUpper ? 'above' : 'below';
-    const mainTrackClass = isUpper ? classes['track-lower-row'] : classes['track-upper-row'];
+    // Single SVG for both lines: main line + edited branch line, nothing else.
+    // viewBox units: x 0-600 (node columns at 100/300/500), y centres of the
+    // two dot rows at 47/85 for the default label height.
+    const yMain = isUpper ? 85 : 47;
+    const yBranch = isUpper ? 47 : 85;
+    const corner = isUpper ? 12 : -12;
+    const grey = 'var(--mantine-color-gray-4)';
+    const teal = 'var(--mantine-primary-color-filled)';
+    const impacted = badge?.kind === 'disconnect' ? 'var(--mantine-color-red-6)' : teal;
+    const leftTurn = (xEnd: number) =>
+        `M 100 ${yMain} L 100 ${yBranch + corner} Q 100 ${yBranch} 112 ${yBranch} L ${xEnd} ${yBranch}`;
+    const rightTurn = (xStart: number) =>
+        `M ${xStart} ${yBranch} L 488 ${yBranch} Q 500 ${yBranch} 500 ${yBranch + corner} L 500 ${yMain}`;
+    const branchSegments: { d: string; stroke: string; dashed?: boolean }[] = badge
+        ? badge.side === 'left'
+            ? [
+                  { d: leftTurn(200), stroke: impacted, dashed: badge.kind === 'disconnect' },
+                  { d: rightTurn(200), stroke: grey },
+              ]
+            : [
+                  { d: leftTurn(400), stroke: grey },
+                  { d: rightTurn(400), stroke: impacted, dashed: badge.kind === 'disconnect' },
+              ]
+        : [
+              {
+                  d: branchStartIsTerminus
+                      ? rightTurn(100)
+                      : branchEndIsTerminus
+                        ? leftTurn(500)
+                        : `${leftTurn(300)} ${rightTurn(300).replace(/^M 300/, 'L 300')}`,
+                  stroke: teal,
+              },
+          ];
+    const mainSegments: { d: string; dashed?: boolean }[] = [
+        ...(dashedBefore ? [{ d: `M 0 ${yMain} L 100 ${yMain}`, dashed: true }] : []),
+        ...(middle.kind === 'collapsed'
+            ? [
+                  { d: `M 100 ${yMain} L 200 ${yMain}` },
+                  { d: `M 200 ${yMain} L 400 ${yMain}`, dashed: true },
+                  { d: `M 400 ${yMain} L 500 ${yMain}` },
+              ]
+            : [{ d: `M 100 ${yMain} L 500 ${yMain}` }]),
+        ...(dashedAfter ? [{ d: `M 500 ${yMain} L 600 ${yMain}`, dashed: true }] : []),
+    ];
+    // Branch stations sit evenly along the branch line, never in the corner:
+    // explicit end + collapsed rest at 1/3 and 2/3 of the branch segment.
+    const hasBranchMiddle = branchMiddle.kind !== 'none';
+    const branchShift = badge ? (hasBranchMiddle ? '50%' : '100%') : undefined;
+    const shiftStyle = (direction: 1 | -1) =>
+        badge ? { transform: `translateX(${direction > 0 ? '' : '-'}${branchShift})` } : undefined;
 
     return (
         <Paper withBorder p="xs" role="group" aria-label={t('AddStationModal.preview')}>
             <div className={classes.diagram}>
-                {/* Main line track, with dashed out-of-scope continuations. */}
-                <div className={`${classes.track} ${mainTrackClass}`} />
-                {middle.kind === 'collapsed' && (
-                    <div className={`${classes.track} ${classes['track-middle-dashed']} ${mainTrackClass}`} />
-                )}
-                {dashedBefore && (
-                    <div className={`${classes.track} ${classes['track-dashed-left']} ${mainTrackClass}`} />
-                )}
-                {dashedAfter && (
-                    <div className={`${classes.track} ${classes['track-dashed-right']} ${mainTrackClass}`} />
-                )}
-
-                {/* Branch path with rounded right-angle turns at connected ends. */}
-                <div
-                    className={[
-                        classes.path,
-                        isUpper ? classes['path-upper'] : classes['path-lower'],
-                        branchStartIsTerminus ? classes['path-no-left'] : '',
-                        branchEndIsTerminus ? classes['path-no-right'] : '',
-                        badge ? classes['path-existing'] : '',
-                    ].join(' ')}
-                />
-                {/* Existing branch: grey, only the impacted connector highlighted. */}
+                <svg className={classes.lines} viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+                    {mainSegments.map((seg, i) => (
+                        <path
+                            key={`main-${i}`}
+                            d={seg.d}
+                            fill="none"
+                            stroke={grey}
+                            strokeWidth={2}
+                            strokeDasharray={seg.dashed ? '4 4' : undefined}
+                            vectorEffect="non-scaling-stroke"
+                        />
+                    ))}
+                    {branchSegments.map((seg, i) => (
+                        <path
+                            key={`branch-${i}`}
+                            d={seg.d}
+                            fill="none"
+                            stroke={seg.stroke}
+                            strokeWidth={2}
+                            strokeDasharray={seg.dashed ? '4 4' : undefined}
+                            vectorEffect="non-scaling-stroke"
+                        />
+                    ))}
+                </svg>
                 {badge && (
-                    <>
-                        <div
-                            className={`${classes['branch-track-grey']} ${isUpper ? classes['track-upper-row'] : classes['track-lower-row']}`}
-                        />
-                        <div
-                            className={`${classes['connector-grey']} ${badge.side === 'left' ? classes['connector-right'] : classes['connector-left']}`}
-                        />
-                        <div
-                            className={`${classes['connector-impacted']} ${badge.kind === 'connect' ? classes['connector-connect'] : classes['connector-disconnect']} ${badge.side === 'left' ? classes['connector-left'] : classes['connector-right']}`}
-                        />
-                        <span
-                            className={`${classes.badge} ${badge.kind === 'connect' ? classes['badge-connect'] : classes['badge-disconnect']} ${badge.side === 'left' ? classes['badge-left'] : classes['badge-right']}`}
-                            aria-label={badge.kind}
-                            role="img"
-                        >
-                            {badge.kind === 'connect' ? <MdLink size={18} /> : <MdClose size={18} />}
-                        </span>
-                    </>
+                    <span
+                        className={`${classes.badge} ${badge.kind === 'connect' ? classes['badge-connect'] : classes['badge-disconnect']} ${badge.side === 'left' ? classes['badge-left'] : classes['badge-right']}`}
+                        aria-label={badge.kind}
+                        role="img"
+                    >
+                        {badge.kind === 'connect' ? <MdLink size={18} /> : <MdClose size={18} />}
+                    </span>
                 )}
 
                 <div className={classes.cell} style={{ gridColumn: 1, gridRow: mainRow }}>
@@ -151,7 +190,10 @@ export default function BranchPreview(props: BranchPreviewProps) {
                 </div>
 
                 {(branchStartIsTerminus || branchStartLines) && (
-                    <div className={classes.cell} style={{ gridColumn: 1, gridRow: secondRow }}>
+                    <div
+                        className={classes.cell}
+                        style={{ gridColumn: 1, gridRow: secondRow, ...(branchStartLines ? shiftStyle(1) : {}) }}
+                    >
                         <PreviewNodeView
                             lines={branchStartLines ?? [t('AddStationModal.lineStart')]}
                             kind={branchStartLines ? 'existing' : 'terminus'}
@@ -159,7 +201,14 @@ export default function BranchPreview(props: BranchPreviewProps) {
                         />
                     </div>
                 )}
-                <div className={classes.cell} style={{ gridColumn: 2, gridRow: secondRow }}>
+                <div
+                    className={classes.cell}
+                    style={{
+                        gridColumn: 2,
+                        gridRow: secondRow,
+                        ...(badge && hasBranchMiddle ? shiftStyle(badge.side === 'left' ? 1 : -1) : {}),
+                    }}
+                >
                     {branchMiddle.kind === 'new' && (
                         <PreviewNodeView
                             lines={[t('AddStationModal.newStation')]}
@@ -183,7 +232,10 @@ export default function BranchPreview(props: BranchPreviewProps) {
                     )}
                 </div>
                 {(branchEndIsTerminus || branchEndLines) && (
-                    <div className={classes.cell} style={{ gridColumn: 3, gridRow: secondRow }}>
+                    <div
+                        className={classes.cell}
+                        style={{ gridColumn: 3, gridRow: secondRow, ...(branchEndLines ? shiftStyle(-1) : {}) }}
+                    >
                         <PreviewNodeView
                             lines={branchEndLines ?? [t('AddStationModal.lineEnd')]}
                             kind={branchEndLines ? 'existing' : 'terminus'}
