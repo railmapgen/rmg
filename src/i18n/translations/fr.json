@@ -107,7 +107,10 @@
             "autoNum": "Numérotation automatique des stations",
             "reverse": "Pivoter toute la ligne",
             "flip": "Retourner toute la ligne",
-            "swap": "Échanger les branches"
+            "swap": "Échanger les branches",
+            "position": "Position",
+            "upper": "Supérieure",
+            "lower": "Inférieure"
         }
     },
     "StationSidePanel": {
@@ -129,12 +132,6 @@
             "copy": "Copier la correspondance",
             "remove": "Supprimer la correspondance",
             "guangdongIntercity": "Intercité du Guangdong"
-        },
-        "branch": {
-            "firstStation": "Première station",
-            "position": "Position",
-            "upper": "Supérieure",
-            "lower": "Inférieure"
         },
         "more": {
             "title": "Plus de paramètres",

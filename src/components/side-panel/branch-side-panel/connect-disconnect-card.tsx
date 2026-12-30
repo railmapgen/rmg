@@ -1,10 +1,11 @@
-import { Button, Card, Group, Notification, Select, TextInput } from '@mantine/core';
+import { Button, Card, Group, Notification, Select, Switch, TextInput } from '@mantine/core';
 import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineClose } from 'react-icons/md';
-import { Direction, Events } from '../../../constants/constants';
+import { BranchStyle, Direction, Events } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
+import { updateStationBranchType } from '../../../redux/param/action';
 import {
     connect2MainLine,
     disconnectFromMainLine,
@@ -118,6 +119,13 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
     }
     const showPreview = previewData !== null || (isConnectable && isEditing);
 
+    // Through/non-through style of this branch end: branch.right at the
+    // diverge station for the left end, branch.left at the converge station
+    // for the right end.
+    const endStationId = direction === Direction.left ? branch[0] : branch[branch.length - 1];
+    const endDirection = direction === Direction.left ? Direction.right : Direction.left;
+    const branchInfo = endStationId ? stn_list[endStationId]?.branch?.[endDirection] : undefined;
+
     const handleConnect = () => {
         const result = dispatch(connect2MainLine(selection, selectedBranch));
         if (result) {
@@ -163,6 +171,24 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
                     </Button>
                 )}
             </Group>
+
+            {branchInfo && (
+                <Switch
+                    size="xs"
+                    mt="xs"
+                    label={t('Through')}
+                    checked={branchInfo[0] === BranchStyle.through}
+                    onChange={({ currentTarget: { checked } }) =>
+                        dispatch(
+                            updateStationBranchType(
+                                endStationId,
+                                endDirection,
+                                checked ? BranchStyle.through : BranchStyle.nonThrough
+                            )
+                        )
+                    }
+                />
+            )}
 
             {showPreview && (
                 <div className={classes.preview}>

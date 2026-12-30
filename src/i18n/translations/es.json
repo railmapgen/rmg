@@ -107,7 +107,10 @@
             "autoNum": "Numeración automática de estaciones",
             "reverse": "Rotar toda la línea",
             "flip": "Voltear toda la línea",
-            "swap": "Intercambiar ramales"
+            "swap": "Intercambiar ramales",
+            "position": "Posición",
+            "upper": "Superior",
+            "lower": "Inferior"
         }
     },
     "StationSidePanel": {
@@ -129,12 +132,6 @@
             "copy": "Copiar transbordo",
             "remove": "Eliminar transbordo",
             "guangdongIntercity": "Interurbano de Guangdong"
-        },
-        "branch": {
-            "firstStation": "Primera estación",
-            "position": "Posición",
-            "upper": "Superior",
-            "lower": "Inferior"
         },
         "more": {
             "title": "Más configuración",

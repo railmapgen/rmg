@@ -107,7 +107,10 @@
             "autoNum": "車站自動編碼",
             "reverse": "旋轉整條路綫",
             "flip": "反轉整條路綫",
-            "swap": "交換支綫"
+            "swap": "交換支綫",
+            "position": "位置",
+            "upper": "上方",
+            "lower": "下方"
         }
     },
     "StationSidePanel": {
@@ -129,12 +132,6 @@
             "copy": "複製轉乘",
             "remove": "刪除轉乘",
             "guangdongIntercity": "廣東城際"
-        },
-        "branch": {
-            "firstStation": "首站",
-            "position": "位置",
-            "upper": "上方",
-            "lower": "下方"
         },
         "more": {
             "title": "更多設定",

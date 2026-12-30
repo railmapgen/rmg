@@ -107,7 +107,10 @@
             "autoNum": "역 자동 번호 매기기",
             "reverse": "전체 노선을 회전하기",
             "flip": "전체 노선을 뒤집기",
-            "swap": "지선 교환"
+            "swap": "지선 교환",
+            "position": "위치",
+            "upper": "위쪽",
+            "lower": "아래쪽"
         }
     },
     "StationSidePanel": {
@@ -129,12 +132,6 @@
             "copy": "환승 복사",
             "remove": "환승 삭제",
             "guangdongIntercity": "광둥 성제철도"
-        },
-        "branch": {
-            "firstStation": "첫 번째 역",
-            "position": "위치",
-            "upper": "위쪽",
-            "lower": "아래쪽"
         },
         "more": {
             "title": "추가 설정",
