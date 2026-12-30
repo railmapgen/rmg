@@ -15,6 +15,7 @@ import {
     addInterchange,
     addStationService,
     autoNumbering,
+    computeAutoNumbering,
     removeInterchange,
     removeStationService,
     reverseStations,
@@ -512,6 +513,21 @@ describe('ParamSlice', () => {
             expect(nextStationList.stn1.num).toBe('02');
             expect(nextStationList.stn2.num).toBe('03');
             expect(nextStationList.lineend.num).toBeUndefined();
+        });
+
+        it('computeAutoNumbering matches what autoNumbering applies', () => {
+            // The modal preview renders computeAutoNumbering directly, so this
+            // pins preview and action to the same numbers.
+            expect(computeAutoNumbering(branches[0], 1, 2, 'asc')).toEqual([
+                { id: 'stn0', num: '01' },
+                { id: 'stn1', num: '02' },
+                { id: 'stn2', num: '03' },
+            ]);
+            expect(computeAutoNumbering(branches[1], 10, 3, 'desc')).toEqual([
+                { id: 'stn3', num: '010' },
+                { id: 'stn4', num: '009' },
+            ]);
+            expect(computeAutoNumbering(undefined, 1)).toEqual([]);
         });
 
         it('Can number branch in descending order as expected', () => {

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Events } from '../../constants/constants';
 import useBranchOptions from '../../hooks/use-branch-options';
 import { useRootDispatch, useRootSelector } from '../../redux';
-import { autoNumbering } from '../../redux/param/action';
+import { autoNumbering, computeAutoNumbering } from '../../redux/param/action';
 import AutoNumPreview, { type AutoNumPreviewCell, type AutoNumPreviewData } from './auto-num-preview';
 import classes from './common-modal.module.css';
 import { stationPreviewLines } from './preview-node';
@@ -44,12 +44,12 @@ export default function AutoNumModal(props: AutoNumModalProps) {
     const isSubmitDisabled = !from || !maxLength || Number.isNaN(Number(from)) || Number.isNaN(Number(maxLength));
 
     const branch = branches[where] ?? [];
-    // Mirror autoNumbering: endpoints are not renumbered.
-    const renumbered = branch.slice(1, -1);
-    const stationCell = (id: string, idx: number): AutoNumPreviewCell => ({
+    // Same computation the action applies on confirm, so preview cannot drift.
+    const renumbered = computeAutoNumbering(branch, Number(from), Number(maxLength), sort);
+    const stationCell = ({ id, num }: { id: string; num: string }): AutoNumPreviewCell => ({
         kind: 'station',
         key: id,
-        stationNumber: (Number(from) + idx * (sort === 'desc' ? -1 : 1)).toString().padStart(Number(maxLength), '0'),
+        stationNumber: num,
         lines: stationPreviewLines(t, stationList, id),
     });
     const previewData: AutoNumPreviewData | null =
@@ -63,7 +63,7 @@ export default function AutoNumModal(props: AutoNumModalProps) {
                           : [
                                 ...renumbered.slice(0, 2).map(stationCell),
                                 { kind: 'collapsed' as const, key: 'collapsed', count: renumbered.length - 4 },
-                                ...renumbered.slice(-2).map((id, i) => stationCell(id, renumbered.length - 2 + i)),
+                                ...renumbered.slice(-2).map(stationCell),
                             ],
                   dashedBefore: branch.length > 0 && branch[0] !== 'linestart',
                   dashedAfter: branch.length > 0 && branch[branch.length - 1] !== 'lineend',
