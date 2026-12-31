@@ -62,7 +62,7 @@ const DestSHSuburbanRailway = () => {
             id =>
                 [stn_list[id].localisedName.zh, stn_list[id].localisedName.en]
                     .filter(s => s !== undefined)
-                    .map(s => s.replace('\\', '')) as Name
+                    .map(s => s.replaceAll('\\', '')) as Name
         )
         .at(0) ?? ['', ''];
 

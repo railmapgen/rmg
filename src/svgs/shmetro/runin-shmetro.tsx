@@ -449,10 +449,10 @@ const CurrentText = () => {
         () => (
             <>
                 <text className="rmg-name__zh rmg-outline" fontSize={112}>
-                    <SuperscriptText text={zhName.replace('\\', '')} />
+                    <SuperscriptText text={zhName.replaceAll('\\', '')} />
                 </text>
                 <text className="rmg-name__en rmg-outline" fontSize={36} dy={50}>
-                    <SuperscriptText text={enName.replace('\\', '')} />
+                    <SuperscriptText text={enName.replaceAll('\\', '')} />
                 </text>
             </>
         ),

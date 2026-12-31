@@ -72,7 +72,7 @@ const InfoMTR = () => {
                   validDestinationIds
                       .map(stnId => stationList[stnId].localisedName.en)
                       .join('/')
-                      .replace('\\', ' '),
+                      .replaceAll('\\', ' '),
               ];
 
     const destNameEl = useRef<SVGGElement | null>(null);

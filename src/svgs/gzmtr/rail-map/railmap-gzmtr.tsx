@@ -147,7 +147,7 @@ const DirectionIndicatorTextGroup = (props: TextGroupProps) => {
             </text>
             <text className="rmg-name__en" fontSize={14} dy={22}>
                 <SuperscriptText
-                    text={`Towards ${destIds.map(stnId => stationList[stnId].localisedName.en?.replace('\\', ' ')).join('/')}`}
+                    text={`Towards ${destIds.map(stnId => stationList[stnId].localisedName.en?.replaceAll('\\', ' ')).join('/')}`}
                 />
             </text>
         </g>
