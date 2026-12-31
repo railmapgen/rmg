@@ -141,7 +141,7 @@ const BigNext2 = (props: { nextIds: string[]; nameBBox: DOMRect; ignoreNumWidth?
                 }
             });
         });
-    }, [nextNames.toString()]);
+    }, [JSON.stringify(nextNames)]);
 
     const validEnds = props.nextIds.map(stnId =>
         routes.reduce(
