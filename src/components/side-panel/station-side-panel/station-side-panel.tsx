@@ -99,7 +99,10 @@ export default function StationSidePanel() {
     return (
         <Stack className={clsx(classes['tab-body'], classes['station-tab-body'])} gap="xs">
             <Accordion
-                className={clsx(classes['station-browser'], !hasSelectedStation && classes['station-browser-expanded'])}
+                className={clsx(
+                    classes['station-browser'],
+                    !hasSelectedStation && isStationBrowserOpen && classes['station-browser-expanded']
+                )}
                 variant="contained"
                 radius="sm"
                 mt="xs"
