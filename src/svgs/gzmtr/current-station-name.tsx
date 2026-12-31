@@ -79,7 +79,7 @@ export const CurrentStationSecondaryName = (props: CurrentStationSecondaryNamePr
     const [bBox, setBBox] = useState({ x: 0, width: 0 } as DOMRect);
     useEffect(() => {
         if (nameEl.current) setBBox(nameEl.current.getBBox());
-    }, [secondaryName.toString()]);
+    }, [secondaryName.zh, secondaryName.en]);
 
     return (
         <g transform={transform}>
