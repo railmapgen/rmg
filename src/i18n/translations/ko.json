@@ -120,7 +120,10 @@
             "title": "역 정보",
             "num": "역 번호",
             "zhSecondary": "중국어 보조 이름",
-            "enSecondary": "영어 보조 이름"
+            "enSecondary": "영어 보조 이름",
+            "nameMarkup": "역 이름 표기",
+            "nameMarkupLineBreak": "줄바꿈에는 \\를 사용하세요. 예: Guangzhou Baiyun\\Railway Station",
+            "nameMarkupSuperscript": "위첨자에는 ^{...}를 사용하세요. 예: Jianshe 6^{th} Road"
         },
         "interchange": {
             "title": "환승",

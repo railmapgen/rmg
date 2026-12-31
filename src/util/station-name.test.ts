@@ -1,4 +1,4 @@
-import { parseStationName, stationNameLabel, stripSuperscriptMarkup } from './station-name';
+import { parseStationName, stationNameLabel, stripStationNameMarkup } from './station-name';
 
 describe('parseStationName', () => {
     it('returns a plain name as a single non-superscript segment', () => {
@@ -46,17 +46,26 @@ describe('parseStationName', () => {
     });
 });
 
-describe('stripSuperscriptMarkup', () => {
-    it('removes markup but keeps the text', () => {
-        expect(stripSuperscriptMarkup('Jianshe 6^{th} Road')).toBe('Jianshe 6th Road');
-        expect(stripSuperscriptMarkup('Tiyu Xilu')).toBe('Tiyu Xilu');
-        expect(stripSuperscriptMarkup(undefined)).toBe('');
+describe('stripStationNameMarkup', () => {
+    it('removes superscript markup but keeps the text', () => {
+        expect(stripStationNameMarkup('Jianshe 6^{th} Road')).toBe('Jianshe 6th Road');
+        expect(stripStationNameMarkup('Tiyu Xilu')).toBe('Tiyu Xilu');
+        expect(stripStationNameMarkup(undefined)).toBe('');
+    });
+
+    it('turns the line-break marker into a space', () => {
+        expect(stripStationNameMarkup('Guangzhou Baiyun\\Railway Station')).toBe('Guangzhou Baiyun Railway Station');
+        expect(stripStationNameMarkup('Guangzhou Baiyun\\ Railway  Station')).toBe('Guangzhou Baiyun Railway Station');
+        expect(stripStationNameMarkup('\\Jianshe 6^{th}\\Road\\')).toBe('Jianshe 6th Road');
     });
 });
 
 describe('stationNameLabel', () => {
     it('joins Chinese and English names without markup', () => {
         expect(stationNameLabel({ zh: '建设六马路', en: 'Jianshe 6^{th} Road' })).toBe('建设六马路/Jianshe 6th Road');
+        expect(stationNameLabel({ zh: '广州白云站', en: 'Guangzhou Baiyun\\Railway Station' })).toBe(
+            '广州白云站/Guangzhou Baiyun Railway Station'
+        );
         expect(stationNameLabel(undefined)).toBe('/');
     });
 });

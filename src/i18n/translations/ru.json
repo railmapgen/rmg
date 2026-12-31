@@ -120,7 +120,10 @@
             "title": "Информация о станции",
             "num": "Код станции",
             "zhSecondary": "Дополнительное название на китайском",
-            "enSecondary": "Дополнительное название на английском"
+            "enSecondary": "Дополнительное название на английском",
+            "nameMarkup": "Разметка названия станции",
+            "nameMarkupLineBreak": "Используйте \\ для переноса строки, напр. Guangzhou Baiyun\\Railway Station",
+            "nameMarkupSuperscript": "Используйте ^{...} для верхнего индекса, напр. Jianshe 6^{th} Road"
         },
         "interchange": {
             "title": "Пересадка",

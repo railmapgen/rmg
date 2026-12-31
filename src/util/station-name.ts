@@ -57,14 +57,24 @@ export const parseStationName = (name: string): StationNameSegment[] => {
     return segments;
 };
 
-/** Station name without superscript markup, for plain-text contexts. */
-export const stripSuperscriptMarkup = (name?: string): string =>
+/**
+ * Station name as plain text, for UI controls, filenames and character
+ * counts: superscript markup is removed (its text stays) and the `\`
+ * line-break marker becomes a space, so `Guangzhou Baiyun\Railway Station`
+ * reads and searches as `Guangzhou Baiyun Railway Station`. A visible marker
+ * character would preserve the break position, but break position is layout,
+ * not identity, and it would break natural search and copying.
+ */
+export const stripStationNameMarkup = (name?: string): string =>
     name
         ? parseStationName(name)
               .map(segment => segment.text)
               .join('')
+              .replaceAll('\\', ' ')
+              .replace(/\s+/g, ' ')
+              .trim()
         : '';
 
-/** `中文/English` label without superscript markup, for selectors and lists. */
+/** `中文/English` plain-text label, for selectors and lists. */
 export const stationNameLabel = (name?: Translation): string =>
-    `${stripSuperscriptMarkup(name?.zh)}/${stripSuperscriptMarkup(name?.en)}`;
+    `${stripStationNameMarkup(name?.zh)}/${stripStationNameMarkup(name?.en)}`;

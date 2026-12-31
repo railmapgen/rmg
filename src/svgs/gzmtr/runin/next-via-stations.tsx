@@ -1,6 +1,6 @@
 import { CanvasType, ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
-import { stripSuperscriptMarkup } from '../../../util/station-name';
+import { stripStationNameMarkup } from '../../../util/station-name';
 import SuperscriptText from '../../superscript-text';
 import ArrowGzmtr, { ARROW_WIDTH } from '../arrow-gzmtr';
 import {
@@ -59,7 +59,7 @@ export default function NextViaStations({ nameBBox }: NextViaStationsProps) {
         arrow: {
             x:
                 direction === ShortDirection.left
-                    ? (115 + 50 * (0.5 + stripSuperscriptMarkup(zhName).length) + nameBcrX) / 2 - 20
+                    ? (115 + 50 * (0.5 + stripStationNameMarkup(zhName).length) + nameBcrX) / 2 - 20
                     : ((svgWidth + nameBBox.width) / 2 +
                           (svgWidth * COACH_NUMBER_X_PERCENTAGE - COACH_NUMBER_WIDTH / 2)) /
                           2 +
