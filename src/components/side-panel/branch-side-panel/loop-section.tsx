@@ -19,6 +19,7 @@ import {
     setLoopLeftAndRightFactor,
     setLoopMidpointStation,
 } from '../../../redux/param/param-slice';
+import { stationNameLabel } from '../../../util/station-name';
 import classes from '../side-panel.module.css';
 
 export default function LoopSection() {
@@ -101,8 +102,7 @@ export default function LoopSection() {
                             label={t('Midpoint station')}
                             value={loop_info.midpoint_station}
                             data={branches[0].slice(1, -1).map(value => {
-                                const { zh, en } = stationList[value].localisedName;
-                                return { value, label: `${zh}/${en}` };
+                                return { value, label: stationNameLabel(stationList[value].localisedName) };
                             })}
                             onChange={value => dispatch(setLoopMidpointStation(value as string))}
                             allowDeselect={false}

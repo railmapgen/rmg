@@ -8,6 +8,7 @@ import useBranchOptions from '../../hooks/use-branch-options';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { setSelectedStation, setSidePanelMode } from '../../redux/app/app-slice';
 import { addStationsBetween, MAX_STATIONS_TO_ADD } from '../../redux/param/add-station-action';
+import { stationNameLabel } from '../../util/station-name';
 import AddStationPreview, { type PreviewNode } from './add-station-preview';
 import classes from './common-modal.module.css';
 import { stationPreviewLines } from './preview-node';
@@ -58,7 +59,7 @@ export default function AddStationModal(props: AddStationModalProps) {
         if (id === 'linestart') return t('AddStationModal.lineStart');
         if (id === 'lineend') return t('AddStationModal.lineEnd');
         const name = stationList[id]?.localisedName;
-        return name ? `${name.zh}/${name.en}` : id;
+        return name ? stationNameLabel(name) : id;
     };
 
     const stationLines = (id: string) => stationPreviewLines(t, stationList, id);

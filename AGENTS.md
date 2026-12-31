@@ -75,6 +75,10 @@ Several modals preview their result before confirming (add station, new branch/e
 - SHMetro: a new branch is always upper; an external line is a branch that is always at the bottom. A branch starting at the line start or ending at the line end has its own terminus node plus the new station; between existing stations it bypasses through one new station.
 - Auto numbering is GZMTR-only; its preview uses the HTML `gzmtr-station-code` component from `src/components/common/` as the node, with the track in the line colour.
 
+## Station name markup
+
+Station names are plain strings with two conventions, in every style: `\` splits the name into lines, and `^{...}` marks free text as superscript (e.g. `Jianshe 6^{th} Road` for 建设六马路 on Guangzhou Metro Line 12). Parse with `parseStationName` in `src/util/station-name.ts` and render inside SVG `<text>` with `SuperscriptText` from `src/svgs/superscript-text.tsx`; do not re-implement parsing per style. Lines are split first, so a superscript never spans a line break, and malformed markup (empty, unclosed, lone `^`/`}`) renders literally. Plain-text contexts (selectors, preview labels, filenames) use `stripSuperscriptMarkup` / `stationNameLabel` from the same util so markup never leaks into labels. Character-count layout based on a name must count the stripped name.
+
 ## Useful commands
 
 - `npx vitest run src/path/to/file.test.tsx` runs a focused test.

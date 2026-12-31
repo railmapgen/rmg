@@ -14,6 +14,7 @@ import {
     updateColine,
     updateColineColor,
 } from '../../../redux/param/coline-action';
+import { stationNameLabel } from '../../../util/station-name';
 import classes from '../side-panel.module.css';
 import ColineCard from './coline-card';
 
@@ -30,7 +31,7 @@ export default function ColineSection() {
     const possibleCombinations = dispatch(getPossibleCombinations(selectedBranch));
 
     const getStationPairDisplayName = (pair: [string, string]) => {
-        return pair.map(id => `${stationList[id].localisedName.zh}/${stationList[id].localisedName.en}`).join(' ~ ');
+        return pair.map(id => stationNameLabel(stationList[id].localisedName)).join(' ~ ');
     };
 
     const routeOptions = possibleCombinations.map(pair => ({

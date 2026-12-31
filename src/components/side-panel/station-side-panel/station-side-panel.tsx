@@ -8,6 +8,7 @@ import { RmgStyle } from '../../../constants/constants';
 import useBranchOptions from '../../../hooks/use-branch-options';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { setSelectedBranch, setSelectedStation } from '../../../redux/app/app-slice';
+import { stationNameLabel } from '../../../util/station-name';
 import GzmtrStationCode from '../../common/gzmtr-station-code';
 import RMLineBadge from '../../common/rm-line-badge';
 import AddStationModal from '../../modal/add-station-modal';
@@ -37,7 +38,7 @@ export default function StationSidePanel() {
         items: branches[Number(branch.value)].flatMap(stationId => {
             if (!isValidStation(stationId)) return [];
             const stationInfo = stationList[stationId];
-            const label = `${stationInfo.localisedName.zh}/${stationInfo.localisedName.en}`;
+            const label = stationNameLabel(stationInfo.localisedName);
             return [{ stationId, stationInfo, label }];
         }),
     }));
@@ -51,9 +52,7 @@ export default function StationSidePanel() {
     const selectedInterchangeLines = hasSelectedStation
         ? selectedStationInfo.transfer.groups.flatMap(group => group.lines ?? [])
         : [];
-    const stationBrowserLabel = hasSelectedStation
-        ? `${selectedStationInfo.localisedName.zh}/${selectedStationInfo.localisedName.en}`
-        : t('Station');
+    const stationBrowserLabel = hasSelectedStation ? stationNameLabel(selectedStationInfo.localisedName) : t('Station');
 
     const handleSelectStation = (branchId: number, stationId: string) => {
         dispatch(setSelectedBranch(branchId));

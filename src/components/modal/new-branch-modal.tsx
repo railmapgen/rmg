@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Events, RmgStyle } from '../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { addStation, getNewBranchAllowedEnds, verifyNewBranchEnds } from '../../redux/param/add-station-action';
+import { stationNameLabel } from '../../util/station-name';
 import BranchPreview, { type BranchPreviewData } from './branch-preview';
 import classes from './common-modal.module.css';
 import { stationPreviewLines } from './preview-node';
@@ -50,7 +51,7 @@ export default function NewBranchModal(props: NewBranchModalProps) {
                         ? t('AddStationModal.lineStart')
                         : id === 'lineend'
                           ? t('AddStationModal.lineEnd')
-                          : `${stationList[id]?.localisedName.zh}/${stationList[id]?.localisedName.en}`,
+                          : stationNameLabel(stationList[id]?.localisedName),
             })),
         ];
     };

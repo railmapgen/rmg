@@ -2,6 +2,7 @@ import { logger } from '@railmapgen/rmg-runtime';
 import type { Translation } from '@railmapgen/rmg-translate';
 import { memo, useEffect, useRef } from 'react';
 import { Direction } from '../../../../constants/constants';
+import SuperscriptText from '../../../superscript-text';
 
 interface StationNameProps {
     stnName: Translation;
@@ -60,12 +61,12 @@ export default memo(
         return (
             <g ref={nameEl} textAnchor={getTextAnchor(align)}>
                 <text className="rmg-name__zh" fontSize={18} transform="scale(1,0.97)">
-                    {zhName}
+                    <SuperscriptText text={zhName} />
                 </text>
 
                 {enName.split('\\').map((txt, i) => (
                     <text key={i} className="rmg-name__en" fontSize={10} dy={getDy(i)}>
-                        {txt}
+                        <SuperscriptText text={txt} />
                     </text>
                 ))}
             </g>

@@ -1,5 +1,6 @@
 import type { Translation } from '@railmapgen/rmg-translate';
 import { type SVGProps, useEffect, useRef, useState } from 'react';
+import SuperscriptText from '../../superscript-text';
 
 type NextStationSecondaryProps = {
     secName: Translation;
@@ -26,10 +27,10 @@ export default function NextStationSecondary({ secName, ...others }: NextStation
             </g>
             <g ref={nameEl}>
                 <text className="rmg-name__zh" fontSize={18}>
-                    {zh}
+                    <SuperscriptText text={zh} />
                 </text>
                 <text className="rmg-name__en" fontSize={10} dy={15}>
-                    {en}
+                    <SuperscriptText text={en} />
                 </text>
             </g>
         </g>

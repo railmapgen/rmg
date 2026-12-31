@@ -2,6 +2,8 @@ import { StationNumber } from '@railmapgen/svg-assets/gzmtr';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { CanvasType, PanelTypeGZMTR, ShortDirection } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
+import { stripSuperscriptMarkup } from '../../util/station-name';
+import SuperscriptText from '../superscript-text';
 import ArrowGzmtr from './arrow-gzmtr';
 import CurrentStationName, { CurrentStationSecondaryName } from './current-station-name';
 import NextStation from './runin/next-station';
@@ -157,7 +159,7 @@ const BigNext2 = (props: { nextIds: string[]; nameBBox: DOMRect; ignoreNumWidth?
         )
     );
 
-    const nextNameZHCount = Math.max(...nextNames.map(names => names.zh?.length ?? 0));
+    const nextNameZHCount = Math.max(...nextNames.map(names => stripSuperscriptMarkup(names.zh).length));
     const nameBcrX = (svgWidth - nameBBox.width) / 2;
 
     const transforms = {
@@ -207,7 +209,7 @@ const BigNext2 = (props: { nextIds: string[]; nameBBox: DOMRect; ignoreNumWidth?
                             transform={`translate(${transforms.nextName.x},${DIRECTION_GAP * i})`}
                         >
                             <text className="rmg-name__zh" fontSize={NEXT_ZH_NAME_FONT_SIZE}>
-                                {name.zh}
+                                <SuperscriptText text={name.zh} />
                             </text>
                             {name.en?.split('\\')?.map((txt, j) => (
                                 <text
@@ -216,18 +218,24 @@ const BigNext2 = (props: { nextIds: string[]; nameBBox: DOMRect; ignoreNumWidth?
                                     fontSize={NEXT_EN_NAME_FONT_SIZE}
                                     y={22 + j * NEXT_EN_NAME_FONT_SIZE}
                                 >
-                                    {txt}
+                                    <SuperscriptText text={txt} />
                                 </text>
                             ))}
                             <text className="rmg-name__zh" fontSize={18.5} y={-35}>
-                                {`${validEnds[i].map(s => stationList[s].localisedName.zh).join('/')}方向`}
+                                <SuperscriptText
+                                    text={`${validEnds[i].map(s => stationList[s].localisedName.zh).join('/')}方向`}
+                                />
                             </text>
                             <text className="rmg-name__en rmg-name__gzmtr--next2-dest" y={-20}>
-                                {'Towards ' +
-                                    validEnds[i]
-                                        .map(s => stationList[s].localisedName.en)
-                                        .join('/')
-                                        .replace('\\', ' ')}
+                                <SuperscriptText
+                                    text={
+                                        'Towards ' +
+                                        validEnds[i]
+                                            .map(s => stationList[s].localisedName.en)
+                                            .join('/')
+                                            .replace('\\', ' ')
+                                    }
+                                />
                             </text>
                         </g>
                     </Fragment>

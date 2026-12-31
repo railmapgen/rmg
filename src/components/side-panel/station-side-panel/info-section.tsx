@@ -53,6 +53,7 @@ export default function InfoSection() {
                     <TextInput
                         label={t('English name')}
                         value={localisedName.en ?? ''}
+                        placeholder="Jianshe 6^{th} Road"
                         onChange={({ currentTarget: { value } }) =>
                             dispatch(updateStationName(selectedStation, 'en', value))
                         }

@@ -1,5 +1,6 @@
 import type { Translation } from '@railmapgen/rmg-translate';
 import { type SVGProps, useEffect, useRef, useState } from 'react';
+import SuperscriptText from '../../superscript-text';
 
 interface StationSecondaryNameProps extends SVGProps<SVGGElement> {
     stnName: Translation;
@@ -38,10 +39,10 @@ export default function StationSecondaryName(props: StationSecondaryNameProps) {
             </g>
             <g ref={nameEl} textAnchor="middle">
                 <text className="rmg-name__zh" fontSize={13}>
-                    {zhName}
+                    <SuperscriptText text={zhName} />
                 </text>
                 <text dy={10} className="rmg-name__en" fontSize={6.5}>
-                    {enName}
+                    <SuperscriptText text={enName} />
                 </text>
             </g>
         </g>

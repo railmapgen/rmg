@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { CanvasType } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
+import SuperscriptText from '../superscript-text';
 import SvgWrapper from '../svg-wrapper';
 
 const CANVAS_TYPE = CanvasType.RunIn;
@@ -57,10 +58,10 @@ const Station = () => {
                 dx={character_spacing / 2}
                 letterSpacing={character_spacing}
             >
-                {zhName.replace('\\', '')}
+                <SuperscriptText text={zhName.replace('\\', '')} />
             </text>
             <text className="rmg-name__en rmg-outline" fontSize={36} dy={75}>
-                {enName.replace('\\', '')}
+                <SuperscriptText text={enName.replace('\\', '')} />
             </text>
         </g>
     );

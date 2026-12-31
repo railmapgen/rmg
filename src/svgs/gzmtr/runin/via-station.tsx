@@ -2,6 +2,7 @@ import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import { GuangdongIntercityLineIcon, LineIcon } from '@railmapgen/svg-assets/gzmtr';
 import { forwardRef, type SVGProps, useEffect, useRef, useState } from 'react';
 import { isGuangdongIntercity, type StationInfo } from '../../../constants/constants';
+import SuperscriptText from '../../superscript-text';
 
 type ViaStationProps = {
     stationInfo: StationInfo;
@@ -28,11 +29,11 @@ const ViaStation = forwardRef<SVGGElement, ViaStationProps>(function ViaStation(
         <g ref={ref} {...others}>
             <g ref={nameRef}>
                 <text className="rmg-name__zh" fontSize={20}>
-                    {localisedName.zh}
+                    <SuperscriptText text={localisedName.zh} />
                 </text>
                 {localisedName.en?.split('\\')?.map((text, i) => (
                     <text key={i} className="rmg-name__en" fontSize={12} dy={19 + 12 * i}>
-                        {text}
+                        <SuperscriptText text={text} />
                     </text>
                 ))}
             </g>

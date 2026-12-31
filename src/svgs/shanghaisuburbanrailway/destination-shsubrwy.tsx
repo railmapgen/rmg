@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { CanvasType, type Name, type ShortDirection } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
+import SuperscriptText from '../superscript-text';
 import SvgWrapper from '../svg-wrapper';
 
 const CANVAS_TYPE = CanvasType.Destination;
@@ -126,7 +127,7 @@ const Terminal = (props: { dest_name: Name }) => {
                 textAnchor={direction === 'l' ? 'end' : 'start'}
             >
                 <text className="rmg-name__zh rmg-outline" fontSize={70} dy={7}>
-                    {`往${dest_name[0]}`}
+                    <SuperscriptText text={`往${dest_name[0]}`} />
                 </text>
             </g>
             <g
@@ -139,7 +140,7 @@ const Terminal = (props: { dest_name: Name }) => {
                     dx={direction === 'l' ? -nameWidth : 0}
                     dy={40}
                 >
-                    {`To ${dest_name[1]}`}
+                    <SuperscriptText text={`To ${dest_name[1]}`} />
                 </text>
             </g>
         </g>
