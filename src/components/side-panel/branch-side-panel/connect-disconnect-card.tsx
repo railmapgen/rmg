@@ -13,6 +13,7 @@ import {
     getPossibleDirection,
     getPossibleStations,
 } from '../../../redux/param/connect-disconnect-branch';
+import { stationNameLabel } from '../../../util/station-name';
 import GzmtrStationCode from '../../common/gzmtr-station-code';
 import BranchPreview, { type BranchPreviewData } from '../../modal/branch-preview';
 import modalClasses from '../../modal/common-modal.module.css';
@@ -51,7 +52,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
         { value: '', label: t('Please select...'), disabled: true },
         ...possibleStations.map(value => ({
             value,
-            label: `${stn_list[value]?.localisedName.zh}/${stn_list[value]?.localisedName.en}`,
+            label: stationNameLabel(stn_list[value]?.localisedName),
         })),
     ];
 
@@ -154,7 +155,7 @@ export default function ConnectDisconnectCard(props: ConnectDisconnectCardProps)
         <Card className={classes.card} withBorder>
             <Group gap="xs" wrap="nowrap">
                 <Text fw={600} truncate>
-                    {`${branchEndInfo.localisedName.zh}/${branchEndInfo.localisedName.en}`}
+                    {stationNameLabel(branchEndInfo.localisedName)}
                 </Text>
                 {style === RmgStyle.GZMTR && branchEndInfo.num && (
                     <div style={{ marginLeft: 'auto', flex: 'none' }}>

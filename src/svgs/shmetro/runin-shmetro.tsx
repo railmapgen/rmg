@@ -6,6 +6,7 @@ import { CanvasType, type StationDict } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
 import { isColineBranch } from '../../redux/param/coline-action';
 import { calculateColineStations } from '../methods/shmetro-coline';
+import SuperscriptText from '../superscript-text';
 import SvgWrapper from '../svg-wrapper';
 import PujiangLineDefs from './pujiang-line-filter';
 
@@ -448,10 +449,10 @@ const CurrentText = () => {
         () => (
             <>
                 <text className="rmg-name__zh rmg-outline" fontSize={112}>
-                    {zhName.replace('\\', '')}
+                    <SuperscriptText text={zhName.replace('\\', '')} />
                 </text>
                 <text className="rmg-name__en rmg-outline" fontSize={36} dy={50}>
-                    {enName.replace('\\', '')}
+                    <SuperscriptText text={enName.replace('\\', '')} />
                 </text>
             </>
         ),
@@ -474,7 +475,7 @@ const NextText = (props: { nextName: Translation } & SVGProps<SVGGElement>) => {
                                 key={name}
                                 dy={(array.length - 1 - i) * -50 - (enName.split('\\').length - 1) * 30}
                             >
-                                {name}
+                                <SuperscriptText text={name} />
                             </text>
                         ))}
                         {enName.split('\\').map((name, i, array) => (
@@ -484,7 +485,7 @@ const NextText = (props: { nextName: Translation } & SVGProps<SVGGElement>) => {
                                 key={name}
                                 dy={28 + (array.length - 1 - i) * -30}
                             >
-                                {name}
+                                <SuperscriptText text={name} />
                             </text>
                         ))}
                     </>

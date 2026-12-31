@@ -6,6 +6,7 @@ import { CanvasType, type ColineInfo, type Name, type ShortDirection } from '../
 import { useRootSelector } from '../../redux';
 import { isColineBranch } from '../../redux/param/coline-action';
 import { get_pivot_stations } from '../methods/shmetro-loop';
+import SuperscriptText from '../superscript-text';
 import SvgWrapper from '../svg-wrapper';
 
 const CANVAS_TYPE = CanvasType.Destination;
@@ -236,10 +237,10 @@ const Terminal = forwardRef(function Terminal(props: { dest_names: Name[] }, ref
                 {dest_names.map((name, i) => (
                     <Fragment key={i}>
                         <text className="rmg-name__zh rmg-outline" fontSize={70} dy={i * -100 + 7} key={`zh${i}`}>
-                            {`往${name[0]}`}
+                            <SuperscriptText text={`往${name[0]}`} />
                         </text>
                         <text className="rmg-name__en rmg-outline" fontSize={25} dy={i * -100 + 40} key={`en${i}`}>
-                            {`To ${name[1]}`}
+                            <SuperscriptText text={`To ${name[1]}`} />
                         </text>
                     </Fragment>
                 ))}

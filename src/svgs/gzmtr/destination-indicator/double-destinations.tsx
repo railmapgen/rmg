@@ -1,7 +1,9 @@
 import { Fragment, type SVGProps } from 'react';
 import { ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
+import { stripSuperscriptMarkup } from '../../../util/station-name';
 import { isSafari } from '../../../util/utils';
+import SuperscriptText from '../../superscript-text';
 
 interface DoubleDestinationsProps extends SVGProps<SVGGElement> {
     destIds: string[];
@@ -13,7 +15,7 @@ export function DoubleDestinations(props: DoubleDestinationsProps) {
     const direction = useRootSelector(store => store.param.direction);
     const stationList = useRootSelector(store => store.param.stn_list);
 
-    const charCounts = destIds.map(stnId => stationList[stnId].localisedName.zh?.length ?? 0);
+    const charCounts = destIds.map(stnId => stripSuperscriptMarkup(stationList[stnId].localisedName.zh).length);
     const minCharCounts = Math.min(...charCounts);
     const charSpacing =
         minCharCounts > 1 && charCounts[0] !== charCounts[1]
@@ -35,7 +37,7 @@ export function DoubleDestinations(props: DoubleDestinationsProps) {
                             letterSpacing={isLonger ? '0em' : `${charSpacing}em`}
                             dx={!offsetRequired ? '0em' : `${charSpacing}em`}
                         >
-                            {stationList[id].localisedName.zh}
+                            <SuperscriptText text={stationList[id].localisedName.zh} />
                         </text>
                         <text
                             className="rmg-name__en"
@@ -43,7 +45,7 @@ export function DoubleDestinations(props: DoubleDestinationsProps) {
                             x={direction === ShortDirection.left ? 0 : -75}
                             y={-1 + 42 * i}
                         >
-                            {`Towards ${stationList[id].localisedName.en?.replace('\\', ' ')}`}
+                            <SuperscriptText text={`Towards ${stationList[id].localisedName.en?.replace('\\', ' ')}`} />
                         </text>
                     </Fragment>
                 );

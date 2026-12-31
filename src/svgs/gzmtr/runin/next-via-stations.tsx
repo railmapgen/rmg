@@ -1,5 +1,7 @@
 import { CanvasType, ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
+import { stripSuperscriptMarkup } from '../../../util/station-name';
+import SuperscriptText from '../../superscript-text';
 import ArrowGzmtr, { ARROW_WIDTH } from '../arrow-gzmtr';
 import {
     COACH_NUMBER_WIDTH,
@@ -57,7 +59,7 @@ export default function NextViaStations({ nameBBox }: NextViaStationsProps) {
         arrow: {
             x:
                 direction === ShortDirection.left
-                    ? (115 + 50 * (0.5 + zhName.length) + nameBcrX) / 2 - 20
+                    ? (115 + 50 * (0.5 + stripSuperscriptMarkup(zhName).length) + nameBcrX) / 2 - 20
                     : ((svgWidth + nameBBox.width) / 2 +
                           (svgWidth * COACH_NUMBER_X_PERCENTAGE - COACH_NUMBER_WIDTH / 2)) /
                           2 +
@@ -91,12 +93,12 @@ export default function NextViaStations({ nameBBox }: NextViaStationsProps) {
                 <g textAnchor="start" transform={`translate(${transforms.nextName.x},0)`}>
                     <g fontWeight="bold">
                         <text className="rmg-name__zh" fontSize={NEXT_ZH_NAME_FONT_SIZE}>
-                            {zhName}
+                            <SuperscriptText text={zhName} />
                         </text>
                         <g fontSize={NEXT_EN_NAME_FONT_SIZE}>
                             {enName.split('\\').map((txt, i) => (
                                 <text className="rmg-name__en" dy={40 + i * NEXT_EN_NAME_FONT_SIZE} key={i}>
-                                    {txt}
+                                    <SuperscriptText text={txt} />
                                 </text>
                             ))}
                         </g>

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { CanvasType, ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
+import { stripSuperscriptMarkup } from '../../../util/station-name';
+import SuperscriptText from '../../superscript-text';
 import ArrowGzmtr from '../arrow-gzmtr';
 import NextStationSecondary from './next-station-secondary';
 import { NAME_NUM_GAP, NEXT_ARROW_SCALE, NUM_WIDTH } from './runin-utils';
@@ -27,7 +29,7 @@ export default function NextStation({ nextId, nameBBox, ignoreNumWidth }: NextSt
         if (nextNameEl.current) setNextBBox(nextNameEl.current.getBBox());
     }, [zhName, enName]);
 
-    const nextNameZHCount = zhName.length;
+    const nextNameZHCount = stripSuperscriptMarkup(zhName).length;
     const nameBcrX = (svgWidth - nameBBox.width) / 2;
 
     const transforms = {
@@ -74,12 +76,12 @@ export default function NextStation({ nextId, nameBBox, ignoreNumWidth }: NextSt
                 </g>
                 <g textAnchor="start" ref={nextNameEl} transform={`translate(${transforms.nextName.x},0)`}>
                     <text className="rmg-name__zh" fontSize={NEXT_ZH_NAME_FONT_SIZE}>
-                        {zhName}
+                        <SuperscriptText text={zhName} />
                     </text>
                     <g fontSize={NEXT_EN_NAME_FONT_SIZE}>
                         {enName.split('\\').map((txt, i) => (
                             <text className="rmg-name__en" dy={30 + i * NEXT_EN_NAME_FONT_SIZE} key={i}>
-                                {txt}
+                                <SuperscriptText text={txt} />
                             </text>
                         ))}
                     </g>

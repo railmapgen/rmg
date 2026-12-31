@@ -1,6 +1,8 @@
 import type { Translation } from '@railmapgen/rmg-translate';
 import { memo, type SVGProps, useEffect, useRef, useState } from 'react';
 import type { PanelTypeGZMTR } from '../../constants/constants';
+import { stripSuperscriptMarkup } from '../../util/station-name';
+import SuperscriptText from '../superscript-text';
 
 const ZH_NAME_FONT_SIZE = 92;
 
@@ -27,7 +29,7 @@ export default memo(
 
         const nameEl = useRef<SVGGElement | null>(null);
 
-        const letterSpacing = getLetterSpacing(panelType, stnName.zh?.length);
+        const letterSpacing = getLetterSpacing(panelType, stripSuperscriptMarkup(stnName.zh).length);
 
         useEffect(() => {
             if (nameEl.current && onUpdate) {
@@ -48,12 +50,12 @@ export default memo(
                     x={`${letterSpacing / 2}em`}
                     letterSpacing={`${letterSpacing}em`}
                 >
-                    {stnName.zh}
+                    <SuperscriptText text={stnName.zh} />
                 </text>
                 <g fontSize={40}>
                     {stnName.en?.split('\\')?.map((txt, i) => (
                         <text className="rmg-name__en" key={i} dy={72 + i * 42}>
-                            {txt}
+                            <SuperscriptText text={txt} />
                         </text>
                     ))}
                 </g>
@@ -91,10 +93,10 @@ export const CurrentStationSecondaryName = (props: CurrentStationSecondaryNamePr
             </g>
             <g ref={nameEl} textAnchor="middle">
                 <text className="rmg-name__zh" fontSize={26}>
-                    {secondaryName.zh}
+                    <SuperscriptText text={secondaryName.zh} />
                 </text>
                 <text dy={22} className="rmg-name__en" fontSize={14}>
-                    {secondaryName.en}
+                    <SuperscriptText text={secondaryName.en} />
                 </text>
             </g>
         </g>

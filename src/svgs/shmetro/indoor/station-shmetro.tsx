@@ -13,6 +13,7 @@ import {
 } from 'react';
 import type { ExtendedInterchangeInfo, InterchangeGroup, Services } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
+import SuperscriptText from '../../superscript-text';
 
 /**
  * Which direction to display station name. Currently shmetro only.
@@ -208,7 +209,7 @@ const StationName = forwardRef(function StationName(
                                 className="rmg-name__zh"
                                 dy={nameDirection === 'upward' ? 16 * i : (array.length - 1 - i) * -16}
                             >
-                                {txt}
+                                <SuperscriptText text={txt} />
                             </text>
                         ))}
                         <g fontSize={9.6}>
@@ -221,7 +222,7 @@ const StationName = forwardRef(function StationName(
                                         (nameDirection === 'upward' ? (name.length > 1 ? name.length * 7.5 : 0) : 0)
                                     }
                                 >
-                                    {txt}
+                                    <SuperscriptText text={txt} />
                                 </text>
                             ))}
                         </g>

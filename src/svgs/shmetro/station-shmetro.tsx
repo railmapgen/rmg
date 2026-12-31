@@ -3,6 +3,7 @@ import type { Translation } from '@railmapgen/rmg-translate';
 import { forwardRef, type JSX, memo, type Ref, type SVGProps, useEffect, useMemo, useRef, useState } from 'react';
 import type { ExtendedInterchangeInfo, Facilities, InterchangeGroup } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
+import SuperscriptText from '../superscript-text';
 
 interface Props {
     stnId: string;
@@ -190,7 +191,7 @@ const StationName = forwardRef(function StationName(
                                         (oneLine ? EN_HEIGHT : (enName.split('\\').length - 1) * -EN_HEIGHT)
                                     }
                                 >
-                                    {txt}
+                                    <SuperscriptText text={txt} />
                                 </text>
                             ))}
                         </g>
@@ -201,7 +202,7 @@ const StationName = forwardRef(function StationName(
                                     className="rmg-name__en rmg-outline"
                                     dy={(arr.length - 2 - i) * -EN_HEIGHT + 2}
                                 >
-                                    {txt}
+                                    <SuperscriptText text={txt} />
                                 </text>
                             ))}
                         </g>

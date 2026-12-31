@@ -1,6 +1,7 @@
 import { Indicator, Stack, Text, ThemeIcon } from '@mantine/core';
 import type { TFunction } from 'i18next';
 import { MdOutlineAdd } from 'react-icons/md';
+import { stripSuperscriptMarkup } from '../../util/station-name';
 import classes from './preview-node.module.css';
 
 export type PreviewNodeKind = 'context' | 'existing' | 'new' | 'terminus';
@@ -101,5 +102,5 @@ export function stationPreviewLines(
     if (id === 'linestart') return [t('AddStationModal.lineStart')];
     if (id === 'lineend') return [t('AddStationModal.lineEnd')];
     const name = stationList[id]?.localisedName;
-    return name ? [name.zh, name.en].filter((line): line is string => !!line) : [id];
+    return name ? [name.zh, name.en].filter((line): line is string => !!line).map(stripSuperscriptMarkup) : [id];
 }
