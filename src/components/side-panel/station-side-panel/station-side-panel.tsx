@@ -78,12 +78,18 @@ export default function StationSidePanel() {
 
     // The selected station may disappear (deletion, loading another param,
     // topology edits). Clear the stale selection instead of rendering
-    // settings for a station that no longer exists.
+    // settings for a station that no longer exists. If it still exists but
+    // moved to another branch (e.g. after swapping branches), follow it so
+    // the selector check and the settings stay in sync.
     useEffect(() => {
-        if (isValidStation(selectedStation) && !stationList[selectedStation]) {
+        if (!isValidStation(selectedStation)) return;
+        if (!stationList[selectedStation]) {
             dispatch(setSelectedStation('linestart'));
+        } else if (!branches[selectedBranch]?.includes(selectedStation)) {
+            const branchId = branches.findIndex(branch => branch.includes(selectedStation));
+            if (branchId >= 0) dispatch(setSelectedBranch(branchId));
         }
-    }, [dispatch, selectedStation, stationList]);
+    }, [branches, dispatch, selectedBranch, selectedStation, stationList]);
 
     const handleSelectStation = (branchId: number, stationId: string) => {
         dispatch(setSelectedBranch(branchId));
