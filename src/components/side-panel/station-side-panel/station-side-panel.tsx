@@ -1,10 +1,10 @@
 import { Accordion, Button, Divider, Group, Stack, Text, TextInput } from '@mantine/core';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import clsx from 'clsx';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineAdd, MdOutlineCheck } from 'react-icons/md';
-import { RmgStyle } from '../../../constants/constants';
+import { RmgStyle, SidePanelMode } from '../../../constants/constants';
 import useBranchOptions from '../../../hooks/use-branch-options';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { setSelectedBranch, setSelectedStation } from '../../../redux/app/app-slice';
@@ -23,13 +23,31 @@ export default function StationSidePanel() {
     const { t } = useTranslation();
 
     const dispatch = useRootDispatch();
-    const { selectedBranch, selectedStation } = useRootSelector(state => state.app);
+    const { isSidePanelOpen, sidePanelMode, selectedBranch, selectedStation } = useRootSelector(state => state.app);
     const { style, line_num: lineNumber, theme, stn_list: stationList } = useRootSelector(state => state.param);
     const { branches } = useRootSelector(state => state.helper);
 
     const [isAddStationModalOpen, setIsAddStationModalOpen] = useState(false);
     const [stationFilter, setStationFilter] = useState('');
     const [isStationBrowserOpen, setIsStationBrowserOpen] = useState(true);
+    const stationListRef = useRef<HTMLDivElement>(null);
+
+    // Returning to the station tab (or reopening the browser) scrolls the
+    // selected station back into view inside the selector list.
+    useEffect(() => {
+        if (!isSidePanelOpen || sidePanelMode !== SidePanelMode.STATION || !isStationBrowserOpen) return;
+        const frame = requestAnimationFrame(() => {
+            const list = stationListRef.current;
+            const selected = list?.querySelector<HTMLElement>('[aria-pressed="true"]');
+            if (!list || !selected) return;
+            const listRect = list.getBoundingClientRect();
+            const selectedRect = selected.getBoundingClientRect();
+            if (selectedRect.top < listRect.top || selectedRect.bottom > listRect.bottom) {
+                list.scrollTop += selectedRect.top - listRect.top - (listRect.height - selectedRect.height) / 2;
+            }
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [isSidePanelOpen, sidePanelMode, isStationBrowserOpen]);
 
     const branchOptions = useBranchOptions();
     const stationOptions = branchOptions.map(branch => ({
@@ -62,7 +80,7 @@ export default function StationSidePanel() {
     return (
         <Stack className={clsx(classes['tab-body'], classes['station-tab-body'])} gap="xs">
             <Accordion
-                className={classes['station-browser']}
+                className={clsx(classes['station-browser'], !hasSelectedStation && classes['station-browser-expanded'])}
                 variant="contained"
                 radius="sm"
                 mt="xs"
@@ -101,7 +119,7 @@ export default function StationSidePanel() {
                         </Group>
                     </Accordion.Control>
                     <Accordion.Panel>
-                        <Stack gap={4}>
+                        <Stack className={classes['station-browser-content']} gap={4}>
                             <Group gap="xs" align="flex-end" wrap="wrap">
                                 <TextInput
                                     aria-label={t('Search stations')}
@@ -120,7 +138,14 @@ export default function StationSidePanel() {
                                 </Button>
                             </Group>
 
-                            <Stack className={classes['station-list']} gap="xs">
+                            <Stack
+                                ref={stationListRef}
+                                className={clsx(
+                                    classes['station-list'],
+                                    !hasSelectedStation && classes['station-list-expanded']
+                                )}
+                                gap="xs"
+                            >
                                 {filteredStationOptions.map(group =>
                                     group.items.length > 0 ? (
                                         <Stack key={group.branchId} gap={2}>
@@ -185,21 +210,19 @@ export default function StationSidePanel() {
                 </Accordion.Item>
             </Accordion>
 
-            <Stack className={classes['station-settings']} gap="xs">
-                {isValidStation(selectedStation) && (
-                    <>
-                        <InfoSection />
+            {isValidStation(selectedStation) && (
+                <Stack className={classes['station-settings']} gap="xs">
+                    <InfoSection />
 
-                        <Divider />
+                    <Divider />
 
-                        <InterchangeSection />
+                    <InterchangeSection />
 
-                        <Divider />
+                    <Divider />
 
-                        <MoreSection />
-                    </>
-                )}
-            </Stack>
+                    <MoreSection />
+                </Stack>
+            )}
 
             <AddStationModal isOpen={isAddStationModalOpen} onClose={() => setIsAddStationModalOpen(false)} />
         </Stack>
