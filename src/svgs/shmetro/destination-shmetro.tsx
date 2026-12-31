@@ -71,14 +71,14 @@ const DestSHMetro = () => {
         !one_line
             ? dest_ids.map(id => {
                   const { zh = '', en = '' } = stn_list[id].localisedName;
-                  return [zh.replace('\\', ''), en.replace('\\', '')];
+                  return [zh.replaceAll('\\', ''), en.replaceAll('\\', '')];
               })
             : [
                   // only one line in `sh` type
                   [
                       dest_ids.map(id => stn_list[id].localisedName.zh).join('，'),
                       dest_ids.map(id => stn_list[id].localisedName.en).join(', '),
-                  ].map(s => s.replace('\\', '')) as Name,
+                  ].map(s => s.replaceAll('\\', '')) as Name,
               ];
 
     // get destination id(s)

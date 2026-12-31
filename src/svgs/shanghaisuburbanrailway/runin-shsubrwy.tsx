@@ -58,10 +58,10 @@ const Station = () => {
                 dx={character_spacing / 2}
                 letterSpacing={character_spacing}
             >
-                <SuperscriptText text={zhName.replace('\\', '')} />
+                <SuperscriptText text={zhName.replaceAll('\\', '')} />
             </text>
             <text className="rmg-name__en rmg-outline" fontSize={36} dy={75}>
-                <SuperscriptText text={enName.replace('\\', '')} />
+                <SuperscriptText text={enName.replaceAll('\\', '')} />
             </text>
         </g>
     );

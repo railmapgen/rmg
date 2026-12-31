@@ -33,7 +33,9 @@ export default function SuperscriptText(props: { text?: string }) {
     if (!segments.some(segment => segment.superscript)) {
         return <>{text}</>;
     }
-    const raise = style === RmgStyle.GZMTR || style === RmgStyle.MTR ? (/[㐀-鿿豈-﫿]/.test(text) ? 0.16 : 0.19) : 0.28;
+    // Han characters mark Chinese text, which uses the central baseline.
+    const isChinese = /\p{Script=Han}/u.test(text);
+    const raise = style === RmgStyle.GZMTR || style === RmgStyle.MTR ? (isChinese ? 0.16 : 0.19) : 0.28;
     return (
         <>
             {segments.map((segment, i) =>

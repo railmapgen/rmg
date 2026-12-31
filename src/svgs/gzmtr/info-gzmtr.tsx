@@ -233,7 +233,7 @@ const BigNext2 = (props: { nextIds: string[]; nameBBox: DOMRect; ignoreNumWidth?
                                         validEnds[i]
                                             .map(s => stationList[s].localisedName.en)
                                             .join('/')
-                                            .replace('\\', ' ')
+                                            .replaceAll('\\', ' ')
                                     }
                                 />
                             </text>

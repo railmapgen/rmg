@@ -45,7 +45,9 @@ export function DoubleDestinations(props: DoubleDestinationsProps) {
                             x={direction === ShortDirection.left ? 0 : -75}
                             y={-1 + 42 * i}
                         >
-                            <SuperscriptText text={`Towards ${stationList[id].localisedName.en?.replace('\\', ' ')}`} />
+                            <SuperscriptText
+                                text={`Towards ${stationList[id].localisedName.en?.replaceAll('\\', ' ')}`}
+                            />
                         </text>
                     </Fragment>
                 );
