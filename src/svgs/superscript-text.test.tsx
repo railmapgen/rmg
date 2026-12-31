@@ -1,3 +1,6 @@
+import { RmgStyle } from '../constants/constants';
+import { setStyle } from '../redux/param/param-slice';
+import { createTestStore } from '../setupTests';
 import { render } from '../test-utils';
 import SuperscriptText from './superscript-text';
 
@@ -27,9 +30,32 @@ describe('SuperscriptText', () => {
         const tspans = container.querySelectorAll('tspan');
         expect([...tspans].map(tspan => tspan.textContent)).toEqual(['Jianshe 6', 'th', ' Road']);
         expect(tspans[1].getAttribute('font-size')).toBe('65%');
-        expect(tspans[1].getAttribute('dy')).toBe('-0.43em');
-        expect(tspans[2].getAttribute('dy')).toBe('0.28em');
+        // Default test style is MTR: dominant-baseline middle on English
+        // names shifts a smaller tspan up, so the raise is compensated.
+        expect(tspans[1].getAttribute('dy')).toBe('-0.29em');
+        expect(tspans[2].getAttribute('dy')).toBe('0.19em');
         expect(container.querySelector('text')?.textContent).toBe('Jianshe 6th Road');
+    });
+
+    it('raises further on alphabetic-baseline styles and less for central-baseline Chinese', () => {
+        const renderInStyle = (style: RmgStyle, text: string) => {
+            const store = createTestStore();
+            store.dispatch(setStyle(style));
+            const { container } = render(
+                <svg>
+                    <title>Test SVG</title>
+                    <text fontSize={20}>
+                        <SuperscriptText text={text} />
+                    </text>
+                </svg>,
+                { store }
+            );
+            return container.querySelectorAll('tspan')[1].getAttribute('dy');
+        };
+        // SHMetro leaves names on the alphabetic baseline: full 0.28em raise.
+        expect(renderInStyle(RmgStyle.SHMetro, 'Jianshe 6^{th} Road')).toBe('-0.43em');
+        // GZMTR Chinese names use dominant-baseline central: larger offset.
+        expect(renderInStyle(RmgStyle.GZMTR, '建设6^{th}马路')).toBe('-0.25em');
     });
 
     it('renders malformed markup literally', () => {
