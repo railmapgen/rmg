@@ -73,12 +73,10 @@ const appSlice = createSlice({
         },
 
         setIsSidePanelOpen: (state, action: PayloadAction<boolean>) => {
+            // Preserve the selection across close/reopen (#833 step 3) so
+            // reopening returns to the station being inspected. A selection
+            // that no longer exists is cleared by the station panel.
             state.isSidePanelOpen = action.payload;
-            if (!action.payload) {
-                state.selectedStation = 'linestart';
-                state.selectedBranch = 0;
-                state.selectedColine = undefined;
-            }
         },
 
         setSidePanelMode: (state, action: PayloadAction<SidePanelMode>) => {
