@@ -36,7 +36,10 @@ export default function StationSidePanel() {
     // selected station back into view inside the selector list.
     useEffect(() => {
         if (!isSidePanelOpen || sidePanelMode !== SidePanelMode.STATION || !isStationBrowserOpen) return;
-        const frame = requestAnimationFrame(() => {
+        // Measure after the panel/tab layout settles: once shortly after
+        // (selector shrinking after a selection) and again after the side
+        // panel open transition, when the list becomes scrollable.
+        const scrollSelectedIntoView = () => {
             const list = stationListRef.current;
             const selected = list?.querySelector<HTMLElement>('[aria-pressed="true"]');
             if (!list || !selected) return;
@@ -45,9 +48,10 @@ export default function StationSidePanel() {
             if (selectedRect.top < listRect.top || selectedRect.bottom > listRect.bottom) {
                 list.scrollTop += selectedRect.top - listRect.top - (listRect.height - selectedRect.height) / 2;
             }
-        });
-        return () => cancelAnimationFrame(frame);
-    }, [isSidePanelOpen, sidePanelMode, isStationBrowserOpen]);
+        };
+        const timers = [setTimeout(scrollSelectedIntoView, 50), setTimeout(scrollSelectedIntoView, 400)];
+        return () => timers.forEach(clearTimeout);
+    }, [isSidePanelOpen, sidePanelMode, isStationBrowserOpen, selectedBranch, selectedStation]);
 
     const branchOptions = useBranchOptions();
     const stationOptions = branchOptions.map(branch => ({
@@ -71,6 +75,15 @@ export default function StationSidePanel() {
         ? selectedStationInfo.transfer.groups.flatMap(group => group.lines ?? [])
         : [];
     const stationBrowserLabel = hasSelectedStation ? stationNameLabel(selectedStationInfo.localisedName) : t('Station');
+
+    // The selected station may disappear (deletion, loading another param,
+    // topology edits). Clear the stale selection instead of rendering
+    // settings for a station that no longer exists.
+    useEffect(() => {
+        if (isValidStation(selectedStation) && !stationList[selectedStation]) {
+            dispatch(setSelectedStation('linestart'));
+        }
+    }, [dispatch, selectedStation, stationList]);
 
     const handleSelectStation = (branchId: number, stationId: string) => {
         dispatch(setSelectedBranch(branchId));
@@ -210,7 +223,7 @@ export default function StationSidePanel() {
                 </Accordion.Item>
             </Accordion>
 
-            {isValidStation(selectedStation) && (
+            {hasSelectedStation && (
                 <Stack className={classes['station-settings']} gap="xs">
                     <InfoSection />
 
