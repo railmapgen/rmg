@@ -120,7 +120,10 @@
             "title": "Información de estación",
             "num": "Código de estación",
             "zhSecondary": "Nombre secundario en chino",
-            "enSecondary": "Nombre secundario en inglés"
+            "enSecondary": "Nombre secundario en inglés",
+            "nameMarkup": "Marcado del nombre de la estación",
+            "nameMarkupLineBreak": "Usa \\ para un salto de línea, p. ej. Guangzhou Baiyun\\Railway Station",
+            "nameMarkupSuperscript": "Usa ^{...} para superíndice, p. ej. Jianshe 6^{th} Road"
         },
         "interchange": {
             "title": "Transbordo",

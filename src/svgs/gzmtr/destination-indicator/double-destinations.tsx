@@ -1,7 +1,7 @@
 import { Fragment, type SVGProps } from 'react';
 import { ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
-import { stripSuperscriptMarkup } from '../../../util/station-name';
+import { stripStationNameMarkup } from '../../../util/station-name';
 import { isSafari } from '../../../util/utils';
 import SuperscriptText from '../../superscript-text';
 
@@ -15,7 +15,7 @@ export function DoubleDestinations(props: DoubleDestinationsProps) {
     const direction = useRootSelector(store => store.param.direction);
     const stationList = useRootSelector(store => store.param.stn_list);
 
-    const charCounts = destIds.map(stnId => stripSuperscriptMarkup(stationList[stnId].localisedName.zh).length);
+    const charCounts = destIds.map(stnId => stripStationNameMarkup(stationList[stnId].localisedName.zh).length);
     const minCharCounts = Math.min(...charCounts);
     const charSpacing =
         minCharCounts > 1 && charCounts[0] !== charCounts[1]

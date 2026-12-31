@@ -120,7 +120,10 @@
             "title": "Station info",
             "num": "Station code",
             "zhSecondary": "Chinese secondary",
-            "enSecondary": "English secondary"
+            "enSecondary": "English secondary",
+            "nameMarkup": "Station name markup",
+            "nameMarkupLineBreak": "Use \\ for a line break, e.g. Guangzhou Baiyun\\Railway Station",
+            "nameMarkupSuperscript": "Use ^{...} for superscript, e.g. Jianshe 6^{th} Road"
         },
         "interchange": {
             "title": "Interchange",

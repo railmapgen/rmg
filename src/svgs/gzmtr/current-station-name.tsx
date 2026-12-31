@@ -1,7 +1,7 @@
 import type { Translation } from '@railmapgen/rmg-translate';
 import { memo, type SVGProps, useEffect, useRef, useState } from 'react';
 import type { PanelTypeGZMTR } from '../../constants/constants';
-import { stripSuperscriptMarkup } from '../../util/station-name';
+import { stripStationNameMarkup } from '../../util/station-name';
 import SuperscriptText from '../superscript-text';
 
 const ZH_NAME_FONT_SIZE = 92;
@@ -29,7 +29,7 @@ export default memo(
 
         const nameEl = useRef<SVGGElement | null>(null);
 
-        const letterSpacing = getLetterSpacing(panelType, stripSuperscriptMarkup(stnName.zh).length);
+        const letterSpacing = getLetterSpacing(panelType, stripStationNameMarkup(stnName.zh).length);
 
         useEffect(() => {
             if (nameEl.current && onUpdate) {

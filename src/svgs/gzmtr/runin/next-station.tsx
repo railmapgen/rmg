@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CanvasType, ShortDirection } from '../../../constants/constants';
 import { useRootSelector } from '../../../redux';
-import { stripSuperscriptMarkup } from '../../../util/station-name';
+import { stripStationNameMarkup } from '../../../util/station-name';
 import SuperscriptText from '../../superscript-text';
 import ArrowGzmtr from '../arrow-gzmtr';
 import NextStationSecondary from './next-station-secondary';
@@ -29,7 +29,7 @@ export default function NextStation({ nextId, nameBBox, ignoreNumWidth }: NextSt
         if (nextNameEl.current) setNextBBox(nextNameEl.current.getBBox());
     }, [zhName, enName]);
 
-    const nextNameZHCount = stripSuperscriptMarkup(zhName).length;
+    const nextNameZHCount = stripStationNameMarkup(zhName).length;
     const nameBcrX = (svgWidth - nameBBox.width) / 2;
 
     const transforms = {

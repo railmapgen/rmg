@@ -2,7 +2,7 @@ import { StationNumber } from '@railmapgen/svg-assets/gzmtr';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { CanvasType, PanelTypeGZMTR, ShortDirection } from '../../constants/constants';
 import { useRootSelector } from '../../redux';
-import { stripSuperscriptMarkup } from '../../util/station-name';
+import { stripStationNameMarkup } from '../../util/station-name';
 import SuperscriptText from '../superscript-text';
 import ArrowGzmtr from './arrow-gzmtr';
 import CurrentStationName, { CurrentStationSecondaryName } from './current-station-name';
@@ -159,7 +159,7 @@ const BigNext2 = (props: { nextIds: string[]; nameBBox: DOMRect; ignoreNumWidth?
         )
     );
 
-    const nextNameZHCount = Math.max(...nextNames.map(names => stripSuperscriptMarkup(names.zh).length));
+    const nextNameZHCount = Math.max(...nextNames.map(names => stripStationNameMarkup(names.zh).length));
     const nameBcrX = (svgWidth - nameBBox.width) / 2;
 
     const transforms = {

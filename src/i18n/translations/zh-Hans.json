@@ -120,7 +120,10 @@
             "title": "车站信息",
             "num": "车站代码",
             "zhSecondary": "中文次要名称",
-            "enSecondary": "英文次要名称"
+            "enSecondary": "英文次要名称",
+            "nameMarkup": "车站名称标记",
+            "nameMarkupLineBreak": "使用 \\ 换行，例如 Guangzhou Baiyun\\Railway Station",
+            "nameMarkupSuperscript": "使用 ^{...} 表示上标，例如 Jianshe 6^{th} Road"
         },
         "interchange": {
             "title": "换乘",

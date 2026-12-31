@@ -1,7 +1,8 @@
-import { Group, Switch, TextInput, Title } from '@mantine/core';
+import { ActionIcon, Group, Switch, Text, TextInput, Title, Tooltip } from '@mantine/core';
 import { RMSection, RMSectionBody, RMSectionHeader } from '@railmapgen/mantine-components';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
+import { MdOutlineInfo } from 'react-icons/md';
 import { RmgStyle } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import {
@@ -26,9 +27,32 @@ export default function InfoSection() {
     return (
         <RMSection>
             <RMSectionHeader>
-                <Title order={3} size="h4">
-                    {t('StationSidePanel.info.title')}
-                </Title>
+                <Group gap={4} align="center">
+                    <Title order={3} size="h4">
+                        {t('StationSidePanel.info.title')}
+                    </Title>
+                    <Tooltip
+                        multiline
+                        w={280}
+                        position="bottom-start"
+                        events={{ hover: true, focus: true, touch: true }}
+                        label={
+                            <>
+                                <Text size="sm">{t('StationSidePanel.info.nameMarkupLineBreak')}</Text>
+                                <Text size="sm">{t('StationSidePanel.info.nameMarkupSuperscript')}</Text>
+                            </>
+                        }
+                    >
+                        <ActionIcon
+                            variant="subtle"
+                            color="gray"
+                            size="sm"
+                            aria-label={t('StationSidePanel.info.nameMarkup')}
+                        >
+                            <MdOutlineInfo />
+                        </ActionIcon>
+                    </Tooltip>
+                </Group>
             </RMSectionHeader>
 
             <RMSectionBody className={clsx(classes['section-body'], classes.fields)}>

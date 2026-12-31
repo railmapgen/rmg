@@ -8,7 +8,7 @@ import { useRootDispatch, useRootSelector } from '../../redux';
 import { setLoadingProgress, stopLoading } from '../../redux/app/app-slice';
 import { setCurrentStation } from '../../redux/param/param-slice';
 import { cloneSvgCanvas, test } from '../../util/export-utils';
-import { stripSuperscriptMarkup } from '../../util/station-name';
+import { stripStationNameMarkup } from '../../util/station-name';
 import { downloadAs, downloadBlobAs, isSafari, waitForMs } from '../../util/utils';
 import classes from './common-modal.module.css';
 
@@ -90,7 +90,7 @@ export default function DownloadModal(props: DownloadModalProps) {
             // (but not for gzmtr and have no idea why)
             document.body.appendChild(elem);
 
-            const filename = `rmg.${stnId}.${stripSuperscriptMarkup(stationList[stnId].localisedName.en)}`.replaceAll(
+            const filename = `rmg.${stnId}.${stripStationNameMarkup(stationList[stnId].localisedName.en)}`.replaceAll(
                 /\\|\/|\||\*|:|\?|<|>|"/g,
                 '_'
             ); // forbidden characters on windows \ / : * ? " < > |
