@@ -3,6 +3,7 @@ import { userEvent } from '@testing-library/user-event';
 import { BranchStyle, type StationDict } from '../../constants/constants';
 import rootReducer from '../../redux';
 import { getBranches } from '../../redux/helper/graph-theory-util';
+import { moveStationToBranch } from '../../redux/param/move-station-action';
 import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import MoveStationModal from './move-station-modal';
@@ -80,5 +81,47 @@ describe('MoveStationModal', () => {
         expect(stationList.stn5.parents).toEqual(['stn6']);
         expect(stationList.stn5.children).toEqual(['stn3']);
         expect(stationList.stn3.branch?.left).toEqual([BranchStyle.through, 'stn5']);
+    });
+
+    it('moves a station to a different branch', async () => {
+        const store = createStore('stn2');
+        render(<MoveStationModal isOpen onClose={vi.fn()} />, { store });
+
+        await user.selectOptions(screen.getByLabelText('Target location'), '1');
+        await user.selectOptions(screen.getByLabelText('Between'), 'stn5|stn6');
+        await user.click(screen.getByRole('button', { name: 'Confirm' }));
+
+        const stationList = store.getState().param.stn_list;
+        expect(stationList.stn1.children).toEqual(['stn3', 'stn5']);
+        expect(stationList.stn2.parents).toEqual(['stn5']);
+        expect(stationList.stn2.children).toEqual(['stn6']);
+        expect(stationList.stn6.parents).toEqual(['stn2']);
+    });
+
+    it('removes the branch when its only station moves away', () => {
+        const singleBranchList = {
+            ...mockStationList,
+            stn3: {
+                ...mockStationList.stn3,
+                parents: ['stn2', 'stn5'],
+                branch: { left: [BranchStyle.through, 'stn5'] },
+            },
+            stn5: { ...mockStationList.stn5, children: ['stn3'] },
+        } as unknown as StationDict;
+        delete (singleBranchList as Record<string, unknown>).stn6;
+        const store = createTestStore({
+            app: { ...initialState.app, selectedBranch: 1, selectedStation: 'stn5' },
+            param: { ...initialState.param, stn_list: singleBranchList },
+            helper: { ...initialState.helper, branches: getBranches(singleBranchList) },
+        });
+
+        expect(store.dispatch(moveStationToBranch('stn5', 0, 'stn3', 'stn4'))).toBe(true);
+        const stationList = store.getState().param.stn_list;
+        expect(stationList.stn1.children).toEqual(['stn2']);
+        expect(stationList.stn1.branch?.right).toBeUndefined();
+        expect(stationList.stn3.parents).toEqual(['stn2']);
+        expect(stationList.stn3.branch?.left).toBeUndefined();
+        expect(stationList.stn5.parents).toEqual(['stn3']);
+        expect(stationList.stn5.children).toEqual(['stn4']);
     });
 });
