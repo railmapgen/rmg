@@ -78,7 +78,10 @@ const engineRecomputesBaselineShift = (): boolean => {
  * Chromium, landing about 0.09em (en) or 0.12em (zh) too high, so the
  * raise is reduced by that amount there. WebKit does not recompute the
  * offset, so on engines detected not to recompute, the raise is increased
- * by a further 0.15em to land at the same height. Chinese text is
+ * by a further 0.08em — enough to match the alphabetic styles' height in
+ * the same engine (verified against SHMetro in Safari iOS, #860), rather
+ * than Chromium's height, which the alphabetic styles do not reach in
+ * WebKit either. Chinese text is
  * detected by Han characters, matching how the zh/en classes are applied;
  * a name in the other script is off by at most the 0.03em difference
  * between the two compensations.
@@ -99,7 +102,7 @@ export default function SuperscriptText(props: { text?: string }) {
     const middleOrCentral = style === RmgStyle.GZMTR || style === RmgStyle.MTR;
     let raise = middleOrCentral ? (isChinese ? 0.16 : 0.19) : 0.28;
     if (middleOrCentral && !engineRecomputesBaselineShift()) {
-        raise += 0.15;
+        raise += 0.08;
     }
     return (
         <>
