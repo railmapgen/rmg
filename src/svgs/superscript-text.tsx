@@ -22,49 +22,12 @@ const RAISE: Record<RmgStyle, { zh: number; en: number }> = {
 // GZMTR/MTR to match the alphabetic styles. Verified in Safari iOS (#860).
 const WEBKIT_EXTRA_RAISE = 0.08;
 
-let recomputesBaselineShift: boolean | undefined;
-
-/** Whether this engine recomputes the baseline shift for a smaller tspan. */
-const engineRecomputesBaselineShift = (): boolean => {
-    if (recomputesBaselineShift !== undefined) return recomputesBaselineShift;
-    const isWebKit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|jsdom/.test(navigator.userAgent);
-    if (isWebKit) {
-        recomputesBaselineShift = false;
-        return recomputesBaselineShift;
-    }
-    recomputesBaselineShift = true;
-    try {
-        // Probe: 65% tspan under `middle` at dy=-0.29em; its `h` bottom
-        // sits ~0.35em above the digit bottom if the shift is recomputed,
-        // ~0.20em if not.
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('width', '200');
-        svg.setAttribute('height', '200');
-        svg.style.position = 'fixed';
-        svg.style.left = '-1000px';
-        svg.style.top = '0';
-        svg.style.pointerEvents = 'none';
-        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('font-size', '100');
-        text.setAttribute('dominant-baseline', 'middle');
-        text.setAttribute('y', '100');
-        text.textContent = '6';
-        const tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-        tspan.setAttribute('font-size', '65%');
-        tspan.setAttribute('dy', '-0.29em');
-        tspan.textContent = 'th';
-        text.appendChild(tspan);
-        svg.appendChild(text);
-        document.body.appendChild(svg);
-        const digit = text.getExtentOfChar(0);
-        const h = text.getExtentOfChar(2);
-        recomputesBaselineShift = (digit.y + digit.height - (h.y + h.height)) / 100 > 0.28;
-        svg.remove();
-    } catch {
-        // Keep the default (tests, SSR).
-    }
-    return recomputesBaselineShift;
-};
+// Classified once at module load: WebKit (Safari and every iOS browser)
+// is the engine that does not recompute; Chromium and Gecko do.
+const IS_WEBKIT =
+    typeof navigator !== 'undefined' &&
+    /AppleWebKit/.test(navigator.userAgent) &&
+    !/Chrome|Chromium|Edg|jsdom/.test(navigator.userAgent);
 
 /**
  * Renders a station name inside an SVG `<text>`, turning `^{...}` markup
@@ -82,7 +45,7 @@ export default function SuperscriptText(props: { text?: string }) {
     // Han characters mark Chinese text, matching the zh/en name classes.
     const isChinese = /\p{Script=Han}/u.test(text);
     let raise = RAISE[style][isChinese ? 'zh' : 'en'];
-    if ((style === RmgStyle.GZMTR || style === RmgStyle.MTR) && !engineRecomputesBaselineShift()) {
+    if ((style === RmgStyle.GZMTR || style === RmgStyle.MTR) && IS_WEBKIT) {
         raise += WEBKIT_EXTRA_RAISE;
     }
     return (
