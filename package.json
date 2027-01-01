@@ -52,5 +52,5 @@
         "lint:fix": "biome check --write",
         "preview": "vite preview"
     },
-    "version": "6.1.2"
+    "version": "6.1.3"
 }
