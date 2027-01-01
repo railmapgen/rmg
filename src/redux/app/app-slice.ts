@@ -87,7 +87,7 @@ const appSlice = createSlice({
             state.selectedStation = action.payload;
         },
 
-        setSelectedColine: (state, action: PayloadAction<number>) => {
+        setSelectedColine: (state, action: PayloadAction<number | undefined>) => {
             state.selectedColine = action.payload;
         },
 

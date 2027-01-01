@@ -46,7 +46,10 @@ export default function StationSidePanel() {
             const listRect = list.getBoundingClientRect();
             const selectedRect = selected.getBoundingClientRect();
             if (selectedRect.top < listRect.top || selectedRect.bottom > listRect.bottom) {
-                list.scrollTop += selectedRect.top - listRect.top - (listRect.height - selectedRect.height) / 2;
+                list.scrollTo({
+                    top: list.scrollTop + selectedRect.top - listRect.top - (listRect.height - selectedRect.height) / 2,
+                    behavior: 'smooth',
+                });
             }
         };
         const timers = [setTimeout(scrollSelectedIntoView, 50), setTimeout(scrollSelectedIntoView, 400)];
@@ -82,6 +85,7 @@ export default function StationSidePanel() {
     // moved to another branch (e.g. after swapping branches), follow it so
     // the selector check and the settings stay in sync.
     useEffect(() => {
+        if (selectedBranch >= branches.length) dispatch(setSelectedBranch(0));
         if (!isValidStation(selectedStation)) return;
         if (!stationList[selectedStation]) {
             dispatch(setSelectedStation('linestart'));
