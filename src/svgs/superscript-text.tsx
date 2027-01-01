@@ -16,13 +16,23 @@ import { parseStationName } from '../util/station-name';
 let recomputesBaselineShift: boolean | undefined;
 const engineRecomputesBaselineShift = (): boolean => {
     if (recomputesBaselineShift !== undefined) return recomputesBaselineShift;
+    // WebKit (Safari and every iOS browser) is known not to recompute;
+    // the probe below covers other engines. The first UAT round relied
+    // on the probe alone in Safari and it did not trigger.
+    if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|jsdom/.test(navigator.userAgent)) {
+        recomputesBaselineShift = false;
+        return recomputesBaselineShift;
+    }
     recomputesBaselineShift = true;
     try {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('width', '200');
         svg.setAttribute('height', '200');
-        svg.style.position = 'absolute';
-        svg.style.visibility = 'hidden';
+        // Offscreen but rendered: WebKit may not measure a hidden SVG.
+        svg.style.position = 'fixed';
+        svg.style.left = '-1000px';
+        svg.style.top = '0';
+        svg.style.pointerEvents = 'none';
         const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         text.setAttribute('font-size', '100');
         text.setAttribute('dominant-baseline', 'middle');
@@ -41,7 +51,11 @@ const engineRecomputesBaselineShift = (): boolean => {
         recomputesBaselineShift = raise > 0.28;
         svg.remove();
     } catch {
-        // Keep the default.
+        // Measurement unavailable: WebKit (Safari and every iOS browser)
+        // is the engine known not to recompute.
+        recomputesBaselineShift = !(
+            /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|jsdom/.test(navigator.userAgent)
+        );
     }
     return recomputesBaselineShift;
 };
