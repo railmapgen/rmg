@@ -1,6 +1,6 @@
-import type { BranchStyle, StationDict } from '../../constants/constants';
 import type { RootDispatch, RootState } from '../index';
 import { setStationsBulk } from './action';
+import { detachStation, insertStationsBetween } from './topology';
 
 /**
  * Move a station to between two consecutive stations of any branch
@@ -44,80 +44,8 @@ export const moveStationToBranch = (stationId: string, where: number, from: stri
             return false;
         }
 
-        // Removing the only station of a branch removes the branch itself:
-        // drop both edges and handles instead of connecting prev -> next.
-        const isOnlyBranchStation =
-            sourceBranch.length === 3 &&
-            stationList[prev].children.length === 2 &&
-            stationList[next].parents.length === 2;
-        const removed: StationDict = isOnlyBranchStation
-            ? {
-                  ...stationList,
-                  [prev]: {
-                      ...stationList[prev],
-                      children: stationList[prev].children.filter(id => id !== stationId),
-                      branch: { left: stationList[prev].branch?.left, right: undefined },
-                  },
-                  [next]: {
-                      ...stationList[next],
-                      parents: stationList[next].parents.filter(id => id !== stationId),
-                      branch: { left: undefined, right: stationList[next].branch?.right },
-                  },
-              }
-            : {
-                  ...stationList,
-                  [prev]: {
-                      ...stationList[prev],
-                      children: stationList[prev].children.map(id => (id === stationId ? next : id)),
-                      branch: {
-                          left: stationList[prev].branch?.left,
-                          right:
-                              stationList[prev].branch?.right?.[1] === stationId
-                                  ? (stationList[prev].branch?.right?.with(1, next) as [BranchStyle, string])
-                                  : stationList[prev].branch?.right,
-                      },
-                  },
-                  [next]: {
-                      ...stationList[next],
-                      parents: stationList[next].parents.map(id => (id === stationId ? prev : id)),
-                      branch: {
-                          left:
-                              stationList[next].branch?.left?.[1] === stationId
-                                  ? (stationList[next].branch?.left?.with(1, prev) as [BranchStyle, string])
-                                  : stationList[next].branch?.left,
-                          right: stationList[next].branch?.right,
-                      },
-                  },
-              };
-
-        // Insert between from and to in the intermediate list, so moving
-        // next to the original neighbours still lands correctly.
-        const moved: StationDict = {
-            ...removed,
-            [from]: {
-                ...removed[from],
-                children: removed[from].children.map(id => (id === to ? stationId : id)),
-                branch: {
-                    left: removed[from].branch?.left,
-                    right:
-                        removed[from].branch?.right?.[1] === to
-                            ? (removed[from].branch?.right?.with(1, stationId) as [BranchStyle, string])
-                            : removed[from].branch?.right,
-                },
-            },
-            [to]: {
-                ...removed[to],
-                parents: removed[to].parents.map(id => (id === from ? stationId : id)),
-                branch: {
-                    left:
-                        removed[to].branch?.left?.[1] === from
-                            ? (removed[to].branch?.left?.with(1, stationId) as [BranchStyle, string])
-                            : removed[to].branch?.left,
-                    right: removed[to].branch?.right,
-                },
-            },
-            [stationId]: { ...station, parents: [from], children: [to] },
-        };
+        const detached = detachStation(stationList, stationId);
+        const moved = insertStationsBetween(detached, from, to, [{ id: stationId, info: station }]);
 
         dispatch(setStationsBulk(moved));
         return true;

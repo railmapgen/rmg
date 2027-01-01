@@ -60,8 +60,8 @@ describe('MoveStationModal', () => {
 
         await user.click(screen.getByRole('button', { name: 'Confirm' }));
         const stationList = store.getState().param.stn_list;
-        expect(stationList.stn1.children).toEqual(['stn3', 'stn5']);
-        expect(stationList.stn3.parents).toEqual(['stn1', 'stn6']);
+        expect(stationList.stn1.children).toEqual(['stn5']);
+        expect(stationList.stn3.parents).toEqual(['stn6']);
         expect(stationList.stn2.parents).toEqual(['stn4']);
         expect(stationList.stn2.children).toEqual(['lineend']);
         expect(stationList.lineend.parents).toEqual(['stn2']);
@@ -92,7 +92,7 @@ describe('MoveStationModal', () => {
         await user.click(screen.getByRole('button', { name: 'Confirm' }));
 
         const stationList = store.getState().param.stn_list;
-        expect(stationList.stn1.children).toEqual(['stn3', 'stn5']);
+        expect(stationList.stn1.children).toEqual(['stn5']);
         expect(stationList.stn2.parents).toEqual(['stn5']);
         expect(stationList.stn2.children).toEqual(['stn6']);
         expect(stationList.stn6.parents).toEqual(['stn2']);

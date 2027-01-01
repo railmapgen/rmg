@@ -1,62 +1,12 @@
 import { nanoid } from 'nanoid';
-import { BranchStyle, type StationDict } from '../../constants/constants';
+import { BranchStyle } from '../../constants/constants';
 import { getYShareMTR } from '../../methods';
 import type { RootDispatch, RootState } from '../index';
 import { setStationsBulk } from './action';
+import { insertStationsBetween } from './topology';
 import { initStationInfo } from './util';
 
 export const MAX_STATIONS_TO_ADD = 50;
-
-/**
- * Splice a chain of new stations into the existing reciprocal edge
- * `from -> to`, in line order. Branch handles only move at the two ends of
- * the splice: `from`'s `branch.right` (when it pointed at `to`) now points
- * at the first new station, and `to`'s `branch.left` (when it pointed at
- * `from`) now points at the last new station. Every intermediate new
- * station has exactly one parent and one child, so the DAG shape is
- * unchanged apart from the lengthened path. Callers must verify the edge
- * is reciprocal before splicing, and apply the result as one bulk update.
- */
-const spliceStationsBetween = (stationList: StationDict, from: string, to: string, newIds: string[]): StationDict => {
-    const firstNewId = newIds[0];
-    const lastNewId = newIds[newIds.length - 1];
-
-    return {
-        ...stationList,
-        [from]: {
-            ...stationList[from],
-            children: stationList[from].children.map(id => (id === to ? firstNewId : id)),
-            branch: {
-                left: stationList[from].branch?.left,
-                right:
-                    stationList[from].branch?.right?.[1] === to
-                        ? (stationList[from].branch?.right?.with(1, firstNewId) as [BranchStyle, string])
-                        : stationList[from].branch?.right,
-            },
-        },
-        [to]: {
-            ...stationList[to],
-            parents: stationList[to].parents.map(id => (id === from ? lastNewId : id)),
-            branch: {
-                left:
-                    stationList[to].branch?.left?.[1] === from
-                        ? (stationList[to].branch?.left?.with(1, lastNewId) as [BranchStyle, string])
-                        : stationList[to].branch?.left,
-                right: stationList[to].branch?.right,
-            },
-        },
-        ...Object.fromEntries(
-            newIds.map((newId, index) => [
-                newId,
-                {
-                    ...initStationInfo(newId),
-                    parents: [index === 0 ? from : newIds[index - 1]],
-                    children: [index === newIds.length - 1 ? to : newIds[index + 1]],
-                },
-            ])
-        ),
-    };
-};
 
 export const addStation = (where: `${number}` | 'new', from: string, to: string, position?: 'upper' | 'lower') => {
     return (dispatch: RootDispatch, getState: () => RootState): string | false => {
@@ -76,7 +26,9 @@ export const addStation = (where: `${number}` | 'new', from: string, to: string,
         const newStationInfo = initStationInfo(newId);
 
         if (where !== 'new') {
-            dispatch(setStationsBulk(spliceStationsBetween(stationList, from, to, [newId])));
+            dispatch(
+                setStationsBulk(insertStationsBetween(stationList, from, to, [{ id: newId, info: newStationInfo }]))
+            );
             return newId;
         } else {
             if (!position) {
@@ -163,7 +115,16 @@ export const addStationsBetween = (where: number, from: string, to: string, coun
             }
         }
 
-        dispatch(setStationsBulk(spliceStationsBetween(stationList, from, to, newIds)));
+        dispatch(
+            setStationsBulk(
+                insertStationsBetween(
+                    stationList,
+                    from,
+                    to,
+                    newIds.map(id => ({ id, info: initStationInfo(id) }))
+                )
+            )
+        );
         return newIds;
     };
 };
