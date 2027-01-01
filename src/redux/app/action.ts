@@ -3,7 +3,7 @@ import { getParam } from '../../util/param-manager-utils';
 import { updateParam, updateThemes } from '../../util/param-updater-utils';
 import type { RootDispatch } from '../index';
 import { setFullParam } from '../param/action';
-import { setParamConfig } from './app-slice';
+import { setParamConfig, setSelectedBranch, setSelectedColine, setSelectedStation } from './app-slice';
 
 export const readParam = (paramId: string) => {
     return async (dispatch: RootDispatch): Promise<boolean> => {
@@ -14,6 +14,11 @@ export const readParam = (paramId: string) => {
             }
 
             const nextParamConfig = { id: paramId, ...(config ?? {}) };
+            // A different param invalidates the previous selection: station
+            // and branch/coline indexes may not exist or may point elsewhere.
+            dispatch(setSelectedStation('linestart'));
+            dispatch(setSelectedBranch(0));
+            dispatch(setSelectedColine(undefined));
             const nextParam = updateParam(param) as RMGParam;
             try {
                 const updatedParam = await updateThemes(nextParam);
