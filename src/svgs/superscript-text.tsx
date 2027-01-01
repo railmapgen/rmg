@@ -3,6 +3,50 @@ import { useRootSelector } from '../redux';
 import { parseStationName } from '../util/station-name';
 
 /**
+ * Whether this engine recomputes the `middle`/`central` dominant-baseline
+ * shift from a smaller tspan's own font size. Chromium does; WebKit keeps
+ * the parent font size's shift, and also ignores an explicit
+ * `dominant-baseline: alphabetic` on the tspan (verified in Safari iOS,
+ * #860: the superscript became a subscript). Measured once with a probe
+ * text: at 65% font size and `dy=-0.29em`, the `h` bottom sits about
+ * 0.35em above the digit bottom when the shift is recomputed, and about
+ * 0.20em when it is not. Defaults to the recomputing behaviour where
+ * measurement is unavailable (tests, SSR).
+ */
+let recomputesBaselineShift: boolean | undefined;
+const engineRecomputesBaselineShift = (): boolean => {
+    if (recomputesBaselineShift !== undefined) return recomputesBaselineShift;
+    recomputesBaselineShift = true;
+    try {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', '200');
+        svg.setAttribute('height', '200');
+        svg.style.position = 'absolute';
+        svg.style.visibility = 'hidden';
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('font-size', '100');
+        text.setAttribute('dominant-baseline', 'middle');
+        text.setAttribute('y', '100');
+        text.textContent = '6';
+        const tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+        tspan.setAttribute('font-size', '65%');
+        tspan.setAttribute('dy', '-0.29em');
+        tspan.textContent = 'th';
+        text.appendChild(tspan);
+        svg.appendChild(text);
+        document.body.appendChild(svg);
+        const digit = text.getExtentOfChar(0);
+        const h = text.getExtentOfChar(2);
+        const raise = (digit.y + digit.height - (h.y + h.height)) / 100;
+        recomputesBaselineShift = raise > 0.28;
+        svg.remove();
+    } catch {
+        // Keep the default.
+    }
+    return recomputesBaselineShift;
+};
+
+/**
  * Renders a station name inside an SVG `<text>` element, turning `^{...}`
  * markup (see `util/station-name`) into raised, smaller `<tspan>`s.
  *
@@ -13,19 +57,17 @@ import { parseStationName } from '../util/station-name';
  *
  * The raise depends on the style's dominant baseline. SHMetro and Shanghai
  * Suburban Railway leave names on the default alphabetic baseline, where a
- * plain `dy` raise is exact. The GZMTR/MTR style sheets set
- * `dominant-baseline: middle` on English names and `central` on Chinese
- * names, shifting the baseline about 0.26em (middle) or 0.36em (central)
- * below the text `y`. A smaller tspan inheriting that baseline is not
- * portable: Chromium recomputes the shift from the tspan's own font size
- * (landing it higher), WebKit keeps the parent shift (landing it lower),
- * a difference of about 0.1em. So the superscript tspan is pinned to
- * `dominant-baseline: alphabetic` — its baseline then sits at the current
- * point in both engines — and `dy` only covers the difference between the
- * 0.28em raise and the parent shift; the following text restores by the
- * same amount. Chinese text is detected by Han characters, matching how
- * the zh/en classes are applied; a name in the other script is off by at
- * most the 0.1em difference between the two shifts.
+ * plain `dy` raise is exact in every engine. The GZMTR/MTR style sheets
+ * set `dominant-baseline: middle` on English names and `central` on
+ * Chinese names; a smaller tspan inheriting that recomputes its baseline
+ * offset from its own x-height (middle) or cap height (central) in
+ * Chromium, landing about 0.09em (en) or 0.12em (zh) too high, so the
+ * raise is reduced by that amount there. WebKit does not recompute the
+ * offset, so on engines detected not to recompute, the raise is increased
+ * by a further 0.15em to land at the same height. Chinese text is
+ * detected by Han characters, matching how the zh/en classes are applied;
+ * a name in the other script is off by at most the 0.03em difference
+ * between the two compensations.
  *
  * Names without markup render as plain text, exactly as before, and the
  * superscript stays real text in the same `<text>` element so existing
@@ -40,18 +82,21 @@ export default function SuperscriptText(props: { text?: string }) {
     }
     // Han characters mark Chinese text, which uses the central baseline.
     const isChinese = /\p{Script=Han}/u.test(text);
-    const parentShift = style === RmgStyle.GZMTR || style === RmgStyle.MTR ? (isChinese ? 0.36 : 0.26) : 0;
-    const offset = 0.28 - parentShift;
+    const middleOrCentral = style === RmgStyle.GZMTR || style === RmgStyle.MTR;
+    let raise = middleOrCentral ? (isChinese ? 0.16 : 0.19) : 0.28;
+    if (middleOrCentral && !engineRecomputesBaselineShift()) {
+        raise += 0.15;
+    }
     return (
         <>
             {segments.map((segment, i) =>
                 segment.superscript ? (
                     // dy is relative to the tspan's own (65%) font size.
-                    <tspan key={i} fontSize="65%" dominantBaseline="alphabetic" dy={`${(-offset / 0.65).toFixed(2)}em`}>
+                    <tspan key={i} fontSize="65%" dy={`${(-raise / 0.65).toFixed(2)}em`}>
                         {segment.text}
                     </tspan>
                 ) : (
-                    <tspan key={i} dy={segments[i - 1]?.superscript ? `${offset.toFixed(2)}em` : undefined}>
+                    <tspan key={i} dy={segments[i - 1]?.superscript ? `${raise.toFixed(2)}em` : undefined}>
                         {segment.text}
                     </tspan>
                 )
