@@ -160,7 +160,7 @@
                 "currentStation": "目前車站不能刪除",
                 "onlyTwoStations": "至少需要保留兩個車站",
                 "branchesBothSides": "兩側都有分支的車站不能刪除",
-                "lastMainStation": "主線最後一個車站不能刪除"
+                "lastMainStation": "主綫最後一個車站不能刪除"
             }
         }
     },
@@ -192,7 +192,7 @@
         "position": "位置",
         "upper": "上方",
         "lower": "下方",
-        "previewPlaceholder": "選擇兩端以預覽新支線"
+        "previewPlaceholder": "選擇兩端以預覽新支綫"
     },
     "AutoNumModal": {
         "title": "車站自動編碼",
