@@ -153,7 +153,8 @@
             "none": "なし"
         },
         "footer": {
-            "remove": "削除"
+            "remove": "削除",
+            "move": "移動"
         }
     },
     "AddStationModal": {
@@ -168,6 +169,11 @@
         "previewPlaceholder": "区間を選択すると新しい駅をプレビューできます",
         "pleaseSelect": "選択してください...",
         "error": "駅を追加できませんでした。選択肢を確認して再度お試しください。"
+    },
+    "MoveStationModal": {
+        "title": "駅を移動",
+        "previewPlaceholder": "位置を選択すると移動後の駅をプレビューできます",
+        "error": "駅を移動できませんでした。選択を確認して再度お試しください。"
     },
     "NewBranchModal": {
         "title": "支線または外部路線を追加",

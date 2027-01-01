@@ -153,7 +153,8 @@
             "characterSpacing": "車站名文字間距"
         },
         "footer": {
-            "remove": "刪除"
+            "remove": "刪除",
+            "move": "移動"
         }
     },
     "AddStationModal": {
@@ -168,6 +169,11 @@
         "previewPlaceholder": "選擇範圍以預覽新車站",
         "pleaseSelect": "請選擇...",
         "error": "新增車站失敗，請檢查你的選擇後重試。"
+    },
+    "MoveStationModal": {
+        "title": "移動車站",
+        "previewPlaceholder": "選擇位置以預覽移動後的車站",
+        "error": "移動車站失敗，請檢查選擇後重試。"
     },
     "NewBranchModal": {
         "title": "新增支綫或外部路綫",

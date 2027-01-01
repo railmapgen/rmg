@@ -12,6 +12,8 @@ export interface PreviewNode {
     dashedBefore?: boolean;
     /** Line continues beyond this node towards the end: dashed outer segment. */
     dashedAfter?: boolean;
+    /** Override node colour, e.g. the moved station in move preview. */
+    colour?: string;
 }
 
 interface AddStationPreviewProps {
@@ -19,6 +21,8 @@ interface AddStationPreviewProps {
     nodes: PreviewNode[] | null;
     /** Total new stations, shown as a badge when they are collapsed. */
     newCount: number;
+    /** Placeholder text when no range is selected. */
+    placeholder?: string;
 }
 
 /**
@@ -27,14 +31,14 @@ interface AddStationPreviewProps {
  * semantics, and Timeline is vertical only.
  */
 export default function AddStationPreview(props: AddStationPreviewProps) {
-    const { nodes, newCount } = props;
+    const { nodes, newCount, placeholder } = props;
     const { t } = useTranslation();
 
     if (!nodes) {
         return (
             <Paper withBorder p="xs" role="group" aria-label={t('AddStationModal.preview')}>
                 <Text size="sm" c="dimmed" ta="center">
-                    {t('AddStationModal.previewPlaceholder')}
+                    {placeholder ?? t('AddStationModal.previewPlaceholder')}
                 </Text>
             </Paper>
         );
@@ -58,7 +62,7 @@ export default function AddStationPreview(props: AddStationPreviewProps) {
                         gap={4}
                         align="center"
                     >
-                        <PreviewNodeView lines={node.lines} kind={node.kind} />
+                        <PreviewNodeView lines={node.lines} kind={node.kind} colour={node.colour} />
                         {node.kind === 'new' && isCollapsed && node.key === lastNewKey && (
                             <Badge size="xs" variant="light">
                                 {`×${newCount}`}

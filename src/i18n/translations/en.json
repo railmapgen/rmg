@@ -153,7 +153,8 @@
             "characterSpacing": "Station name letter spacing"
         },
         "footer": {
-            "remove": "Delete"
+            "remove": "Delete",
+            "move": "Move"
         }
     },
     "AddStationModal": {
@@ -168,6 +169,11 @@
         "previewPlaceholder": "Select a range to preview the new stations",
         "pleaseSelect": "Please select...",
         "error": "Failed to add stations. Please check your selections and try again."
+    },
+    "MoveStationModal": {
+        "title": "Move station",
+        "previewPlaceholder": "Select a position to preview the moved station",
+        "error": "Failed to move station. Please check your selection and try again."
     },
     "NewBranchModal": {
         "title": "Create a new branch or external line",
