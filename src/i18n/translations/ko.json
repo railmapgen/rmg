@@ -154,7 +154,14 @@
         },
         "footer": {
             "remove": "삭제",
-            "move": "이동"
+            "move": "이동",
+            "moveDisabled": "분기역은 이동할 수 없습니다",
+            "removeDisabled": {
+                "currentStation": "현재 역은 삭제할 수 없습니다",
+                "onlyTwoStations": "역이 최소 두 개는 남아 있어야 합니다",
+                "branchesBothSides": "양쪽에 지선이 있는 역은 삭제할 수 없습니다",
+                "lastMainStation": "본선의 마지막 역은 삭제할 수 없습니다"
+            }
         }
     },
     "AddStationModal": {
