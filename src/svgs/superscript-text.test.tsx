@@ -32,6 +32,8 @@ describe('SuperscriptText', () => {
         expect(tspans[1].getAttribute('font-size')).toBe('65%');
         // Default test style is MTR: dominant-baseline middle on English
         // names shifts a smaller tspan up, so the raise is compensated.
+        // (jsdom cannot measure the probe text, so the engine is assumed
+        // to recompute the shift, as Chromium does.)
         expect(tspans[1].getAttribute('dy')).toBe('-0.29em');
         expect(tspans[2].getAttribute('dy')).toBe('0.19em');
         expect(container.querySelector('text')?.textContent).toBe('Jianshe 6th Road');

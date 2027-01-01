@@ -3,28 +3,37 @@ import { useRootSelector } from '../redux';
 import { parseStationName } from '../util/station-name';
 
 /**
- * Renders a station name inside an SVG `<text>` element, turning `^{...}`
- * markup (see `util/station-name`) into raised, smaller `<tspan>`s.
- *
- * Proportions follow the Guangzhou Metro Line 12 signage for
- * `Jianshe 6^{th} Road`: the superscript is 65% of the name font size with
- * its baseline raised by 0.28em, so its top roughly aligns with the top of
- * the preceding digit. The following text restores the baseline.
- *
- * The raise depends on the style's dominant baseline. SHMetro and Shanghai
- * Suburban Railway leave names on the default alphabetic baseline, where a
- * plain `dy` raise is exact. The GZMTR/MTR style sheets set
- * `dominant-baseline: middle` on English names and `central` on Chinese
- * names; a smaller tspan inheriting that recomputes its baseline offset
- * from its own x-height (middle) or cap height (central), landing about
- * 0.09em (en) or 0.12em (zh) too high, so the raise is reduced by that
- * amount there. Chinese text is detected by CJK characters, matching how
- * the zh/en classes are applied; a name in the other script is off by at
- * most the 0.03em difference between the two compensations.
- *
- * Names without markup render as plain text, exactly as before, and the
- * superscript stays real text in the same `<text>` element so existing
- * `getBBox()` layout and text anchoring keep working.
+ * Superscript baseline raise (em of the name font size) by style and
+ * script. GZMTR/MTR names sit on `dominant-baseline: central` (zh) /
+ * `middle` (en), where a smaller tspan lands higher in Chromium, so the
+ * raise is reduced; SHMetro/Shanghai Suburban names are alphabetic and
+ * take the full raise. See AGENTS.md, "Dominant baseline and text
+ * positioning", for the measurements behind these numbers.
+ */
+const RAISE: Record<RmgStyle, { zh: number; en: number }> = {
+    [RmgStyle.GZMTR]: { zh: 0.16, en: 0.19 },
+    [RmgStyle.MTR]: { zh: 0.16, en: 0.19 },
+    [RmgStyle.SHMetro]: { zh: 0.28, en: 0.28 },
+    [RmgStyle.SHSuburbanRailway]: { zh: 0.28, en: 0.28 },
+};
+
+// WebKit does not recompute the central/middle shift for a smaller tspan
+// (and ignores an alphabetic pin), so it needs this much extra raise on
+// GZMTR/MTR to match the alphabetic styles. Verified in Safari iOS (#860).
+const WEBKIT_EXTRA_RAISE = 0.08;
+
+// Classified once at module load: WebKit (Safari and every iOS browser)
+// is the engine that does not recompute; Chromium and Gecko do.
+const IS_WEBKIT =
+    typeof navigator !== 'undefined' &&
+    /AppleWebKit/.test(navigator.userAgent) &&
+    !/Chrome|Chromium|Edg|jsdom/.test(navigator.userAgent);
+
+/**
+ * Renders a station name inside an SVG `<text>`, turning `^{...}` markup
+ * (see `util/station-name`) into 65%-size raised `<tspan>`s, following
+ * the Guangzhou Line 12 signage proportions for `Jianshe 6^{th} Road`.
+ * Names without markup render as plain text, exactly as before.
  */
 export default function SuperscriptText(props: { text?: string }) {
     const { text = '' } = props;
@@ -33,9 +42,12 @@ export default function SuperscriptText(props: { text?: string }) {
     if (!segments.some(segment => segment.superscript)) {
         return <>{text}</>;
     }
-    // Han characters mark Chinese text, which uses the central baseline.
+    // Han characters mark Chinese text, matching the zh/en name classes.
     const isChinese = /\p{Script=Han}/u.test(text);
-    const raise = style === RmgStyle.GZMTR || style === RmgStyle.MTR ? (isChinese ? 0.16 : 0.19) : 0.28;
+    let raise = RAISE[style][isChinese ? 'zh' : 'en'];
+    if ((style === RmgStyle.GZMTR || style === RmgStyle.MTR) && IS_WEBKIT) {
+        raise += WEBKIT_EXTRA_RAISE;
+    }
     return (
         <>
             {segments.map((segment, i) =>
@@ -45,7 +57,7 @@ export default function SuperscriptText(props: { text?: string }) {
                         {segment.text}
                     </tspan>
                 ) : (
-                    <tspan key={i} dy={segments[i - 1]?.superscript ? `${raise}em` : undefined}>
+                    <tspan key={i} dy={segments[i - 1]?.superscript ? `${raise.toFixed(2)}em` : undefined}>
                         {segment.text}
                     </tspan>
                 )
