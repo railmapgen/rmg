@@ -2,8 +2,10 @@ import { Button, Group, Modal, NativeSelect, Notification, Stack } from '@mantin
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineClose } from 'react-icons/md';
+import useBranchOptions from '../../hooks/use-branch-options';
 import { useRootDispatch, useRootSelector } from '../../redux';
-import { moveStationWithinBranch } from '../../redux/param/move-station-action';
+import { removeInvalidColineOnRemoveStation } from '../../redux/param/coline-action';
+import { moveStationToBranch } from '../../redux/param/move-station-action';
 import { stationNameLabel } from '../../util/station-name';
 import AddStationPreview, { type PreviewNode } from './add-station-preview';
 import classes from './common-modal.module.css';
@@ -15,7 +17,7 @@ interface MoveStationModalProps {
 }
 
 /**
- * Move the selected station to another position in the same branch.
+ * Move the selected station to another position in any branch.
  * The preview shows the target gap with the station inserted, like
  * adding a station; the original position is not shown, as it may be
  * far away.
@@ -30,17 +32,20 @@ export default function MoveStationModal(props: MoveStationModalProps) {
     const branches = useRootSelector(state => state.helper.branches);
 
     // Selected target edge as `${from}|${to}` (station IDs never contain |).
+    const [where, setWhere] = useState(selectedBranch);
     const [range, setRange] = useState('');
     const [error, setError] = useState(false);
 
     useEffect(() => {
+        if (isOpen) setWhere(selectedBranch);
         if (!isOpen) {
             setRange('');
             setError(false);
         }
-    }, [isOpen]);
+    }, [isOpen, selectedBranch]);
 
-    const branch = branches[selectedBranch] ?? [];
+    const branch = branches[where] ?? [];
+    const branchOptions = useBranchOptions();
 
     const stationLabel = (id: string) => {
         if (id === 'linestart') return t('AddStationModal.lineStart');
@@ -89,7 +94,10 @@ export default function MoveStationModal(props: MoveStationModalProps) {
         : null;
 
     const handleSubmit = () => {
-        if (dispatch(moveStationWithinBranch(selectedBranch, selectedStation, from, to))) {
+        // Same coline cleanup as deleting: a coline endpoint moving away
+        // invalidates that coline.
+        dispatch(removeInvalidColineOnRemoveStation(selectedStation));
+        if (dispatch(moveStationToBranch(selectedStation, where, from, to))) {
             onClose();
         } else {
             setError(true);
@@ -105,6 +113,16 @@ export default function MoveStationModal(props: MoveStationModalProps) {
             )}
 
             <Stack>
+                <NativeSelect
+                    label={t('AddStationModal.where')}
+                    value={where}
+                    data={branchOptions}
+                    onChange={({ currentTarget: { value } }) => {
+                        setWhere(Number(value));
+                        setRange('');
+                    }}
+                    className={classes['mw-full']}
+                />
                 <NativeSelect
                     label={t('AddStationModal.between')}
                     value={range}
