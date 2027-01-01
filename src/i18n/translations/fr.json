@@ -153,7 +153,8 @@
             "none": "Aucun"
         },
         "footer": {
-            "remove": "Supprimer"
+            "remove": "Supprimer",
+            "move": "Déplacer"
         }
     },
     "AddStationModal": {
@@ -168,6 +169,11 @@
         "previewPlaceholder": "Sélectionnez un tronçon pour prévisualiser les nouvelles stations",
         "pleaseSelect": "Veuillez sélectionner...",
         "error": "Échec de l'ajout des stations. Veuillez vérifier vos sélections et réessayer."
+    },
+    "MoveStationModal": {
+        "title": "Déplacer la station",
+        "previewPlaceholder": "Sélectionnez une position pour prévisualiser la station",
+        "error": "Échec du déplacement. Vérifiez votre sélection et réessayez."
     },
     "NewBranchModal": {
         "title": "Créer une nouvelle branche ou ligne externe",

@@ -153,7 +153,8 @@
             "none": "无"
         },
         "footer": {
-            "remove": "删除"
+            "remove": "删除",
+            "move": "移动"
         }
     },
     "AddStationModal": {
@@ -168,6 +169,11 @@
         "previewPlaceholder": "选择范围以预览新车站",
         "pleaseSelect": "请选择...",
         "error": "添加车站失败，请检查您的选项后重试。"
+    },
+    "MoveStationModal": {
+        "title": "移动车站",
+        "previewPlaceholder": "选择位置以预览移动后的车站",
+        "error": "移动车站失败，请检查选择后重试。"
     },
     "NewBranchModal": {
         "title": "新建支线或外部线路",

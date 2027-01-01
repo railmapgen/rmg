@@ -153,7 +153,8 @@
             "characterSpacing": "역 이름 자간"
         },
         "footer": {
-            "remove": "삭제"
+            "remove": "삭제",
+            "move": "이동"
         }
     },
     "AddStationModal": {
@@ -168,6 +169,11 @@
         "previewPlaceholder": "구간을 선택하면 새 역을 미리 볼 수 있습니다",
         "pleaseSelect": "선택해주세요",
         "error": "역을 추가하지 못했습니다. 옵션을 확인한 후 다시 시도해 주세요."
+    },
+    "MoveStationModal": {
+        "title": "역 이동",
+        "previewPlaceholder": "위치를 선택하면 이동한 역을 미리 볼 수 있습니다",
+        "error": "역을 이동하지 못했습니다. 선택을 확인하고 다시 시도하세요."
     },
     "NewBranchModal": {
         "title": "지선 또는 외부 노선 추가",

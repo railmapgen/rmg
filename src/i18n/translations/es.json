@@ -153,7 +153,8 @@
             "none": "Ninguno"
         },
         "footer": {
-            "remove": "Eliminar"
+            "remove": "Eliminar",
+            "move": "Mover"
         }
     },
     "AddStationModal": {
@@ -168,6 +169,11 @@
         "previewPlaceholder": "Selecciona un tramo para previsualizar las nuevas estaciones",
         "pleaseSelect": "Por favor, selecciona...",
         "error": "No se pudo añadir las estaciones. Por favor, comprueba tus selecciones e inténtalo de nuevo."
+    },
+    "MoveStationModal": {
+        "title": "Mover estación",
+        "previewPlaceholder": "Selecciona una posición para previsualizar la estación",
+        "error": "No se pudo mover la estación. Comprueba tu selección e inténtalo de nuevo."
     },
     "NewBranchModal": {
         "title": "Crear un nuevo ramal o línea externa",

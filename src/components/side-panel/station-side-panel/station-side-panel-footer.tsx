@@ -1,10 +1,11 @@
 import { Button, Divider, Group, Stack } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MdOutlineContrast, MdOutlineDeleteOutline, MdOutlineMyLocation } from 'react-icons/md';
+import { MdOutlineContrast, MdOutlineDeleteOutline, MdOutlineMyLocation, MdSwapHoriz } from 'react-icons/md';
 import { RmgStyle } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { setCurrentStation, setLoopMidpointStation } from '../../../redux/param/param-slice';
+import MoveStationModal from '../../modal/move-station-modal';
 import RemoveConfirmModal from '../../modal/remove-confirm-modal';
 import classes from '../side-panel.module.css';
 
@@ -22,8 +23,12 @@ export default function StationSidePanelFooter() {
     } = useRootSelector(state => state.param);
 
     const [isRemoveModalOpen, setIsRemoveModalOpen] = useState(false);
+    const [isMoveModalOpen, setIsMoveModalOpen] = useState(false);
 
     const isValidStation = !['linestart', 'lineend'].includes(selectedStation);
+    const selectedStationInfo = stationList[selectedStation];
+    const isMovable =
+        isValidStation && selectedStationInfo?.parents.length === 1 && selectedStationInfo?.children.length === 1;
 
     return (
         <Stack component="footer" className={classes['tab-footer']} gap="xs">
@@ -49,6 +54,14 @@ export default function StationSidePanelFooter() {
                 )}
                 <Button
                     variant="default"
+                    leftSection={<MdSwapHoriz />}
+                    onClick={() => setIsMoveModalOpen(true)}
+                    disabled={!isMovable}
+                >
+                    {t('StationSidePanel.footer.move')}
+                </Button>
+                <Button
+                    variant="default"
                     leftSection={<MdOutlineDeleteOutline />}
                     onClick={() => setIsRemoveModalOpen(true)}
                     disabled={!isValidStation || !Object.keys(stationList).includes(selectedStation)}
@@ -57,6 +70,7 @@ export default function StationSidePanelFooter() {
                 </Button>
             </Group>
 
+            <MoveStationModal isOpen={isMoveModalOpen} onClose={() => setIsMoveModalOpen(false)} />
             <RemoveConfirmModal isOpen={isRemoveModalOpen} onClose={() => setIsRemoveModalOpen(false)} />
         </Stack>
     );
