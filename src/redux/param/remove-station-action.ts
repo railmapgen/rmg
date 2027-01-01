@@ -1,7 +1,36 @@
+import type { StationDict } from '../../constants/constants';
 import { getYShareMTR } from '../../methods';
 import type { RootDispatch, RootState } from '../index';
 import { setStationsBulk } from './action';
 import { detachStation } from './topology';
+
+export type StationRemovalBlockReason = 'currentStation' | 'onlyTwoStations' | 'branchesBothSides' | 'lastMainStation';
+
+/**
+ * Why a station cannot be removed, or undefined when it can.
+ * Cheap enough to evaluate on selection for disabling the delete button.
+ */
+export const getStationRemovalBlockReason = (
+    stationList: StationDict,
+    currentStationId: string,
+    stationId: string
+): StationRemovalBlockReason | undefined => {
+    if (!stationList[stationId]) return 'onlyTwoStations';
+    if (stationId === currentStationId) return 'currentStation';
+
+    const { parents, children } = stationList[stationId];
+    if (Object.keys(stationList).length === 4) return 'onlyTwoStations';
+    // Todo: rewrite, join two branches rather than reject?
+    if (parents.length === 2 && children.length === 2) return 'branchesBothSides';
+
+    // Reject if station is the last one on main branch.
+    const isNotLastMainBranchStn = Object.keys(stationList).some(
+        id => ![stationId, 'linestart', 'lineend'].includes(id) && getYShareMTR(id, stationList) === 0
+    );
+    if (!isNotLastMainBranchStn) return 'lastMainStation';
+
+    return undefined;
+};
 
 /**
  * Return false when current algo can not handle this kind of station removal.
@@ -10,33 +39,7 @@ import { detachStation } from './topology';
 export const checkStationCouldBeRemoved = (stationId: string) => {
     return (_dispatch: RootDispatch, getState: () => RootState): boolean => {
         const { stn_list: stationList, current_stn_idx: currentStationIndex } = getState().param;
-
-        if (stationId === currentStationIndex) {
-            console.log('removeStation():: failed as current station cannot be deleted');
-            return false;
-        }
-
-        const { parents, children } = stationList[stationId];
-
-        if (Object.keys(stationList).length === 4) {
-            console.log('removeStation():: failed as only 2 stations remaining');
-            return false;
-        } else if (parents.length === 2 && children.length === 2) {
-            // Todo: rewrite, join two branches rather than reject?
-            console.log('removeStation():: failed as branches on both sides cannot be combined');
-            return false;
-        }
-
-        // reject if station is the last one on main branch
-        const isNotLastMainBranchStn = Object.keys(stationList).some(
-            id => ![stationId, 'linestart', 'lineend'].includes(id) && getYShareMTR(id, stationList) === 0
-        );
-        if (!isNotLastMainBranchStn) {
-            console.log('removeStation():: failed as selected station is the only station without siblings');
-            return false;
-        }
-
-        return true;
+        return !getStationRemovalBlockReason(stationList, currentStationIndex, stationId);
     };
 };
 

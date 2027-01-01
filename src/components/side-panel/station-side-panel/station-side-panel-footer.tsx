@@ -1,10 +1,11 @@
-import { Button, Divider, Group, Stack } from '@mantine/core';
+import { Button, Divider, Group, Stack, Tooltip } from '@mantine/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineContrast, MdOutlineDeleteOutline, MdOutlineMyLocation, MdSwapHoriz } from 'react-icons/md';
 import { RmgStyle } from '../../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../../redux';
 import { setCurrentStation, setLoopMidpointStation } from '../../../redux/param/param-slice';
+import { getStationRemovalBlockReason } from '../../../redux/param/remove-station-action';
 import MoveStationModal from '../../modal/move-station-modal';
 import RemoveConfirmModal from '../../modal/remove-confirm-modal';
 import classes from '../side-panel.module.css';
@@ -29,6 +30,10 @@ export default function StationSidePanelFooter() {
     const selectedStationInfo = stationList[selectedStation];
     const isMovable =
         isValidStation && selectedStationInfo?.parents.length === 1 && selectedStationInfo?.children.length === 1;
+    const removalBlockReason =
+        isValidStation && selectedStationInfo
+            ? getStationRemovalBlockReason(stationList, currentStationId, selectedStation)
+            : undefined;
 
     return (
         <Stack component="footer" className={classes['tab-footer']} gap="xs">
@@ -52,22 +57,35 @@ export default function StationSidePanelFooter() {
                         {t('Midpoint')}
                     </Button>
                 )}
-                <Button
-                    variant="default"
-                    leftSection={<MdSwapHoriz />}
-                    onClick={() => setIsMoveModalOpen(true)}
-                    disabled={!isMovable}
+                <Tooltip label={t('StationSidePanel.footer.moveDisabled')} disabled={isMovable}>
+                    <span>
+                        <Button
+                            variant="default"
+                            leftSection={<MdSwapHoriz />}
+                            onClick={() => setIsMoveModalOpen(true)}
+                            disabled={!isMovable}
+                            fullWidth
+                        >
+                            {t('StationSidePanel.footer.move')}
+                        </Button>
+                    </span>
+                </Tooltip>
+                <Tooltip
+                    label={removalBlockReason ? t(`StationSidePanel.footer.removeDisabled.${removalBlockReason}`) : ''}
+                    disabled={!removalBlockReason}
                 >
-                    {t('StationSidePanel.footer.move')}
-                </Button>
-                <Button
-                    variant="default"
-                    leftSection={<MdOutlineDeleteOutline />}
-                    onClick={() => setIsRemoveModalOpen(true)}
-                    disabled={!isValidStation || !Object.keys(stationList).includes(selectedStation)}
-                >
-                    {t('StationSidePanel.footer.remove')}
-                </Button>
+                    <span>
+                        <Button
+                            variant="default"
+                            leftSection={<MdOutlineDeleteOutline />}
+                            onClick={() => setIsRemoveModalOpen(true)}
+                            disabled={!isValidStation || !selectedStationInfo || !!removalBlockReason}
+                            fullWidth
+                        >
+                            {t('StationSidePanel.footer.remove')}
+                        </Button>
+                    </span>
+                </Tooltip>
             </Group>
 
             <MoveStationModal isOpen={isMoveModalOpen} onClose={() => setIsMoveModalOpen(false)} />

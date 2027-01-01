@@ -154,7 +154,14 @@
         },
         "footer": {
             "remove": "Eliminar",
-            "move": "Mover"
+            "move": "Mover",
+            "moveDisabled": "Las estaciones con ramales no se pueden mover",
+            "removeDisabled": {
+                "currentStation": "La estación actual no se puede eliminar",
+                "onlyTwoStations": "Deben quedar al menos dos estaciones",
+                "branchesBothSides": "Las estaciones con ramales a ambos lados no se pueden eliminar",
+                "lastMainStation": "La última estación de la línea principal no se puede eliminar"
+            }
         }
     },
     "AddStationModal": {
