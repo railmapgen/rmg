@@ -1,7 +1,7 @@
-import type { BranchStyle, StationDict } from '../../constants/constants';
 import { getYShareMTR } from '../../methods';
 import type { RootDispatch, RootState } from '../index';
 import { setStationsBulk } from './action';
+import { detachStation } from './topology';
 
 /**
  * Return false when current algo can not handle this kind of station removal.
@@ -43,110 +43,7 @@ export const checkStationCouldBeRemoved = (stationId: string) => {
 export const removeStation = (stationId: string) => {
     // checkStationCouldBeRemoved BEFORE removeStation!!!
     return (dispatch: RootDispatch, getState: () => RootState) => {
-        const stationList = getState().param.stn_list;
-        const { parents, children } = stationList[stationId];
-
-        let newStnList = JSON.parse(JSON.stringify(stationList)) as StationDict;
-
-        if (parents.length === 2 || children.length === 2) {
-            /**
-             * stn1 - stn2 - stn3
-             *         ^   \
-             *               stn4
-             */
-            /**
-             * stn1 - stn2 - - - - stn3
-             *         ^   \      /
-             *               stn4
-             */
-            parents.forEach(parId => {
-                newStnList[parId].children = newStnList[parId].children.flatMap(c => (c === stationId ? children : c));
-            });
-            children.forEach(childId => {
-                newStnList[childId].parents = newStnList[childId].parents.flatMap(p => (p === stationId ? parents : p));
-            });
-            if (parents.length === 1) {
-                newStnList[parents[0]].branch = {
-                    ...newStnList[parents[0]].branch,
-                    right: newStnList[stationId].branch?.right,
-                };
-            }
-            if (children.length === 1) {
-                newStnList[children[0]].branch = {
-                    ...newStnList[children[0]].branch,
-                    left: newStnList[stationId].branch?.left,
-                };
-            }
-        } else if (stationList[parents[0]].children.length === 2 && stationList[children[0]].parents.length === 2) {
-            /**
-             * stn1 -     stn2    - stn3
-             *      \      ^      /
-             *        stn4 - stn5
-             */
-            newStnList = {
-                ...stationList,
-                [parents[0]]: {
-                    ...stationList[parents[0]],
-                    children: stationList[parents[0]].children.filter(id => id !== stationId),
-                    branch: {
-                        ...stationList[parents[0]].branch,
-                        right: undefined,
-                    },
-                },
-                [children[0]]: {
-                    ...stationList[children[0]],
-                    parents: stationList[children[0]].parents.filter(id => id !== stationId),
-                    branch: {
-                        ...stationList[children[0]].branch,
-                        left: undefined,
-                    },
-                },
-            };
-        } else {
-            /**
-             * stn1 - stn2
-             *      \
-             *        stn3 - stn4
-             *         ^
-             */
-
-            // parents have length 1
-            parents.forEach(parId => {
-                const idx = newStnList[parId].children.indexOf(stationId);
-                if (children.length) {
-                    newStnList[parId].children[idx] = children[0];
-                } else {
-                    // Right dest
-                    newStnList[parId].children.splice(idx, 1);
-                }
-
-                if (newStnList[parId].branch?.right?.[1] === stationId) {
-                    newStnList[parId].branch = {
-                        ...newStnList[parId].branch,
-                        right: newStnList[parId].branch?.right?.with(1, children[0]) as [BranchStyle, string],
-                    };
-                }
-            });
-
-            // children have length 1
-            children.forEach(childId => {
-                const idx = newStnList[childId].parents.indexOf(stationId);
-                if (parents.length) {
-                    newStnList[childId].parents[idx] = parents[0];
-                } else {
-                    // Left dest
-                    newStnList[childId].parents.splice(idx, 1);
-                }
-
-                if (newStnList[childId].branch?.left?.[1] === stationId) {
-                    newStnList[childId].branch = {
-                        ...newStnList[childId].branch,
-                        left: newStnList[childId].branch?.left?.with(1, parents[0]) as [BranchStyle, string],
-                    };
-                }
-            });
-        }
-
+        const newStnList = detachStation(getState().param.stn_list, stationId);
         delete newStnList[stationId];
         dispatch(setStationsBulk(newStnList));
     };
