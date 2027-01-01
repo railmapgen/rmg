@@ -30,14 +30,16 @@ describe('SuperscriptText', () => {
         const tspans = container.querySelectorAll('tspan');
         expect([...tspans].map(tspan => tspan.textContent)).toEqual(['Jianshe 6', 'th', ' Road']);
         expect(tspans[1].getAttribute('font-size')).toBe('65%');
-        // Default test style is MTR: dominant-baseline middle on English
-        // names shifts a smaller tspan up, so the raise is compensated.
-        expect(tspans[1].getAttribute('dy')).toBe('-0.29em');
-        expect(tspans[2].getAttribute('dy')).toBe('0.19em');
+        // Default test style is MTR: English names sit on the middle
+        // baseline (shift ~0.26em), so the alphabetic-pinned superscript
+        // only needs the remaining 0.02em of the 0.28em raise.
+        expect(tspans[1].getAttribute('dominant-baseline')).toBe('alphabetic');
+        expect(tspans[1].getAttribute('dy')).toBe('-0.03em');
+        expect(tspans[2].getAttribute('dy')).toBe('0.02em');
         expect(container.querySelector('text')?.textContent).toBe('Jianshe 6th Road');
     });
 
-    it('raises further on alphabetic-baseline styles and less for central-baseline Chinese', () => {
+    it('adjusts dy for alphabetic-baseline styles and central-baseline Chinese', () => {
         const renderInStyle = (style: RmgStyle, text: string) => {
             const store = createTestStore();
             store.dispatch(setStyle(style));
@@ -54,8 +56,9 @@ describe('SuperscriptText', () => {
         };
         // SHMetro leaves names on the alphabetic baseline: full 0.28em raise.
         expect(renderInStyle(RmgStyle.SHMetro, 'Jianshe 6^{th} Road')).toBe('-0.43em');
-        // GZMTR Chinese names use dominant-baseline central: larger offset.
-        expect(renderInStyle(RmgStyle.GZMTR, '建设6^{th}马路')).toBe('-0.25em');
+        // GZMTR Chinese names use dominant-baseline central (shift
+        // ~0.36em, more than the raise): dy pushes back down.
+        expect(renderInStyle(RmgStyle.GZMTR, '建设6^{th}马路')).toBe('0.12em');
     });
 
     it('renders malformed markup literally', () => {

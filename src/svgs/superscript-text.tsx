@@ -15,12 +15,17 @@ import { parseStationName } from '../util/station-name';
  * Suburban Railway leave names on the default alphabetic baseline, where a
  * plain `dy` raise is exact. The GZMTR/MTR style sheets set
  * `dominant-baseline: middle` on English names and `central` on Chinese
- * names; a smaller tspan inheriting that recomputes its baseline offset
- * from its own x-height (middle) or cap height (central), landing about
- * 0.09em (en) or 0.12em (zh) too high, so the raise is reduced by that
- * amount there. Chinese text is detected by CJK characters, matching how
+ * names, shifting the baseline about 0.26em (middle) or 0.36em (central)
+ * below the text `y`. A smaller tspan inheriting that baseline is not
+ * portable: Chromium recomputes the shift from the tspan's own font size
+ * (landing it higher), WebKit keeps the parent shift (landing it lower),
+ * a difference of about 0.1em. So the superscript tspan is pinned to
+ * `dominant-baseline: alphabetic` — its baseline then sits at the current
+ * point in both engines — and `dy` only covers the difference between the
+ * 0.28em raise and the parent shift; the following text restores by the
+ * same amount. Chinese text is detected by Han characters, matching how
  * the zh/en classes are applied; a name in the other script is off by at
- * most the 0.03em difference between the two compensations.
+ * most the 0.1em difference between the two shifts.
  *
  * Names without markup render as plain text, exactly as before, and the
  * superscript stays real text in the same `<text>` element so existing
@@ -35,17 +40,18 @@ export default function SuperscriptText(props: { text?: string }) {
     }
     // Han characters mark Chinese text, which uses the central baseline.
     const isChinese = /\p{Script=Han}/u.test(text);
-    const raise = style === RmgStyle.GZMTR || style === RmgStyle.MTR ? (isChinese ? 0.16 : 0.19) : 0.28;
+    const parentShift = style === RmgStyle.GZMTR || style === RmgStyle.MTR ? (isChinese ? 0.36 : 0.26) : 0;
+    const offset = 0.28 - parentShift;
     return (
         <>
             {segments.map((segment, i) =>
                 segment.superscript ? (
                     // dy is relative to the tspan's own (65%) font size.
-                    <tspan key={i} fontSize="65%" dy={`${(-raise / 0.65).toFixed(2)}em`}>
+                    <tspan key={i} fontSize="65%" dominantBaseline="alphabetic" dy={`${(-offset / 0.65).toFixed(2)}em`}>
                         {segment.text}
                     </tspan>
                 ) : (
-                    <tspan key={i} dy={segments[i - 1]?.superscript ? `${raise}em` : undefined}>
+                    <tspan key={i} dy={segments[i - 1]?.superscript ? `${offset.toFixed(2)}em` : undefined}>
                         {segment.text}
                     </tspan>
                 )
