@@ -157,7 +157,6 @@
             "move": "移動",
             "moveDisabled": "分支車站不能移動",
             "removeDisabled": {
-                "currentStation": "目前車站不能刪除",
                 "onlyTwoStations": "至少需要保留兩個車站",
                 "branchesBothSides": "兩側都有分支的車站不能刪除",
                 "lastMainStation": "主綫最後一個車站不能刪除"

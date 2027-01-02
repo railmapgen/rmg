@@ -157,7 +157,6 @@
             "move": "Move",
             "moveDisabled": "Branching stations cannot be moved",
             "removeDisabled": {
-                "currentStation": "The current station cannot be deleted",
                 "onlyTwoStations": "At least two stations must remain",
                 "branchesBothSides": "Stations with branches on both sides cannot be deleted",
                 "lastMainStation": "The last station on the main line cannot be deleted"

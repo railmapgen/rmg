@@ -157,7 +157,6 @@
             "move": "移動",
             "moveDisabled": "分岐駅は移動できません",
             "removeDisabled": {
-                "currentStation": "現在の駅は削除できません",
                 "onlyTwoStations": "駅は最低2つ必要です",
                 "branchesBothSides": "両側に分岐がある駅は削除できません",
                 "lastMainStation": "本線の最後の駅は削除できません"

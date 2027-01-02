@@ -1,10 +1,10 @@
 import { Indicator, Stack, Text, ThemeIcon } from '@mantine/core';
 import type { TFunction } from 'i18next';
-import { MdOutlineAdd } from 'react-icons/md';
+import { MdClose, MdOutlineAdd } from 'react-icons/md';
 import { stripStationNameMarkup } from '../../util/station-name';
 import classes from './preview-node.module.css';
 
-export type PreviewNodeKind = 'context' | 'existing' | 'new' | 'terminus';
+export type PreviewNodeKind = 'context' | 'existing' | 'new' | 'terminus' | 'delete';
 
 interface PreviewNodeViewProps {
     /** Label lines, e.g. Chinese name then English name for existing stations. */
@@ -27,7 +27,11 @@ export function PreviewNodeView(props: PreviewNodeViewProps) {
 
     const dot = (
         <div className={classes['dot-row']}>
-            {kind === 'new' ? (
+            {kind === 'delete' ? (
+                <ThemeIcon size={26} radius="xl" color="red" variant="filled" aria-hidden>
+                    <MdClose size={16} />
+                </ThemeIcon>
+            ) : kind === 'new' ? (
                 <Indicator processing size={8} offset={2} aria-hidden className={classes.indicator}>
                     <ThemeIcon size={26} radius="xl" variant="outline" className={classes['new-dot']} aria-hidden>
                         <MdOutlineAdd size={16} />
@@ -68,7 +72,7 @@ export function PreviewNodeView(props: PreviewNodeViewProps) {
                     truncate
                     className={classes.label}
                     c={kind === 'context' ? 'dimmed' : undefined}
-                    fw={kind === 'new' ? 600 : undefined}
+                    fw={kind === 'new' || kind === 'delete' ? 600 : undefined}
                 >
                     {line}
                 </Text>

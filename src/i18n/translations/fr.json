@@ -157,7 +157,6 @@
             "move": "Déplacer",
             "moveDisabled": "Les stations de bifurcation ne peuvent pas être déplacées",
             "removeDisabled": {
-                "currentStation": "La station actuelle ne peut pas être supprimée",
                 "onlyTwoStations": "Au moins deux stations doivent rester",
                 "branchesBothSides": "Les stations avec des branches des deux côtés ne peuvent pas être supprimées",
                 "lastMainStation": "La dernière station de la ligne principale ne peut pas être supprimée"

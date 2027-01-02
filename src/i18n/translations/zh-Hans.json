@@ -157,7 +157,6 @@
             "move": "移动",
             "moveDisabled": "分支车站不能移动",
             "removeDisabled": {
-                "currentStation": "当前车站不能删除",
                 "onlyTwoStations": "至少需要保留两个车站",
                 "branchesBothSides": "两侧都有分支的车站不能删除",
                 "lastMainStation": "主线最后一个车站不能删除"
