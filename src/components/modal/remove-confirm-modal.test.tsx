@@ -161,6 +161,16 @@ describe('RemoveConfirmModal preview', () => {
         expect(screen.getAllByText('Station 3').length).toBeGreaterThan(0);
     });
 
+    it('previews a branching station junction with its branch neighbour', async () => {
+        renderModal('stn3');
+        expect(await screen.findByRole('group', { name: 'Preview' })).toBeInTheDocument();
+        // Main neighbours, the station itself, and branch neighbour stn5.
+        expect(screen.getAllByText('Station 2').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('Station 3').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('Station 4').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('Station 5').length).toBeGreaterThan(0);
+    });
+
     it('previews a branch station in its branch', async () => {
         renderModal('stn5');
         expect(await screen.findByRole('group', { name: 'Preview' })).toBeInTheDocument();

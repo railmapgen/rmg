@@ -43,6 +43,13 @@ export interface BranchPreviewData {
     mainStartLines?: string[];
     mainEndLines?: string[];
     detailed?: boolean;
+    /**
+     * Junction delete preview: the middle main node is the branching station
+     * being deleted (red cross), and the branch neighbour in branchMiddle
+     * connects vertically into it. The branch continues dashed in
+     * branchDirection (left for a converge station, right for diverge).
+     */
+    junction?: { branchDirection: 'left' | 'right' };
 }
 
 interface BranchPreviewProps {
@@ -91,6 +98,7 @@ export default function BranchPreview(props: BranchPreviewProps) {
         mainStartLines,
         mainEndLines,
         detailed,
+        junction,
     } = data;
     const isUpper = mode === 'branch-upper';
     const mainRow = isUpper ? 2 : 1;
@@ -115,26 +123,48 @@ export default function BranchPreview(props: BranchPreviewProps) {
     // Impacted segment runs node to node: to the explicit branch end station,
     // which sits at 1/3 (or 2/3) with a collapsed rest, or mid-branch alone.
     const explicitX = branchMiddle.kind === 'none' ? 300 : badge?.side === 'left' ? 200 : 400;
-    const branchSegments: { d: string; stroke: string; dashed?: boolean }[] = badge
-        ? badge.side === 'left'
-            ? [
-                  { d: leftTurn(explicitX), stroke: impacted, dashed: badge.kind === 'disconnect' },
-                  { d: rightTurn(explicitX), stroke: grey },
-              ]
-            : [
-                  { d: leftTurn(explicitX), stroke: grey },
-                  { d: rightTurn(explicitX), stroke: impacted, dashed: badge.kind === 'disconnect' },
-              ]
-        : [
+    const branchSegments: { d: string; stroke: string; dashed?: boolean }[] = junction
+        ? [
+              { d: `M 300 ${yMain} L 300 ${yBranch}`, stroke: grey },
               {
-                  d: branchStartIsTerminus
-                      ? rightTurn(100)
-                      : branchEndIsTerminus
-                        ? leftTurn(xRight)
-                        : `${leftTurn(300)} ${rightTurn(300).replace(/^M 300/, 'L 300')}`,
-                  stroke: branchColour ?? teal,
+                  d:
+                      junction.branchDirection === 'left'
+                          ? `M 0 ${yBranch} L 300 ${yBranch}`
+                          : `M 300 ${yBranch} L 600 ${yBranch}`,
+                  stroke: grey,
+                  dashed: true,
               },
-          ];
+              // Dashed reconnect: after deletion the branch joins the next
+              // (converge) or previous (diverge) main-line station.
+              {
+                  d:
+                      junction.branchDirection === 'left'
+                          ? `M 300 ${yBranch} L 488 ${yBranch} Q 500 ${yBranch} 500 ${yBranch + corner} L 500 ${yMain}`
+                          : `M 300 ${yBranch} L 112 ${yBranch} Q 100 ${yBranch} 100 ${yBranch + corner} L 100 ${yMain}`,
+                  stroke: teal,
+                  dashed: true,
+              },
+          ]
+        : badge
+          ? badge.side === 'left'
+              ? [
+                    { d: leftTurn(explicitX), stroke: impacted, dashed: badge.kind === 'disconnect' },
+                    { d: rightTurn(explicitX), stroke: grey },
+                ]
+              : [
+                    { d: leftTurn(explicitX), stroke: grey },
+                    { d: rightTurn(explicitX), stroke: impacted, dashed: badge.kind === 'disconnect' },
+                ]
+          : [
+                {
+                    d: branchStartIsTerminus
+                        ? rightTurn(100)
+                        : branchEndIsTerminus
+                          ? leftTurn(xRight)
+                          : `${leftTurn(300)} ${rightTurn(300).replace(/^M 300/, 'L 300')}`,
+                    stroke: branchColour ?? teal,
+                },
+            ];
     const mainSegments: { d: string; dashed?: boolean }[] = [
         ...(dashedBefore ? [{ d: `M 0 ${yMain} L 100 ${yMain}`, dashed: true }] : []),
         { d: `M 100 ${yMain} L ${xRight} ${yMain}` },
@@ -214,7 +244,7 @@ export default function BranchPreview(props: BranchPreviewProps) {
                     {middle.kind === 'single' && (
                         <PreviewNodeView
                             lines={middle.lines}
-                            kind={detailed ? 'existing' : 'context'}
+                            kind={junction ? 'delete' : detailed ? 'existing' : 'context'}
                             labelPosition={mainLabelPosition}
                             colour={mainColour}
                         />

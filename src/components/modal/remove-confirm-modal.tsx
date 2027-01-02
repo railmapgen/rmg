@@ -9,6 +9,7 @@ import { setSelectedStation } from '../../redux/app/app-slice';
 import { removeInvalidColineOnRemoveStation } from '../../redux/param/coline-action';
 import { checkStationCouldBeRemoved, removeStation } from '../../redux/param/remove-station-action';
 import AddStationPreview, { type PreviewNode } from './add-station-preview';
+import BranchPreview, { type BranchPreviewData } from './branch-preview';
 import classes from './common-modal.module.css';
 import { stationPreviewLines } from './preview-node';
 
@@ -101,6 +102,37 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
               ]
             : null;
 
+    // Branching station: show the junction, branch neighbour joining the
+    // red-cross node from the branch row.
+    const station = stationList[selectedStation];
+    const isBranching = station && (station.parents.length === 2) !== (station.children.length === 2);
+    const junctionBranch = isBranching
+        ? branches.find(b => b[0] === selectedStation || b.at(-1) === selectedStation)
+        : undefined;
+    const mainBranch = branches.find(b => b[0] === 'linestart');
+    const mainIndex = mainBranch?.indexOf(selectedStation) ?? -1;
+    let junctionData: BranchPreviewData | null = null;
+    if (junctionBranch && mainBranch && mainIndex > 0 && mainIndex < mainBranch.length - 1) {
+        const isDiverge = junctionBranch[0] === selectedStation;
+        const branchNeighbour = isDiverge ? junctionBranch[1] : junctionBranch.at(-2);
+        const divergeId = junctionBranch[0];
+        const isUpper = junctionBranch.length > 1 && stationList[divergeId]?.children.indexOf(junctionBranch[1]) === 0;
+        if (branchNeighbour) {
+            junctionData = {
+                mode: isUpper ? 'branch-upper' : 'branch-lower',
+                fromLines: stationPreviewLines(t, stationList, mainBranch[mainIndex - 1]),
+                toLines: stationPreviewLines(t, stationList, mainBranch[mainIndex + 1]),
+                middle: { kind: 'single', lines: stationPreviewLines(t, stationList, selectedStation) },
+                dashedBefore: mainIndex > 1,
+                dashedAfter: mainIndex < mainBranch.length - 2,
+                branchStartIsTerminus: false,
+                branchEndIsTerminus: false,
+                branchMiddle: { kind: 'single', lines: stationPreviewLines(t, stationList, branchNeighbour) },
+                junction: { branchDirection: isDiverge ? 'right' : 'left' },
+            };
+        }
+    }
+
     return (
         <Modal opened={isOpen} onClose={onClose} title={t('Remove station')}>
             {error && (
@@ -111,7 +143,11 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
 
             <Stack>
                 <Text>{t('Are you sure to remove station? You cannot undo this action.')}</Text>
-                <AddStationPreview nodes={previewNodes} newCount={0} />
+                {junctionData ? (
+                    <BranchPreview data={junctionData} placeholder="" />
+                ) : (
+                    <AddStationPreview nodes={previewNodes} newCount={0} />
+                )}
                 <Group className={classes.footer}>
                     <Button variant="default" onClick={onClose}>
                         {t('Cancel')}
