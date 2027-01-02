@@ -79,9 +79,7 @@ export default function StationSidePanelFooter() {
     const isMovable =
         isValidStation && selectedStationInfo?.parents.length === 1 && selectedStationInfo?.children.length === 1;
     const removalBlockReason =
-        isValidStation && selectedStationInfo
-            ? getStationRemovalBlockReason(stationList, currentStationId, selectedStation)
-            : undefined;
+        isValidStation && selectedStationInfo ? getStationRemovalBlockReason(stationList, selectedStation) : undefined;
 
     return (
         <Stack component="footer" className={classes['tab-footer']} gap="xs">

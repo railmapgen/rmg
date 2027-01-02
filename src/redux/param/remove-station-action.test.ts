@@ -2,7 +2,12 @@ import { BranchStyle, type StationDict } from '../../constants/constants';
 import { createTestStore } from '../../setupTests';
 import { getBranches } from '../helper/graph-theory-util';
 import rootReducer from '../index';
-import { checkStationCouldBeRemoved, getRemovalJunctionPreview, removeStation } from './remove-station-action';
+import {
+    checkStationCouldBeRemoved,
+    getCurrentStationReplacement,
+    getRemovalJunctionPreview,
+    removeStation,
+} from './remove-station-action';
 
 const realStore = rootReducer.getState();
 const createTestStoreWithStations = (stationList: StationDict) =>
@@ -11,49 +16,6 @@ const createTestStoreWithStations = (stationList: StationDict) =>
     });
 
 describe('Unit tests for removeStation action', () => {
-    it('Can reject if the station to be deleted is current station', () => {
-        /**
-         *         o
-         * stn1 - stn2 - stn3
-         *         ^
-         */
-        const mockStationList = {
-            linestart: {
-                parents: [],
-                children: ['stn1'],
-            },
-            stn1: {
-                parents: ['linestart'],
-                children: ['stn2'],
-            },
-            stn2: {
-                parents: ['stn1'],
-                children: ['stn3'],
-            },
-            stn3: {
-                parents: ['stn2'],
-                children: ['lineend'],
-            },
-            lineend: {
-                parents: ['stn2'],
-                children: [],
-            },
-        } as any as StationDict;
-
-        const realStore = rootReducer.getState();
-        const mockStore = createTestStore({
-            param: {
-                ...realStore.param,
-                stn_list: mockStationList,
-                current_stn_idx: 'stn2',
-            },
-        });
-
-        const result = mockStore.dispatch(checkStationCouldBeRemoved('stn2'));
-        expect(result).toBeFalsy();
-        expect(mockStore.getState().param.stn_list).toHaveProperty('stn2');
-    });
-
     it('Can reject if there are only 2 stations remaining', () => {
         /**
          * stn1 - stn2
@@ -452,5 +414,21 @@ describe('getRemovalJunctionPreview', () => {
     it('returns undefined for plain and branch stations', () => {
         expect(getRemovalJunctionPreview(stationList, branches, 'stn2')).toBeUndefined();
         expect(getRemovalJunctionPreview(stationList, branches, 'stn5')).toBeUndefined();
+    });
+});
+
+describe('getCurrentStationReplacement', () => {
+    const branches = [
+        ['linestart', 'stn1', 'stn2', 'stn3', 'stn4', 'lineend'],
+        ['stn1', 'stn5', 'stn3'],
+    ];
+
+    it('moves to the next station on the same line', () => {
+        expect(getCurrentStationReplacement(branches, 'stn2')).toBe('stn3');
+        expect(getCurrentStationReplacement(branches, 'stn5')).toBe('stn3');
+    });
+
+    it('moves to the previous station when next is the line end', () => {
+        expect(getCurrentStationReplacement(branches, 'stn4')).toBe('stn3');
     });
 });

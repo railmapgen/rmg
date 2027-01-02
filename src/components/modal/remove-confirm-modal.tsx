@@ -7,8 +7,10 @@ import { Events } from '../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { setSelectedStation } from '../../redux/app/app-slice';
 import { removeInvalidColineOnRemoveStation } from '../../redux/param/coline-action';
+import { setCurrentStation } from '../../redux/param/param-slice';
 import {
     checkStationCouldBeRemoved,
+    getCurrentStationReplacement,
     getRemovalJunctionPreview,
     removeStation,
 } from '../../redux/param/remove-station-action';
@@ -30,6 +32,7 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
     const selectedStation = useRootSelector(state => state.app.selectedStation);
     const stationList = useRootSelector(state => state.param.stn_list);
     const branches = useRootSelector(state => state.helper.branches);
+    const currentStationId = useRootSelector(state => state.param.current_stn_idx);
 
     const [error, setError] = useState(false);
 
@@ -47,6 +50,10 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
             // reset selected station
             dispatch(setSelectedStation('linestart'));
 
+            if (selectedStation === currentStationId) {
+                const replacement = getCurrentStationReplacement(branches, selectedStation);
+                if (replacement) dispatch(setCurrentStation(replacement));
+            }
             dispatch(removeInvalidColineOnRemoveStation(selectedStation));
             dispatch(removeStation(selectedStation));
         } else {

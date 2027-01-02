@@ -4,7 +4,7 @@ import type { RootDispatch, RootState } from '../index';
 import { setStationsBulk } from './action';
 import { detachStation } from './topology';
 
-export type StationRemovalBlockReason = 'currentStation' | 'onlyTwoStations' | 'branchesBothSides' | 'lastMainStation';
+export type StationRemovalBlockReason = 'onlyTwoStations' | 'branchesBothSides' | 'lastMainStation';
 
 /**
  * Why a station cannot be removed, or undefined when it can.
@@ -12,11 +12,9 @@ export type StationRemovalBlockReason = 'currentStation' | 'onlyTwoStations' | '
  */
 export const getStationRemovalBlockReason = (
     stationList: StationDict,
-    currentStationId: string,
     stationId: string
 ): StationRemovalBlockReason | undefined => {
     if (!stationList[stationId]) return 'onlyTwoStations';
-    if (stationId === currentStationId) return 'currentStation';
 
     const { parents, children } = stationList[stationId];
     if (Object.keys(stationList).length === 4) return 'onlyTwoStations';
@@ -38,8 +36,7 @@ export const getStationRemovalBlockReason = (
  */
 export const checkStationCouldBeRemoved = (stationId: string) => {
     return (_dispatch: RootDispatch, getState: () => RootState): boolean => {
-        const { stn_list: stationList, current_stn_idx: currentStationIndex } = getState().param;
-        return !getStationRemovalBlockReason(stationList, currentStationIndex, stationId);
+        return !getStationRemovalBlockReason(getState().param.stn_list, stationId);
     };
 };
 
@@ -104,4 +101,20 @@ export const getRemovalJunctionPreview = (
         dashedBefore: mainIndex > 1,
         dashedAfter: mainIndex < mainBranch.length - 2,
     };
+};
+
+/**
+ * Where the current station moves when it is deleted: the next station on
+ * the same branch/main line, or the previous one when next is the line end.
+ */
+export const getCurrentStationReplacement = (branches: string[][], stationId: string): string | undefined => {
+    const branch =
+        branches.find(b => b[0] === 'linestart' && b.slice(1, -1).includes(stationId)) ??
+        branches.find(b => b.slice(1, -1).includes(stationId));
+    if (!branch) return undefined;
+    const index = branch.indexOf(stationId);
+    const next = branch[index + 1];
+    if (next && next !== 'lineend') return next;
+    const prev = branch[index - 1];
+    return prev && prev !== 'linestart' ? prev : undefined;
 };
