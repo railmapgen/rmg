@@ -50,6 +50,7 @@ function DisabledReasonTooltip({
             opened={!disabled && opened}
             events={{ hover: false, focus: false, touch: false }}
         >
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: wrapper only reveals the disabled reason; the button inside keeps its semantics */}
             <span onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide} onTouchStart={showBriefly}>
                 {children}
             </span>
