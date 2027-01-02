@@ -7,7 +7,11 @@ import { Events } from '../../constants/constants';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { setSelectedStation } from '../../redux/app/app-slice';
 import { removeInvalidColineOnRemoveStation } from '../../redux/param/coline-action';
-import { checkStationCouldBeRemoved, removeStation } from '../../redux/param/remove-station-action';
+import {
+    checkStationCouldBeRemoved,
+    getRemovalJunctionPreview,
+    removeStation,
+} from '../../redux/param/remove-station-action';
 import AddStationPreview, { type PreviewNode } from './add-station-preview';
 import BranchPreview, { type BranchPreviewData } from './branch-preview';
 import classes from './common-modal.module.css';
@@ -103,35 +107,26 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
             : null;
 
     // Branching station: show the junction, branch neighbour joining the
-    // red-cross node from the branch row.
-    const station = stationList[selectedStation];
-    const isBranching = station && (station.parents.length === 2) !== (station.children.length === 2);
-    const junctionBranch = isBranching
-        ? branches.find(b => b[0] === selectedStation || b.at(-1) === selectedStation)
-        : undefined;
-    const mainBranch = branches.find(b => b[0] === 'linestart');
-    const mainIndex = mainBranch?.indexOf(selectedStation) ?? -1;
-    let junctionData: BranchPreviewData | null = null;
-    if (junctionBranch && mainBranch && mainIndex > 0 && mainIndex < mainBranch.length - 1) {
-        const isDiverge = junctionBranch[0] === selectedStation;
-        const branchNeighbour = isDiverge ? junctionBranch[1] : junctionBranch.at(-2);
-        const divergeId = junctionBranch[0];
-        const isUpper = junctionBranch.length > 1 && stationList[divergeId]?.children.indexOf(junctionBranch[1]) === 0;
-        if (branchNeighbour) {
-            junctionData = {
-                mode: isUpper ? 'branch-upper' : 'branch-lower',
-                fromLines: stationPreviewLines(t, stationList, mainBranch[mainIndex - 1]),
-                toLines: stationPreviewLines(t, stationList, mainBranch[mainIndex + 1]),
-                middle: { kind: 'single', lines: stationPreviewLines(t, stationList, selectedStation) },
-                dashedBefore: mainIndex > 1,
-                dashedAfter: mainIndex < mainBranch.length - 2,
-                branchStartIsTerminus: false,
-                branchEndIsTerminus: false,
-                branchMiddle: { kind: 'single', lines: stationPreviewLines(t, stationList, branchNeighbour) },
-                junction: { branchDirection: isDiverge ? 'right' : 'left' },
-            };
-        }
-    }
+    // red-cross node from the branch row. Derivation is shared with the
+    // removal action so the preview cannot disagree with detachStation.
+    const junction = getRemovalJunctionPreview(stationList, branches, selectedStation);
+    const junctionData: BranchPreviewData | null = junction
+        ? {
+              mode: junction.isUpper ? 'branch-upper' : 'branch-lower',
+              fromLines: stationPreviewLines(t, stationList, junction.mainPrevId),
+              toLines: stationPreviewLines(t, stationList, junction.mainNextId),
+              middle: { kind: 'single', lines: stationPreviewLines(t, stationList, selectedStation) },
+              dashedBefore: junction.dashedBefore,
+              dashedAfter: junction.dashedAfter,
+              branchStartIsTerminus: false,
+              branchEndIsTerminus: false,
+              branchMiddle: {
+                  kind: 'single',
+                  lines: stationPreviewLines(t, stationList, junction.branchNeighbourId),
+              },
+              junction: { branchDirection: junction.branchDirection },
+          }
+        : null;
 
     return (
         <Modal opened={isOpen} onClose={onClose} title={t('Remove station')}>
