@@ -125,7 +125,7 @@ export default function BranchPreview(props: BranchPreviewProps) {
     const explicitX = branchMiddle.kind === 'none' ? 300 : badge?.side === 'left' ? 200 : 400;
     const branchSegments: { d: string; stroke: string; dashed?: boolean }[] = junction
         ? [
-              { d: `M 300 ${yMain} L 300 ${yBranch}`, stroke: grey },
+              { d: `M 300 ${yMain} L 300 ${yBranch}`, stroke: 'var(--mantine-color-red-6)' },
               {
                   d:
                       junction.branchDirection === 'left'
