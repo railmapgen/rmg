@@ -79,7 +79,8 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
                                 key: branch[index - 2],
                                 lines: stationPreviewLines(t, stationList, branch[index - 2]),
                                 kind: 'context' as const,
-                                dashedBefore: index > 2,
+                                dashedBefore:
+                                    index > 2 || (index === 2 && (stationList[branch[0]]?.parents.length ?? 0) > 0),
                             },
                         ]
                       : []),
@@ -87,7 +88,7 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
                       key: branch[index - 1],
                       lines: stationPreviewLines(t, stationList, branch[index - 1]),
                       kind: 'existing' as const,
-                      dashedBefore: index === 2,
+                      dashedBefore: index === 2 || (index === 1 && (stationList[branch[0]]?.parents.length ?? 0) > 0),
                   },
                   {
                       key: selectedStation,
@@ -98,7 +99,10 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
                       key: branch[index + 1],
                       lines: stationPreviewLines(t, stationList, branch[index + 1]),
                       kind: 'existing' as const,
-                      dashedAfter: index === branch.length - 3,
+                      dashedAfter:
+                          index === branch.length - 3 ||
+                          (index === branch.length - 2 &&
+                              (stationList[branch.at(-1) as string]?.children.length ?? 0) > 0),
                   },
                   ...(index < branch.length - 3
                       ? [
@@ -106,7 +110,10 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
                                 key: branch[index + 2],
                                 lines: stationPreviewLines(t, stationList, branch[index + 2]),
                                 kind: 'context' as const,
-                                dashedAfter: index < branch.length - 4,
+                                dashedAfter:
+                                    index < branch.length - 4 ||
+                                    (index === branch.length - 3 &&
+                                        (stationList[branch.at(-1) as string]?.children.length ?? 0) > 0),
                             },
                         ]
                       : []),
