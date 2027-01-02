@@ -8,7 +8,9 @@ import { useRootDispatch, useRootSelector } from '../../redux';
 import { setSelectedStation } from '../../redux/app/app-slice';
 import { removeInvalidColineOnRemoveStation } from '../../redux/param/coline-action';
 import { checkStationCouldBeRemoved, removeStation } from '../../redux/param/remove-station-action';
+import AddStationPreview, { type PreviewNode } from './add-station-preview';
 import classes from './common-modal.module.css';
+import { stationPreviewLines } from './preview-node';
 
 interface RemoveConfirmModalProps {
     isOpen: boolean;
@@ -21,6 +23,8 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
 
     const dispatch = useRootDispatch();
     const selectedStation = useRootSelector(state => state.app.selectedStation);
+    const stationList = useRootSelector(state => state.param.stn_list);
+    const branches = useRootSelector(state => state.helper.branches);
 
     const [error, setError] = useState(false);
 
@@ -47,6 +51,56 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
         rmgRuntime.event(Events.REMOVE_STATION, { success: result });
     };
 
+    // Show the station in context: neighbours in its branch (main line
+    // preferred when the station is on both), dashed where the line
+    // continues beyond the shown neighbours.
+    const branch =
+        branches.find(b => b[0] === 'linestart' && b.slice(1, -1).includes(selectedStation)) ??
+        branches.find(b => b.slice(1, -1).includes(selectedStation));
+    const index = branch?.indexOf(selectedStation) ?? -1;
+    const previewNodes: PreviewNode[] | null =
+        branch && index > 0
+            ? [
+                  ...(index > 1
+                      ? [
+                            {
+                                key: branch[index - 2],
+                                lines: stationPreviewLines(t, stationList, branch[index - 2]),
+                                kind: 'context' as const,
+                                dashedBefore: index > 2,
+                            },
+                        ]
+                      : []),
+                  {
+                      key: branch[index - 1],
+                      lines: stationPreviewLines(t, stationList, branch[index - 1]),
+                      kind: 'existing' as const,
+                      dashedBefore: index === 2,
+                  },
+                  {
+                      key: selectedStation,
+                      lines: stationPreviewLines(t, stationList, selectedStation),
+                      kind: 'delete' as const,
+                  },
+                  {
+                      key: branch[index + 1],
+                      lines: stationPreviewLines(t, stationList, branch[index + 1]),
+                      kind: 'existing' as const,
+                      dashedAfter: index === branch.length - 3,
+                  },
+                  ...(index < branch.length - 3
+                      ? [
+                            {
+                                key: branch[index + 2],
+                                lines: stationPreviewLines(t, stationList, branch[index + 2]),
+                                kind: 'context' as const,
+                                dashedAfter: index < branch.length - 4,
+                            },
+                        ]
+                      : []),
+              ]
+            : null;
+
     return (
         <Modal opened={isOpen} onClose={onClose} title={t('Remove station')}>
             {error && (
@@ -57,11 +111,14 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
 
             <Stack>
                 <Text>{t('Are you sure to remove station? You cannot undo this action.')}</Text>
+                <AddStationPreview nodes={previewNodes} newCount={0} />
                 <Group className={classes.footer}>
                     <Button variant="default" onClick={onClose}>
                         {t('Cancel')}
                     </Button>
-                    <Button onClick={handleConfirm}>{t('Confirm')}</Button>
+                    <Button color="red" onClick={handleConfirm}>
+                        {t('Confirm')}
+                    </Button>
                 </Group>
             </Stack>
         </Modal>
