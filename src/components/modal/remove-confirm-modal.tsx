@@ -148,7 +148,7 @@ export default function RemoveConfirmModal(props: RemoveConfirmModalProps) {
                         {t('Cancel')}
                     </Button>
                     <Button color="red" onClick={handleConfirm}>
-                        {t('Confirm')}
+                        {t('StationSidePanel.footer.remove')}
                     </Button>
                 </Group>
             </Stack>

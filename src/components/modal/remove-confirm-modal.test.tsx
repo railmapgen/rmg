@@ -54,7 +54,7 @@ describe('RemoveConfirmModal', () => {
         render(<RemoveConfirmModal isOpen={true} {...mockCallbacks} />, { store: mockStore });
 
         // click confirm button
-        fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
         // redux state not modified
         expect(mockStore.getState().param).toEqual(prevState);
@@ -110,7 +110,7 @@ describe('RemoveConfirmModal', () => {
         render(<RemoveConfirmModal isOpen={true} {...mockCallbacks} />, { store: mockStore });
 
         // click confirm button
-        fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
         // assertions
         expect(mockStore.getState().param.stn_list).not.toHaveProperty('stn2'); // removal of station
