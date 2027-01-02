@@ -53,7 +53,7 @@ describe('StationSidePanelFooter', () => {
         renderFooter('stn1');
         const moveButton = screen.getByRole('button', { name: 'Move' });
         expect(moveButton).toBeDisabled();
-        await user.hover(moveButton);
+        await user.hover(moveButton.parentElement as HTMLElement);
         expect(await screen.findByRole('tooltip')).toHaveTextContent('Branching stations cannot be moved');
     });
 
@@ -62,7 +62,7 @@ describe('StationSidePanelFooter', () => {
         const deleteButton = screen.getByRole('button', { name: 'Delete' });
         expect(deleteButton).toBeDisabled();
         expect(screen.getByRole('button', { name: 'Move' })).toBeEnabled();
-        await user.hover(deleteButton);
+        await user.hover(deleteButton.parentElement as HTMLElement);
         expect(await screen.findByRole('tooltip')).toHaveTextContent('The current station cannot be deleted');
     });
 });
